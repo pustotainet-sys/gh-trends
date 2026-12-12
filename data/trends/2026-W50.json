@@ -1,0 +1,1268 @@
+{
+ "baseline_weeks": 0,
+ "end": "2026-12-13",
+ "features": [
+  {
+   "baseline_share": 0.0,
+   "count": 53,
+   "delta_pp": 17.26,
+   "name": "python",
+   "share": 0.17263843648208468,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 40,
+   "delta_pp": 13.03,
+   "name": "rust",
+   "share": 0.13029315960912052,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 32,
+   "delta_pp": 10.42,
+   "name": "windows",
+   "share": 0.10423452768729642,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 29,
+   "delta_pp": 9.45,
+   "name": "typescript",
+   "share": 0.09446254071661238,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 27,
+   "delta_pp": 8.79,
+   "name": "mcp server",
+   "share": 0.08794788273615635,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 19,
+   "delta_pp": 6.19,
+   "name": "cli",
+   "share": 0.06188925081433225,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 18,
+   "delta_pp": 5.86,
+   "name": "local llm inference",
+   "share": 0.05863192182410423,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 15,
+   "delta_pp": 4.89,
+   "name": "c++",
+   "share": 0.048859934853420196,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 14,
+   "delta_pp": 4.56,
+   "name": "desktop app",
+   "share": 0.04560260586319218,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 13,
+   "delta_pp": 4.23,
+   "name": "agent skill",
+   "share": 0.04234527687296417,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 13,
+   "delta_pp": 4.23,
+   "name": "automation",
+   "share": 0.04234527687296417,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 12,
+   "delta_pp": 3.91,
+   "name": "macos",
+   "share": 0.03908794788273615,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 11,
+   "delta_pp": 3.58,
+   "name": "ios",
+   "share": 0.035830618892508145,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 11,
+   "delta_pp": 3.58,
+   "name": "cuda",
+   "share": 0.035830618892508145,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 11,
+   "delta_pp": 3.58,
+   "name": "swift",
+   "share": 0.035830618892508145,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 11,
+   "delta_pp": 3.58,
+   "name": "llm",
+   "share": 0.035830618892508145,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 10,
+   "delta_pp": 3.26,
+   "name": "ai-agent",
+   "share": 0.03257328990228013,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 10,
+   "delta_pp": 3.26,
+   "name": "javascript",
+   "share": 0.03257328990228013,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 10,
+   "delta_pp": 3.26,
+   "name": "pytorch",
+   "share": 0.03257328990228013,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 10,
+   "delta_pp": 3.26,
+   "name": "text-to-video",
+   "share": 0.03257328990228013,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 9,
+   "delta_pp": 2.93,
+   "name": "android",
+   "share": 0.029315960912052116,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 9,
+   "delta_pp": 2.93,
+   "name": "claude code",
+   "share": 0.029315960912052116,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 9,
+   "delta_pp": 2.93,
+   "name": "nodejs",
+   "share": 0.029315960912052116,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 9,
+   "delta_pp": 2.93,
+   "name": "react",
+   "share": 0.029315960912052116,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 8,
+   "delta_pp": 2.61,
+   "name": "agent framework",
+   "share": 0.026058631921824105,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 8,
+   "delta_pp": 2.61,
+   "name": "c",
+   "share": 0.026058631921824105,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 7,
+   "delta_pp": 2.28,
+   "name": "sqlite",
+   "share": 0.02280130293159609,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "compatibility layer",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "hlsl",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "xbox series",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "vulkan",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "swiftui",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "ffmpeg",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "docker",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "three.js",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "lean 4",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "privacy",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "tauri",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "local-first",
+   "share": 0.019543973941368076,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "direct3d 12",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "webgl2",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "adblocker",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "browser extension",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "ai coding agents",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "webgl",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "gguf",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "physics simulation",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "formal verification",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "metal",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "exploit",
+   "share": 0.016286644951140065,
+   "status": "steady"
+  }
+ ],
+ "repos": 307,
+ "start": "2026-12-07",
+ "themes": [
+  {
+   "baseline_share": 0.0,
+   "count": 40,
+   "delta_pp": 13.03,
+   "name": "Generative Media",
+   "share": 0.13029315960912052,
+   "stars": 17862,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "Misakago/langcore-live2d-studio",
+     "stars": 2779,
+     "summary": "Веб-студия для настройки и управления Live2D-аватарами с физикой и отслеживанием лица, интегрируемая с ИИ-агентами.",
+     "url": "https://github.com/Misakago/langcore-live2d-studio"
+    },
+    {
+     "full_name": "QwenLM/Qwen-SVG",
+     "stars": 2762,
+     "summary": "Проект для генерации визуального контента, текста и звука через единый исполняемый код SVG и JavaScript.",
+     "url": "https://github.com/QwenLM/Qwen-SVG"
+    },
+    {
+     "full_name": "shengshu-ai/Vidu-S3",
+     "stars": 1482,
+     "summary": "Открытые модели и движок Vidu S3 для генерации и редактирования видео, а также анимации аватаров в реальном времени.",
+     "url": "https://github.com/shengshu-ai/Vidu-S3"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 31,
+   "delta_pp": 10.1,
+   "name": "Games",
+   "share": 0.10097719869706841,
+   "stars": 26708,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "larpcity/larp",
+     "stars": 16283,
+     "summary": "Модифицированный слой совместимости для запуска игр Xbox Series на ПК под управлением Windows.",
+     "url": "https://github.com/larpcity/larp"
+    },
+    {
+     "full_name": "skuza-oss/vodka",
+     "stars": 4267,
+     "summary": "Слой совместимости и лаунчер для Windows, оптимизированный для запуска игр Xbox Series на видеокартах NVIDIA.",
+     "url": "https://github.com/skuza-oss/vodka"
+    },
+    {
+     "full_name": "traumzip/Ounce2NX",
+     "stars": 544,
+     "summary": "Настольное приложение и набор утилит для конвертации дампов игр Nintendo Switch 2 и их запуска на консоли Nintendo Switch 1.",
+     "url": "https://github.com/traumzip/Ounce2NX"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 25,
+   "delta_pp": 8.14,
+   "name": "Desktop Apps",
+   "share": 0.08143322475570032,
+   "stars": 8313,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "atomsprout/vphone-windows",
+     "stars": 2025,
+     "summary": "Эмулятор виртуального iPhone на базе QEMU и Vulkan для запуска iOS в качестве оконного приложения на Windows.",
+     "url": "https://github.com/atomsprout/vphone-windows"
+    },
+    {
+     "full_name": "Aditya1404Sal/wasmdroid",
+     "stars": 1399,
+     "summary": "Эмулятор Android (LineageOS) на базе ядра Linux, скомпилированного в WebAssembly, позволяющий запускать полноценную ОС и APK-приложения прямо в вкладке браузера.",
+     "url": "https://github.com/Aditya1404Sal/wasmdroid"
+    },
+    {
+     "full_name": "Rover1218/PixelPerch",
+     "stars": 504,
+     "summary": "Приложение для Windows 11, добавляющее на рабочий стол интерактивный виджет в стиле Dynamic Island и стеклянную панель задач.",
+     "url": "https://github.com/Rover1218/PixelPerch"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 22,
+   "delta_pp": 7.17,
+   "name": "AI Coding Agents",
+   "share": 0.07166123778501629,
+   "stars": 5114,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "erkamyaman/sleepytoken",
+     "stars": 997,
+     "summary": "CLI-инструмент на Rust, который расходует неиспользованный суточный лимит токенов ИИ-сервисов в ночное время, поручая кодинг-агентам автономную разработку идей из ваших заметок.",
+     "url": "https://github.com/erkamyaman/sleepytoken"
+    },
+    {
+     "full_name": "papapitufo/atlas",
+     "stars": 625,
+     "summary": "Плагин для Claude Code, который визуализирует архитектуру кодовой базы в виде интерактивных вложенных блоков с отслеживанием связей, таблиц БД и истории Git.",
+     "url": "https://github.com/papapitufo/atlas"
+    },
+    {
+     "full_name": "Jaksenc/icon-design",
+     "stars": 506,
+     "summary": "Навык для AI-ассистентов (Claude Code, Codex, Cursor), позволяющий генерировать, редактировать и проверять SVG-иконки в стиле существующей дизайн-системы.",
+     "url": "https://github.com/Jaksenc/icon-design"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 18,
+   "delta_pp": 5.86,
+   "name": "Local LLM Inference",
+   "share": 0.05863192182410423,
+   "stars": 14613,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "51bodila/all-uncensored-ai",
+     "stars": 5399,
+     "summary": "Утилита командной строки для подбора, автоматической установки и настройки параметров локальных бесцензурных языковых моделей в Ollama.",
+     "url": "https://github.com/51bodila/all-uncensored-ai"
+    },
+    {
+     "full_name": "Covex-Code/covex-neuron",
+     "stars": 3473,
+     "summary": "Высокопроизводительный движок инференса LLM на базе vLLM, оптимизированный под ускорители AWS Trainium.",
+     "url": "https://github.com/Covex-Code/covex-neuron"
+    },
+    {
+     "full_name": "MiniMax-AI/MFlashKV",
+     "stars": 3034,
+     "summary": "Библиотека прямого ввода-вывода между NVMe-накопителями и графическими ускорителями для эффективного хранения KV-кэша LLM.",
+     "url": "https://github.com/MiniMax-AI/MFlashKV"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 15,
+   "delta_pp": 4.89,
+   "name": "Automation and Scraping",
+   "share": 0.048859934853420196,
+   "stars": 1993,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "Jonnyhlkw/muse-xkit",
+     "stars": 309,
+     "summary": "Инструмент командной строки и набор библиотек для AI-агентов, позволяющий бесплатно и без API-ключей искать, читать посты и отслеживать тренды в X (Twitter).",
+     "url": "https://github.com/Jonnyhlkw/muse-xkit"
+    },
+    {
+     "full_name": "Chromezushow/youtube-downloader",
+     "stars": 172,
+     "summary": "Портативное Windows-приложение для скачивания видео и аудио с YouTube и других платформ на базе yt-dlp.",
+     "url": "https://github.com/Chromezushow/youtube-downloader"
+    },
+    {
+     "full_name": "Kutuyyy/Gemini-Pro",
+     "stars": 172,
+     "summary": "Скрипт для автоматизации поиска и активации бесплатных пробных периодов подписки Google AI Pro на Android-устройствах.",
+     "url": "https://github.com/Kutuyyy/Gemini-Pro"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 14,
+   "delta_pp": 4.56,
+   "name": "Self-hosted Apps",
+   "share": 0.04560260586319218,
+   "stars": 1895,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "mocasus/relay-hub",
+     "stars": 343,
+     "summary": "Селф-хостед сервис для автоматического кросс-постинга контента из X и RSS-лент в Telegram, Discord и WhatsApp.",
+     "url": "https://github.com/mocasus/relay-hub"
+    },
+    {
+     "full_name": "matheusmongarde/pulse",
+     "stars": 290,
+     "summary": "Открытая система автоматизации медицинских клиник с функциями записи, финансового учета, 3D-электронными медицинскими картами и интеграцией с WhatsApp.",
+     "url": "https://github.com/matheusmongarde/pulse"
+    },
+    {
+     "full_name": "hurrell87/family-locator",
+     "stars": 138,
+     "summary": "Частный локатор семьи для Home Assistant, позволяющий отслеживать местоположение, поездки и статус устройств через приложение OwnTracks с использованием сквозного шифрования.",
+     "url": "https://github.com/hurrell87/family-locator"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 14,
+   "delta_pp": 4.56,
+   "name": "Security",
+   "share": 0.04560260586319218,
+   "stars": 2614,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "DrCintas/quantum-safe",
+     "stars": 319,
+     "summary": "Плагин для ИИ-агентов, автоматизирующий аудит и миграцию кодовой базы на постквантовые криптографические алгоритмы.",
+     "url": "https://github.com/DrCintas/quantum-safe"
+    },
+    {
+     "full_name": "AabyssZG/NemesIIS-CVE-2026-142748",
+     "stars": 288,
+     "summary": "Скрипт для демонстрации и проверки уязвимости CVE-2026-142748 (NemesIIS) в Microsoft IIS и ASP.NET Framework. Предназначен для исследователей безопасности и аудита.",
+     "url": "https://github.com/AabyssZG/NemesIIS-CVE-2026-142748"
+    },
+    {
+     "full_name": "FaceOnLive/Face-Liveness-Detection-SDK-Windows",
+     "stars": 242,
+     "summary": "Локальный REST API сервер для Windows, выполняющий распознавание живого лица и защиту от биометрического подлога (anti-spoofing).",
+     "url": "https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-Windows"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 11,
+   "delta_pp": 3.58,
+   "name": "Mobile Apps",
+   "share": 0.035830618892508145,
+   "stars": 11608,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "tiann/iDroid",
+     "stars": 8996,
+     "summary": "Приложение для Android, позволяющее запускать операционную систему и приложения iOS без прав суперпользователя и эмуляции процессора.",
+     "url": "https://github.com/tiann/iDroid"
+    },
+    {
+     "full_name": "PIE-xu/WCDuoGlass",
+     "stars": 667,
+     "summary": "Инструмент для iOS, позволяющий включить скрытый экспериментальный интерфейс Liquid Glass в WeChat 8.0.81 без джейлбрейка и инъекции библиотек.",
+     "url": "https://github.com/PIE-xu/WCDuoGlass"
+    },
+    {
+     "full_name": "huami1314/WCLab",
+     "stars": 564,
+     "summary": "Приложение для iOS, предоставляющее интерфейс для включения и настройки скрытых A/B-экспериментов WeChat напрямую на устройстве без джейлбрейка.",
+     "url": "https://github.com/huami1314/WCLab"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 11,
+   "delta_pp": 3.58,
+   "name": "Developer CLI Tools",
+   "share": 0.035830618892508145,
+   "stars": 5158,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "anshpay/simbox",
+     "stars": 2470,
+     "summary": "CLI-инструмент для запуска симуляторов устройств Apple и KVM-виртуализации macOS на базе Linux.",
+     "url": "https://github.com/anshpay/simbox"
+    },
+    {
+     "full_name": "anomalyco/tear",
+     "stars": 1579,
+     "summary": "Инструмент для детерминированного моделирования и тестирования программного обеспечения на параллелизм и баги состояния.",
+     "url": "https://github.com/anomalyco/tear"
+    },
+    {
+     "full_name": "egoist/motionscript",
+     "stars": 227,
+     "summary": "Консольный инструмент на Go для программного рендеринга видео из скриптов на JS/TS/JSX с использованием GPU-ускорения без внешних зависимостей.",
+     "url": "https://github.com/egoist/motionscript"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 11,
+   "delta_pp": 3.58,
+   "name": "Scientific Computing",
+   "share": 0.035830618892508145,
+   "stars": 3455,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "facebookresearch/universal-brain",
+     "stars": 1413,
+     "summary": "Базовая нейросетевая модель от Meta для анализа и декодирования сигналов активности головного мозга с различных медицинских устройств (ЭЭГ, МЭГ, фМРТ и др.).",
+     "url": "https://github.com/facebookresearch/universal-brain"
+    },
+    {
+     "full_name": "wrong-nebula/tinyNeDO",
+     "stars": 382,
+     "summary": "Высокопроизводительный нейросетевой симулятор физики на WebGPU для моделирования деформируемых тел, тканей и мягких объектов в реальном времени.",
+     "url": "https://github.com/wrong-nebula/tinyNeDO"
+    },
+    {
+     "full_name": "lexifina/lean-us-law",
+     "stars": 362,
+     "summary": "Формализованная база федерального законодательства США на языке верификации Lean 4 для автоматической проверки логических противоречий и перекрестных ссылок.",
+     "url": "https://github.com/lexifina/lean-us-law"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 11,
+   "delta_pp": 3.58,
+   "name": "Agent Frameworks",
+   "share": 0.035830618892508145,
+   "stars": 2842,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "warpdotdev/open-factory-spec",
+     "stars": 856,
+     "summary": "Декларативная спецификация для проектирования, настройки и координации мультиагентных систем автоматизированной разработки ПО (Software Factories).",
+     "url": "https://github.com/warpdotdev/open-factory-spec"
+    },
+    {
+     "full_name": "coytx/gora",
+     "stars": 499,
+     "summary": "Приложение и оркестратор для локального запуска виртуальной команды ИИ-агентов программирования на собственном сервере.",
+     "url": "https://github.com/coytx/gora"
+    },
+    {
+     "full_name": "shuo4476-ship-it/muse-active-learning",
+     "stars": 348,
+     "summary": "Навык активного обучения для ИИ-агента Muse, позволяющий ему автоматически искать решения на GitHub и сохранять их в локальную базу знаний и навыков.",
+     "url": "https://github.com/shuo4476-ship-it/muse-active-learning"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 9,
+   "delta_pp": 2.93,
+   "name": "Finance and Crypto",
+   "share": 0.029315960912052116,
+   "stars": 5028,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "51bodila/quant-trading-math",
+     "stars": 3569,
+     "summary": "Библиотека математических функций и MCP-сервер для алгоритмической торговли, количественного анализа и тестирования торговых стратегий.",
+     "url": "https://github.com/51bodila/quant-trading-math"
+    },
+    {
+     "full_name": "AmberVendorRuminate/btcrecover-Enhanced",
+     "stars": 474,
+     "summary": "Инструмент с пошаговым мастером для восстановления забытых паролей и сид-фраз криптовалютных кошельков с GPU-ускорением.",
+     "url": "https://github.com/AmberVendorRuminate/btcrecover-Enhanced"
+    },
+    {
+     "full_name": "nazribenla/jastxmarket",
+     "stars": 221,
+     "summary": "Открытая платформа для квантитативной торговли с интеграцией индикаторов TradingView, исполнением на базе NautilusTrader на Rust и хранилищем котировок ArcticDB.",
+     "url": "https://github.com/nazribenla/jastxmarket"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 8,
+   "delta_pp": 2.61,
+   "name": "Learning Resources",
+   "share": 0.026058631921824105,
+   "stars": 7172,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "HKUDS/Game-Anything",
+     "stars": 6337,
+     "summary": "Образовательная платформа на базе AI-агентов для создания и прохождения обучающих игр по различным предметам.",
+     "url": "https://github.com/HKUDS/Game-Anything"
+    },
+    {
+     "full_name": "georgi/dsp-for-vibecoders",
+     "stars": 146,
+     "summary": "Инженерное руководство по разработке аудиопрограмм реального времени (DSP) с помощью AI-ассистентов для кодинга.",
+     "url": "https://github.com/georgi/dsp-for-vibecoders"
+    },
+    {
+     "full_name": "Future-Proof-DS/mlops-for-data-scientists",
+     "stars": 141,
+     "summary": "Практический обучающий курс по MLOps для дата-сайентистов, охватывающий вопросы упаковки моделей, Docker, FastAPI, MLflow и CI/CD.",
+     "url": "https://github.com/Future-Proof-DS/mlops-for-data-scientists"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 8,
+   "delta_pp": 2.61,
+   "name": "MCP Servers",
+   "share": 0.026058631921824105,
+   "stars": 5612,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "sai2fast/zword",
+     "stars": 2578,
+     "summary": "Движок декомпиляции и анализа бинарных файлов с поддержкой MCP, предназначенный для ИИ-агентов.",
+     "url": "https://github.com/sai2fast/zword"
+    },
+    {
+     "full_name": "QwinkleTee/fastsh",
+     "stars": 2016,
+     "summary": "Быстрый инструмент выполнения команд и MCP-сервер для ускорения работы ИИ-агентов кодинга в среде Windows.",
+     "url": "https://github.com/QwinkleTee/fastsh"
+    },
+    {
+     "full_name": "mingzi206-gh/GemBridge",
+     "stars": 409,
+     "summary": "Локальный MCP-сервер и шлюз задач, позволяющий облачным ИИ-клиентам (Gemini Web, Claude Web) взаимодействовать с локальными репозиториями по HTTPS.",
+     "url": "https://github.com/mingzi206-gh/GemBridge"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 8,
+   "delta_pp": 2.61,
+   "name": "UI Components",
+   "share": 0.026058631921824105,
+   "stars": 3010,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "vercel-labs/tui",
+     "stars": 814,
+     "summary": "TypeScript-библиотека от Vercel Labs для создания терминальных интерфейсов (TUI), компилируемых в нативные исполняемые файлы.",
+     "url": "https://github.com/vercel-labs/tui"
+    },
+    {
+     "full_name": "bruceblay/materia-ui",
+     "stars": 697,
+     "summary": "Набор компонентов React 19 и CSS-стилей, воссоздающий интерфейс игры Final Fantasy VII для веб-приложений.",
+     "url": "https://github.com/bruceblay/materia-ui"
+    },
+    {
+     "full_name": "Jaciezyt/bot-avatar",
+     "stars": 420,
+     "summary": "Веб-компонент и обертки для Vue и React, создающие псевдо-3D аватар персонажа, следящий головой и взглядом за курсором.",
+     "url": "https://github.com/Jaciezyt/bot-avatar"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "Model Training",
+   "share": 0.019543973941368076,
+   "stars": 1453,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "weightspacelabs/theta",
+     "stars": 688,
+     "summary": "Нейросетевая модель для кодирования весов других нейронных сетей в компактное латентное пространство с целью их анализа и оптимизации.",
+     "url": "https://github.com/weightspacelabs/theta"
+    },
+    {
+     "full_name": "d3xvn/pawn",
+     "stars": 364,
+     "summary": "Шахматный трансформер на 0,94 млн параметров, способный эффективно играть в шахматы и решать задачи без использования дерева поиска.",
+     "url": "https://github.com/d3xvn/pawn"
+    },
+    {
+     "full_name": "facebookresearch/brain-perception-decoder",
+     "stars": 115,
+     "summary": "Мультимодальная архитектура для реконструкции видео, звука и текста на основе данных фМРТ головного мозга.",
+     "url": "https://github.com/facebookresearch/brain-perception-decoder"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 6,
+   "delta_pp": 1.95,
+   "name": "Hardware and Robotics",
+   "share": 0.019543973941368076,
+   "stars": 1215,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "HamRadioDude/NanoVNA-DipStick",
+     "stars": 374,
+     "summary": "Прошивка для портативных векторных анализаторов цепей NanoVNA-H4 и NanoVNA-H, превращающая их в удобный анализатор антенн и кабелей.",
+     "url": "https://github.com/HamRadioDude/NanoVNA-DipStick"
+    },
+    {
+     "full_name": "LAP87/OpenDJI",
+     "stars": 295,
+     "summary": "Инструменты для получения root-доступа через ADB, модификации прошивок и работы с SDR на видеоочках DJI Goggles N3 и Goggles 3.",
+     "url": "https://github.com/LAP87/OpenDJI"
+    },
+    {
+     "full_name": "qiayuanl/roto",
+     "stars": 225,
+     "summary": "Библиотека оптимизации траекторий для переноса человеческих движений на гуманоидных роботов в физическом симуляторе MuJoCo.",
+     "url": "https://github.com/qiayuanl/roto"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "AI Evaluation and Observability",
+   "share": 0.016286644951140065,
+   "stars": 802,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "chengqing198-lang/paper-ai-detector",
+     "stars": 282,
+     "summary": "Инструмент для локального определения ИИ-сгенерированного текста в научных статьях на английском и китайском языках без использования тяжелых LLM.",
+     "url": "https://github.com/chengqing198-lang/paper-ai-detector"
+    },
+    {
+     "full_name": "Eas00000n/persona-loop",
+     "stars": 176,
+     "summary": "Инструмент для итеративной настройки личности AI-персонажей через слепое тестирование и оценку ответов моделью.",
+     "url": "https://github.com/Eas00000n/persona-loop"
+    },
+    {
+     "full_name": "MassLab-SII/WorldAAKit",
+     "stars": 146,
+     "summary": "Инструментарий для оценки и бенчмаркинга моделей мира в задачах компьютерного зрения, генерации видео и управления роботами.",
+     "url": "https://github.com/MassLab-SII/WorldAAKit"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 5,
+   "delta_pp": 1.63,
+   "name": "LLM Apps",
+   "share": 0.016286644951140065,
+   "stars": 720,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "sarwarner/dark-social-attribution",
+     "stars": 280,
+     "summary": "Навык для Claude Code, восстанавливающий структуру косвенного («dark social») трафика и конверсий на основе анализа временных рядов.",
+     "url": "https://github.com/sarwarner/dark-social-attribution"
+    },
+    {
+     "full_name": "yoorrard/hangeul-gosu",
+     "stars": 150,
+     "summary": "Инструмент и AI-скилл для генерации, форматирования и автоматической проверки документов HWPX с помощью LLM и MCP.",
+     "url": "https://github.com/yoorrard/hangeul-gosu"
+    },
+    {
+     "full_name": "qx-software/pojia-ai",
+     "stars": 112,
+     "summary": "Сервис доступа к API различных LLM без цензуры и ограничений для задач анализа кода и реверс-инжиниринга.",
+     "url": "https://github.com/qx-software/pojia-ai"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 4,
+   "delta_pp": 1.3,
+   "name": "Browser Extensions",
+   "share": 0.013029315960912053,
+   "stars": 1863,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "BilibiliSponsorBlock/plugin",
+     "stars": 1377,
+     "summary": "Браузерное расширение для видеоплатформы Bilibili, автоматически пропускающее спонсорские интеграции, вступления и призывы к подписке на основе краудсорсинговых данных.",
+     "url": "https://github.com/BilibiliSponsorBlock/plugin"
+    },
+    {
+     "full_name": "std-microblock/SponsorSkipperNet",
+     "stars": 188,
+     "summary": "Браузерное расширение и локальная ML-модель для автоматического распознавания и пропуска спонсорских интеграций в видео по аудиодорожке.",
+     "url": "https://github.com/std-microblock/SponsorSkipperNet"
+    },
+    {
+     "full_name": "HSSkyBoy/BiliFlashDrop",
+     "stars": 170,
+     "summary": "Браузерное расширение для видеоплатформы Bilibili, автоматически пропускающее рекламу и вступления на основе данных сообщества.",
+     "url": "https://github.com/HSSkyBoy/BiliFlashDrop"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 4,
+   "delta_pp": 1.3,
+   "name": "Editors and IDE Extensions",
+   "share": 0.013029315960912053,
+   "stars": 610,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "OrangeOrcaDraws/gemini-chan-antigravity-pet",
+     "stars": 235,
+     "summary": "Плагин и виджет рабочего стола для среды Google Antigravity, добавляющий виртуального питомца и отслеживающий расход квот LLM в реальном времени.",
+     "url": "https://github.com/OrangeOrcaDraws/gemini-chan-antigravity-pet"
+    },
+    {
+     "full_name": "antonarhipov/frex",
+     "stars": 144,
+     "summary": "Плагин для терминала Rex, добавляющий дерево файлов в стиле IntelliJ, просмотр подсвеченных диффов и встроенный редактор.",
+     "url": "https://github.com/antonarhipov/frex"
+    },
+    {
+     "full_name": "sustawsenttechnologies/.code",
+     "stars": 123,
+     "summary": "Комплексная среда разработки для Windows, объединяющая управление тулчейнами для 16 языков программирования в одном IDE.",
+     "url": "https://github.com/sustawsenttechnologies/.code"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 4,
+   "delta_pp": 1.3,
+   "name": "RAG and Knowledge Bases",
+   "share": 0.013029315960912053,
+   "stars": 487,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "gogoymh/ontology-anything",
+     "stars": 165,
+     "summary": "Инструмент для преобразования различных форматов данных (документы, медиа, код) в структурированные онтологии и графы знаний с поддержкой проверки фактов.",
+     "url": "https://github.com/gogoymh/ontology-anything"
+    },
+    {
+     "full_name": "PolygonSwordsmanKink/GPT-Crawler-Site-Knowledge",
+     "stars": 117,
+     "summary": "Инструмент для сбора текстового контента с веб-сайтов в файлы знаний для использования в кастомных GPT.",
+     "url": "https://github.com/PolygonSwordsmanKink/GPT-Crawler-Site-Knowledge"
+    },
+    {
+     "full_name": "PentagonHunterSpike/GPT-Crawler-Knowledge",
+     "stars": 116,
+     "summary": "Инструмент для обхода веб-сайтов и преобразования их контента в файлы знаний для кастомных GPT и ассистентов.",
+     "url": "https://github.com/PentagonHunterSpike/GPT-Crawler-Knowledge"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 3,
+   "delta_pp": 0.98,
+   "name": "Networking and Proxies",
+   "share": 0.009771986970684038,
+   "stars": 700,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "byJoey/cfnew-node",
+     "stars": 366,
+     "summary": "Реализация прокси-сервера VLESS на Node.js для развертывания на PaaS-платформах с поддержкой генерации подписок и оптимальных IP-адресов Cloudflare.",
+     "url": "https://github.com/byJoey/cfnew-node"
+    },
+    {
+     "full_name": "erick-hj010/vpngate-auto-sub",
+     "stars": 220,
+     "summary": "Инструмент и навык для ИИ-агентов, автоматизирующий превращение публичных узлов VPN Gate в стабильные подписки Mihomo с ротацией IP и проверкой доступности.",
+     "url": "https://github.com/erick-hj010/vpngate-auto-sub"
+    },
+    {
+     "full_name": "KJGX66F/HomeIPHunter",
+     "stars": 114,
+     "summary": "Инструмент для автоматического поиска и экспорта VPN-конфигураций (OpenVPN) с серверов VPN Gate.",
+     "url": "https://github.com/KJGX66F/HomeIPHunter"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 3,
+   "delta_pp": 0.98,
+   "name": "Productivity and Notes",
+   "share": 0.009771986970684038,
+   "stars": 296,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "wangpengfusu/haohaochifan",
+     "stars": 101,
+     "summary": "Локально-ориентированное приложение для отслеживания питания и тренировок с ИИ-ассистентом, поддерживающее структурированное хранение данных и контекстную память.",
+     "url": "https://github.com/wangpengfusu/haohaochifan"
+    },
+    {
+     "full_name": "hozumiovo/folio",
+     "stars": 100,
+     "summary": "Локальное рабочее пространство для Windows, предназначенное для чтения, написания и рецензирования научных статей с поддержкой ИИ-интеграций.",
+     "url": "https://github.com/hozumiovo/folio"
+    },
+    {
+     "full_name": "anindigusfadila/LawToolBox",
+     "stars": 95,
+     "summary": "Open-source версия приложения для автоматизации юридического календаря и управления делами.",
+     "url": "https://github.com/anindigusfadila/LawToolBox"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 2,
+   "delta_pp": 0.65,
+   "name": "Databases and Storage",
+   "share": 0.006514657980456026,
+   "stars": 635,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "marselnenaj/tachyon",
+     "stars": 360,
+     "summary": "Высокопроизводительный геокодер на Rust с низким потреблением памяти, предоставляющий совместимый с Photon API поиск по данным OpenStreetMap.",
+     "url": "https://github.com/marselnenaj/tachyon"
+    },
+    {
+     "full_name": "openface-ai/openface",
+     "stars": 275,
+     "summary": "Децентрализованный архивный протокол и P2P-сеть на основе BitTorrent v2 для надежного хранения и распространения открытых ИИ-моделей и датасетов.",
+     "url": "https://github.com/openface-ai/openface"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 2,
+   "delta_pp": 0.65,
+   "name": "Computer Vision and OCR",
+   "share": 0.006514657980456026,
+   "stars": 580,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "borealisalastor-byte/ai-vision-lab",
+     "stars": 313,
+     "summary": "Веб-приложение и набор скриптов для локального обнаружения и отслеживания 191 типа объектов в браузере с использованием YOLO-World и ONNX Runtime Web.",
+     "url": "https://github.com/borealisalastor-byte/ai-vision-lab"
+    },
+    {
+     "full_name": "iw4p/ketab-ocr",
+     "stars": 267,
+     "summary": "Локальная система OCR для распознавания печатного персидского текста и оцифровки сканов книг в форматы EPUB, Word, Markdown и PDF.",
+     "url": "https://github.com/iw4p/ketab-ocr"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 2,
+   "delta_pp": 0.65,
+   "name": "Data Engineering",
+   "share": 0.006514657980456026,
+   "stars": 249,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "kepano/interoperable",
+     "stars": 126,
+     "summary": "Инициатива по продвижению открытых форматов данных и протоколов для обеспечения совместимости между различными приложениями.",
+     "url": "https://github.com/kepano/interoperable"
+    },
+    {
+     "full_name": "savefimvasil/segsmith",
+     "stars": 123,
+     "summary": "Локальный инструмент для автоматической сегментации и аннотирования изображений с использованием моделей SAM 3 и OneFormer.",
+     "url": "https://github.com/savefimvasil/segsmith"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 2,
+   "delta_pp": 0.65,
+   "name": "DevOps and Infrastructure",
+   "share": 0.006514657980456026,
+   "stars": 228,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "MiaAI-Lab/GLM-5.3-Flash-1210-DGX-Spark",
+     "stars": 116,
+     "summary": "Инструментарий для развертывания и обслуживания языковых моделей на серверах NVIDIA DGX Spark с использованием оптимизированного движка.",
+     "url": "https://github.com/MiaAI-Lab/GLM-5.3-Flash-1210-DGX-Spark"
+    },
+    {
+     "full_name": "arthurrasmusson/open-iov",
+     "stars": 112,
+     "summary": "Слой виртуализации для GPU NVIDIA, позволяющий использовать драйверы без модификаций в виртуальных машинах.",
+     "url": "https://github.com/arthurrasmusson/open-iov"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 2,
+   "delta_pp": 0.65,
+   "name": "System Utilities and Optimization",
+   "share": 0.006514657980456026,
+   "stars": 218,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "VidelmaSR04/fps-tweaks-support",
+     "stars": 109,
+     "summary": "Скрипт для автоматизации оптимизации Windows с целью повышения FPS в играх и возможностью отката изменений.",
+     "url": "https://github.com/VidelmaSR04/fps-tweaks-support"
+    },
+    {
+     "full_name": "abooodix0/SysMetricMeasurement",
+     "stars": 109,
+     "summary": "Монитор процессов для iOS, отображающий использование CPU и RAM, а также детализированную информацию о потоках.",
+     "url": "https://github.com/abooodix0/SysMetricMeasurement"
+    }
+   ]
+  },
+  {
+   "baseline_share": 0.0,
+   "count": 1,
+   "delta_pp": 0.33,
+   "name": "Web Frameworks",
+   "share": 0.003257328990228013,
+   "stars": 94,
+   "status": "steady",
+   "top": [
+    {
+     "full_name": "FastLara/laravel",
+     "stars": 94,
+     "summary": "Оптимизированная версия фреймворка Laravel, сфокусированная на повышении производительности и снижении накладных расходов.",
+     "url": "https://github.com/FastLara/laravel"
+    }
+   ]
+  }
+ ],
+ "week": "2026-W50"
+}

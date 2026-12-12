@@ -1,6 +1,34 @@
 {
- "feature_aliases": {},
- "theme_aliases": {},
+ "feature_aliases": {
+  "adblock": "adblocker",
+  "agent orchestration": "agent framework",
+  "agent skills": "agent skill",
+  "ai agents": "ai-agent",
+  "ai coding agent": "ai coding agents",
+  "ai-agents": "ai-agent",
+  "claude code plugin": "claude code",
+  "codex plugin": "codex",
+  "image generation": "text-to-image",
+  "lean4": "lean 4",
+  "local inference": "local llm inference",
+  "mcp": "mcp server",
+  "node.js": "nodejs",
+  "transformers": "transformer",
+  "video generation": "text-to-video"
+ },
+ "theme_aliases": {
+  "ai apps": "LLM Apps",
+  "audio processing": "Generative Media",
+  "automation and scraping": "Automation and Scraping",
+  "computer vision and ocr": "Computer Vision and OCR",
+  "computer vision applications": "Computer Vision and OCR",
+  "emulators and runtimes": "Desktop Apps",
+  "game automation tools": "Automation and Scraping",
+  "music tech tools": "Generative Media",
+  "open data standards": "Data Engineering",
+  "system optimization": "System Utilities and Optimization",
+  "system utilities": "System Utilities and Optimization"
+ },
  "themes": [
   {
    "description": "Agents and assistants that write, review or refactor code",
@@ -117,6 +145,14 @@
   {
    "description": "Bots, scrapers, browser automation and workflows",
    "name": "Automation and Scraping"
+  },
+  {
+   "description": "Tools for system maintenance, performance tuning, and low-level OS utilities.",
+   "name": "System Utilities and Optimization"
+  },
+  {
+   "description": "Libraries and applications for image analysis, object detection, and optical character recognition.",
+   "name": "Computer Vision and OCR"
   }
  ]
 }
