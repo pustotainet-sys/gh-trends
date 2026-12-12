@@ -21,6 +21,8 @@ def test_records_roundtrip(tmp_path: Path) -> None:
     assert written == 0, "пустая запись ничего не создаёт"
     assert list(store.iter_records()) == [*first, make_record("acme/c")], "записи совпадают"
     assert store.seen_names() == {"acme/a", "acme/b", "acme/c"}, store.seen_names()
+    assert store.records_on(DAY) == first, "записи одного дня"
+    assert store.records_on(DAY - timedelta(days=1)) == [], "дня без сбора нет"
 
 
 def test_empty_store(tmp_path: Path) -> None:

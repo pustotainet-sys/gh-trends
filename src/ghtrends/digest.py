@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+from collections import Counter
+from datetime import date
 from html import escape
 
+from ghtrends.records import RepoRecord
+from ghtrends.taxonomy import Taxonomy
 from ghtrends.trends import FeatureTrend, Status, ThemeTrend, TrendReport
 
 MAX_MESSAGE_CHARS = 4000  # лимит Telegram 4096, с запасом
@@ -11,6 +15,9 @@ TOP_THEMES = 8
 MOVERS = 6
 PERCENT = 100.0
 DATE_FORMAT = "%d.%m"
+DAY_FORMAT = "%d.%m.%Y"
+DAY_TOP_THEMES = 10
+DAY_TOP_REPOS = 7
 
 
 def format_digest(report: TrendReport) -> str:
@@ -65,6 +72,27 @@ def format_theme(report: TrendReport, query: str) -> str | None:
         lines.append(f"• {_link(repo.url, repo.full_name)} ★{repo.stars}")
         if repo.summary:
             lines.append(f"  {escape(repo.summary)}")
+    return _fit(lines)
+
+
+def format_day(day: date, records: list[RepoRecord], taxonomy: Taxonomy) -> str:
+    """Сводка одного сбора: без сравнения с прошлым, только что появилось."""
+    projects = [record for record in records if record.noise is None]
+    lines = [
+        f"<b>Сбор за {day.strftime(DAY_FORMAT)}</b>",
+        f"Новых проектов: {len(projects)} (ещё {len(records) - len(projects)} отсеяно как шум)",
+    ]
+    if not projects:
+        return _fit(lines)
+    themes = Counter(taxonomy.theme_of(rec.theme, rec.new_theme) for rec in projects)
+    lines += ["", "<b>Темы</b>"]
+    lines += [f"• {escape(name)} — {count}" for name, count in themes.most_common(DAY_TOP_THEMES)]
+    lines += ["", "<b>Самые звёздные</b>"]
+    for record in sorted(projects, key=lambda rec: (-rec.stars, rec.full_name))[:DAY_TOP_REPOS]:
+        theme = taxonomy.theme_of(record.theme, record.new_theme)
+        lines.append(f"• {_link(record.url, record.full_name)} ★{record.stars} · {escape(theme)}")
+        if record.summary:
+            lines.append(f"  {escape(record.summary)}")
     return _fit(lines)
 
 

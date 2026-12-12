@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 import asyncio
-import json
+import hashlib
 import logging
 import subprocess
 from collections.abc import Sequence
@@ -14,6 +14,7 @@ from datetime import date
 from pathlib import Path
 from typing import Protocol
 
+from pydantic import BaseModel, ValidationError
 from telegram import BotCommand, LinkPreviewOptions, Update
 from telegram.constants import ParseMode
 from telegram.error import TelegramError
@@ -21,8 +22,7 @@ from telegram.ext import Application, CommandHandler, ContextTypes
 
 from ghtrends.config import BotSettings
 from ghtrends.datastore import DataStore
-from ghtrends.digest import format_digest, format_theme, format_theme_list
-from ghtrends.jsonutil import as_dict, as_str
+from ghtrends.digest import format_day, format_digest, format_theme, format_theme_list
 from ghtrends.logs import setup_logging
 from ghtrends.trends import TrendReport
 
@@ -31,11 +31,11 @@ log = logging.getLogger(__name__)
 GIT_TIMEOUT_S = 120
 FIRST_SYNC_DELAY_S = 10
 SECONDS_IN_MINUTE = 60
-STATE_LAST_SENT = "last_sent_week"
 DATA_DIR = "data"
 NO_LINK_PREVIEW = LinkPreviewOptions(is_disabled=True)
 DATE_FORMAT = "%d.%m.%Y"
 COMMANDS = (
+    ("today", "сводка последнего ежедневного сбора"),
     ("trends", "дайджест последней недели"),
     ("themes", "все темы недели"),
     ("theme", "тема подробно: /theme <название>"),
@@ -109,24 +109,43 @@ def format_sync_status(
     return f"{headline}\nПоследний сбор: {collected}\nПоследний отчёт: {last_week or 'ещё не было'}"
 
 
-def read_last_sent(state_path: Path) -> str:
+class SentState(BaseModel):
+    """Какой отчёт уже разослан: неделя и подпись содержимого."""
+
+    week: str = ""
+    signature: str = ""
+
+
+def report_signature(report: TrendReport) -> str:
+    return hashlib.sha256(report.model_dump_json().encode()).hexdigest()
+
+
+def read_sent_state(state_path: Path) -> SentState:
     try:
-        return as_str(
-            as_dict(json.loads(state_path.read_text(encoding="utf-8"))).get(STATE_LAST_SENT)
-        )
-    except (OSError, json.JSONDecodeError):
-        return ""
+        return SentState.model_validate_json(state_path.read_text(encoding="utf-8"))
+    except (OSError, ValidationError):
+        return SentState()
 
 
-def write_last_sent(state_path: Path, week: str) -> None:
+def write_sent_state(state_path: Path, report: TrendReport) -> None:
+    state = SentState(week=report.week, signature=report_signature(report))
     state_path.parent.mkdir(parents=True, exist_ok=True)
-    state_path.write_text(json.dumps({STATE_LAST_SENT: week}), encoding="utf-8")
+    state_path.write_text(state.model_dump_json(), encoding="utf-8")
 
 
 def pending_digest(store: DataStore, state_path: Path) -> TrendReport | None:
-    """Отчёт, который ещё не рассылали, или None."""
+    """Отчёт, который ещё не рассылали: новая неделя или пересчитанная прежняя.
+
+    Предварительный отчёт по текущей неделе потом пересчитывается целиком, и
+    полную версию тоже нужно разослать, поэтому сравнивается и содержимое.
+    """
     report = store.latest_trends()
-    if report is None or report.week <= read_last_sent(state_path):
+    if report is None:
+        return None
+    sent = read_sent_state(state_path)
+    if report.week < sent.week:
+        return None
+    if report.week == sent.week and report_signature(report) == sent.signature:
         return None
     return report
 
@@ -146,6 +165,16 @@ class TrendsBot:
     async def start(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if await self._allowed(update):
             await self._reply(update, HELP_TEXT)
+
+    async def today(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        if not await self._allowed(update):
+            return
+        day = self._store.latest_collection_day()
+        if day is None:
+            await self._reply(update, "Сборов пока не было.")
+            return
+        text = format_day(day, self._store.records_on(day), self._store.load_taxonomy())
+        await self._reply(update, text)
 
     async def trends(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if not await self._allowed(update):
@@ -205,7 +234,7 @@ class TrendsBot:
                 )
             except TelegramError as exc:
                 log.warning("дайджест не доставлен в чат %s: %s", chat_id, exc)
-        write_last_sent(self._settings.state_path, report.week)
+        write_sent_state(self._settings.state_path, report)
 
     async def _allowed(self, update: Update) -> bool:
         chat = update.effective_chat
@@ -233,6 +262,7 @@ def main() -> None:
     app = Application.builder().token(settings.token).post_init(bot.register_commands).build()
     app.add_handler(CommandHandler("start", bot.start))
     app.add_handler(CommandHandler("help", bot.start))
+    app.add_handler(CommandHandler("today", bot.today))
     app.add_handler(CommandHandler("trends", bot.trends))
     app.add_handler(CommandHandler("themes", bot.themes))
     app.add_handler(CommandHandler("theme", bot.theme))

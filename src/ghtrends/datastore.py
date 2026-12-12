@@ -39,6 +39,14 @@ class DataStore:
                     if line.strip():
                         yield RepoRecord.model_validate_json(line)
 
+    def records_on(self, day: date) -> list[RepoRecord]:
+        """Записи одного дня сбора: читается только файл этого дня."""
+        path = self._repos / f"{day.isoformat()}.jsonl"
+        if not path.is_file():
+            return []
+        with path.open(encoding="utf-8") as lines:
+            return [RepoRecord.model_validate_json(line) for line in lines if line.strip()]
+
     def append(self, day: date, records: Iterable[RepoRecord]) -> int:
         rows = [record.model_dump_json() + "\n" for record in records]
         if not rows:

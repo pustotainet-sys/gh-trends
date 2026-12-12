@@ -4,7 +4,14 @@ from datetime import timedelta
 
 import pytest
 
-from ghtrends.digest import MAX_MESSAGE_CHARS, format_digest, format_theme, format_theme_list
+from ghtrends.digest import (
+    MAX_MESSAGE_CHARS,
+    format_day,
+    format_digest,
+    format_theme,
+    format_theme_list,
+)
+from ghtrends.records import RepoRecord
 from ghtrends.trends import TrendReport, compute
 from tests.factories import DAY, make_record, make_taxonomy
 
@@ -76,3 +83,54 @@ def test_format_theme_list() -> None:
     text = format_theme_list(report)
     # Assert
     assert "• Agents — 5" in text and "• Databases — 5" in text, text
+
+
+@pytest.mark.parametrize(
+    ("records", "expected", "absent"),
+    [
+        (
+            [
+                make_record("acme/big", stars=900),
+                make_record("acme/small", stars=20, theme="Databases"),
+                make_record("acme/spam", stars=5000, noise="star-farm"),
+                make_record("acme/new", theme=None, new_theme="Robot Pets"),
+            ],
+            [
+                "Сбор за 07.12.2026",
+                "Новых проектов: 3 (ещё 1 отсеяно как шум)",
+                "• Agents — 1",
+                "• Other — 1",
+                "acme/big</a> ★900 · Agents",
+            ],
+            ["acme/spam"],
+        ),
+        (
+            [make_record("acme/spam", noise="llm")],
+            ["Новых проектов: 0 (ещё 1 отсеяно как шум)"],
+            ["Темы", "Самые звёздные"],
+        ),
+        (
+            [make_record("acme/<x>", stars=10)],
+            ["acme/&lt;x&gt;"],
+            ["acme/<x>"],
+        ),
+    ],
+    ids=["mixed", "only-noise", "escaped"],
+)
+def test_format_day(records: list[RepoRecord], expected: list[str], absent: list[str]) -> None:
+    # Arrange — записи из параметров
+    # Act
+    text = format_day(DAY, records, make_taxonomy())
+    # Assert
+    assert all(part in text for part in expected), text
+    assert not any(part in text for part in absent), text
+
+
+def test_format_day_fits_limit() -> None:
+    # Arrange
+    records = [make_record(f"acme/r{n}", stars=n) for n in range(50)]
+    records = [rec.model_copy(update={"summary": "x" * 900}) for rec in records]
+    # Act
+    text = format_day(DAY, records, make_taxonomy())
+    # Assert
+    assert len(text) <= MAX_MESSAGE_CHARS, len(text)

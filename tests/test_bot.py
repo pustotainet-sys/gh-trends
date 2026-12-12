@@ -9,13 +9,14 @@ import pytest
 from telegram import LinkPreviewOptions
 
 from ghtrends.bot import (
+    SentState,
     TrendsBot,
     format_sync_status,
     git_head,
     git_pull,
     pending_digest,
-    read_last_sent,
-    write_last_sent,
+    read_sent_state,
+    write_sent_state,
 )
 from ghtrends.config import BotSettings
 from ghtrends.datastore import DataStore
@@ -24,39 +25,57 @@ from tests.factories import DAY, make_record, make_taxonomy
 
 
 @pytest.mark.parametrize(
-    ("last_sent", "expected_week"),
-    [(None, "2026-W50"), ("2026-W49", "2026-W50"), ("2026-W50", None), ("2026-W51", None)],
-    ids=["never-sent", "older-sent", "already-sent", "newer-sent"],
+    ("sent", "expected_week"),
+    [
+        (None, "2026-W50"),
+        (SentState(week="2026-W49", signature="x"), "2026-W50"),
+        ("same-report", None),
+        (SentState(week="2026-W50", signature="preliminary"), "2026-W50"),
+        (SentState(week="2026-W50"), "2026-W50"),
+        (SentState(week="2026-W51", signature="x"), None),
+    ],
+    ids=[
+        "never-sent",
+        "older-sent",
+        "already-sent",
+        "recomputed-same-week",
+        "legacy-state-without-signature",
+        "newer-sent",
+    ],
 )
-def test_pending_digest(tmp_path: Path, last_sent: str | None, expected_week: str | None) -> None:
+def test_pending_digest(
+    tmp_path: Path, sent: SentState | str | None, expected_week: str | None
+) -> None:
     # Arrange
     store = DataStore(tmp_path / "data")
-    store.save_trends(compute([make_record()], make_taxonomy(), DAY))
+    report = compute([make_record()], make_taxonomy(), DAY)
+    store.save_trends(report)
     state = tmp_path / "state" / "bot.json"
-    if last_sent:
-        write_last_sent(state, last_sent)
+    if sent == "same-report":
+        write_sent_state(state, report)
+    elif isinstance(sent, SentState):
+        state.parent.mkdir(parents=True)
+        state.write_text(sent.model_dump_json())
     # Act
-    report = pending_digest(store, state)
+    pending = pending_digest(store, state)
     # Assert
-    assert (report.week if report else None) == expected_week, f"получили {report}"
+    assert (pending.week if pending else None) == expected_week, f"получили {pending}"
 
 
 @pytest.mark.parametrize(
-    ("content", "expected"),
-    [(None, ""), ("not json", ""), ('{"last_sent_week": 5}', ""), ('["x"]', "")],
+    "content",
+    [None, "not json", '{"week": 5}', '["x"]'],
     ids=["missing", "broken", "wrong-type", "not-object"],
 )
-def test_read_last_sent_tolerates_bad_state(
-    tmp_path: Path, content: str | None, expected: str
-) -> None:
+def test_read_sent_state_tolerates_bad_state(tmp_path: Path, content: str | None) -> None:
     # Arrange
     state = tmp_path / "bot.json"
     if content is not None:
         state.write_text(content)
     # Act
-    week = read_last_sent(state)
+    sent = read_sent_state(state)
     # Assert
-    assert week == expected, f"получили {week!r}"
+    assert sent == SentState(), f"получили {sent}"
 
 
 def test_git_pull(tmp_path: Path) -> None:
