@@ -5,34 +5,35 @@ import json
 import httpx
 import pytest
 
-from ghtrends.llm import LLMClient, LLMError
+from ghtrends.llm import MAX_RATE_LIMIT_WAITS, LLMClient, LLMError
 
+GEMINI_HOST = "generativelanguage.googleapis.com"
 GEMINI_OK = {"candidates": [{"content": {"parts": [{"text": '{"ok": "gemini"}'}]}}]}
 ROUTER_OK = {"choices": [{"message": {"content": '```json\n{"ok": "router"}\n```'}}]}
 GEMINI_BAD = {"candidates": [{"content": {"parts": [{"text": "not json"}]}}]}
 GEMINI_EMPTY: dict[str, list[object]] = {"candidates": []}
-QUOTA_7S = {
+RATE_7S = {
     "error": {
         "code": 429,
         "message": "You exceeded your current quota,\n  please check your plan.",
-        "details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "7s"}],
+        "details": [
+            {
+                "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                "violations": [{"quotaId": "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"}],
+            },
+            {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "7s"},
+        ],
     }
 }
-
-
-class FakeTime:
-    """Часы, которые сдвигает sleep: паузы после 429 проверяются без ожидания."""
-
-    def __init__(self) -> None:
-        self.now = 1000.0
-        self.sleeps: list[float] = []
-
-    def sleep(self, seconds: float) -> None:
-        self.sleeps.append(seconds)
-        self.now += seconds
-
-    def clock(self) -> float:
-        return self.now
+DAILY_QUOTA = {
+    "error": {
+        "code": 429,
+        "details": [
+            {"violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]},
+            {"retryDelay": "40s"},
+        ],
+    }
+}
 
 
 class Script:
@@ -45,26 +46,27 @@ class Script:
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(request)
-        queue = self.gemini if "googleapis" in request.url.host else self.router
+        queue = self.gemini if request.url.host == GEMINI_HOST else self.router
         status, body = queue.pop(0) if queue else (500, {"error": "exhausted"})
         return httpx.Response(status, json=body)
+
+    def gemini_calls(self) -> int:
+        return sum(1 for request in self.requests if request.url.host == GEMINI_HOST)
 
 
 def make_client(
     script: Script,
     gemini_key: str = "g-key",
     router_key: str = "r-key",
-    fake_time: FakeTime | None = None,
+    sleeps: list[float] | None = None,
 ) -> LLMClient:
-    timer = fake_time or FakeTime()
     return LLMClient(
         gemini_key,
         ("g1",),
         router_key,
         ("r1",),
         http=httpx.Client(transport=httpx.MockTransport(script)),
-        sleep=timer.sleep,
-        clock=timer.clock,
+        sleep=(sleeps if sleeps is not None else []).append,
     )
 
 
@@ -73,7 +75,8 @@ def make_client(
     [
         ([(200, GEMINI_OK)], [], {"ok": "gemini"}),
         ([(503, {}), (200, GEMINI_OK)], [], {"ok": "gemini"}),
-        ([(429, QUOTA_7S)], [(200, ROUTER_OK)], {"ok": "router"}),
+        ([(429, RATE_7S), (429, RATE_7S), (200, GEMINI_OK)], [(200, ROUTER_OK)], {"ok": "gemini"}),
+        ([(429, DAILY_QUOTA)], [(200, ROUTER_OK)], {"ok": "router"}),
         ([(400, {"error": "bad"})], [(200, ROUTER_OK)], {"ok": "router"}),
         ([(200, GEMINI_BAD)], [(200, ROUTER_OK)], {"ok": "router"}),
         ([(200, GEMINI_EMPTY)] * 3, [(200, ROUTER_OK)], {"ok": "router"}),
@@ -82,11 +85,12 @@ def make_client(
     ids=[
         "gemini-ok",
         "retry-5xx",
-        "429-falls-back-at-once",
+        "429-waits-and-stays-on-model",
+        "daily-quota-falls-back",
         "4xx-falls-back",
         "non-json-falls-back",
         "empty-falls-back",
-        "retries-exhausted",
+        "5xx-exhausted-falls-back",
     ],
 )
 def test_complete_json_chain(
@@ -98,6 +102,53 @@ def test_complete_json_chain(
     parsed = client.complete_json("system", "user")
     # Assert
     assert parsed == expected, f"получили {parsed}"
+
+
+@pytest.mark.parametrize(
+    ("rate_limited", "expected_sleeps"),
+    [
+        (RATE_7S, [7.0]),
+        ({"error": {"code": 429}}, [60.0]),
+        ({"error": {"details": [{"retryDelay": "900s"}]}}, [120.0]),
+        ({"error": {"details": [{"retryDelay": "1.5s"}]}}, [1.5]),
+    ],
+    ids=["retry-info", "default", "capped", "fractional"],
+)
+def test_rate_limit_wait(rate_limited: object, expected_sleeps: list[float]) -> None:
+    # Arrange
+    sleeps: list[float] = []
+    script = Script([(429, rate_limited), (200, GEMINI_OK)], [])
+    client = make_client(script, sleeps=sleeps)
+    # Act
+    parsed = client.complete_json("system", "user")
+    # Assert
+    assert parsed == {"ok": "gemini"}, f"получили {parsed}"
+    assert sleeps == expected_sleeps, f"паузы {sleeps}"
+    assert script.gemini_calls() == 2, "повтор той же модели"
+
+
+def test_endless_rate_limit_falls_back() -> None:
+    # Arrange
+    script = Script([(429, RATE_7S)] * (MAX_RATE_LIMIT_WAITS + 1), [(200, ROUTER_OK)])
+    client = make_client(script)
+    # Act
+    parsed = client.complete_json("system", "user")
+    # Assert
+    assert parsed == {"ok": "router"}, f"получили {parsed}"
+    assert script.gemini_calls() == MAX_RATE_LIMIT_WAITS + 1, script.gemini_calls()
+
+
+def test_daily_quota_skips_model_for_rest_of_run() -> None:
+    # Arrange
+    script = Script([(429, DAILY_QUOTA), (200, GEMINI_OK)], [(200, ROUTER_OK)] * 2)
+    sleeps: list[float] = []
+    client = make_client(script, sleeps=sleeps)
+    # Act
+    first = client.complete_json("system", "user")
+    second = client.complete_json("system", "user")
+    # Assert
+    assert (first, second) == ({"ok": "router"}, {"ok": "router"}), (first, second)
+    assert script.gemini_calls() == 1 and sleeps == [], (script.gemini_calls(), sleeps)
 
 
 def test_complete_json_raises_when_all_fail() -> None:
@@ -122,6 +173,16 @@ def test_keys_only_in_headers() -> None:
     assert "SECRET" not in json.dumps(json.loads(router_request.content)), "ключ не в теле"
 
 
+def test_error_logged_on_one_line(caplog: pytest.LogCaptureFixture) -> None:
+    # Arrange
+    client = make_client(Script([(429, RATE_7S), (200, GEMINI_OK)], []))
+    # Act
+    client.complete_json("system", "user")
+    # Assert
+    warning = next(rec.getMessage() for rec in caplog.records if "HTTP 429" in rec.getMessage())
+    assert warning.endswith("You exceeded your current quota, please check your plan."), warning
+
+
 @pytest.mark.parametrize(
     ("gemini_key", "router_key", "expected"),
     [("g", "", True), ("", "r", True), ("", "", False)],
@@ -134,65 +195,3 @@ def test_available(gemini_key: str, router_key: str, expected: bool) -> None:
     available = client.available()
     # Assert
     assert available is expected, f"available={available}"
-
-
-@pytest.mark.parametrize(
-    ("gemini", "router_key", "expected_sleeps", "expected_gemini_calls"),
-    [
-        ([(429, QUOTA_7S), (200, GEMINI_OK)], "", [7.0], 2),
-        ([(429, {}), (200, GEMINI_OK)], "", [60.0], 2),
-        (
-            [(429, {"error": {"details": [{"retryDelay": "900s"}]}}), (200, GEMINI_OK)],
-            "",
-            [120.0],
-            2,
-        ),
-    ],
-    ids=["retry-info-delay", "default-delay", "delay-capped"],
-)
-def test_waits_when_every_model_cools_down(
-    gemini: list[tuple[int, object]],
-    router_key: str,
-    expected_sleeps: list[float],
-    expected_gemini_calls: int,
-) -> None:
-    # Arrange
-    script = Script(gemini, [])
-    timer = FakeTime()
-    client = make_client(script, router_key=router_key, fake_time=timer)
-    # Act
-    parsed = client.complete_json("system", "user")
-    # Assert
-    assert parsed == {"ok": "gemini"}, f"получили {parsed}"
-    assert timer.sleeps == expected_sleeps, f"паузы {timer.sleeps}"
-    assert len(script.requests) == expected_gemini_calls, f"запросов {len(script.requests)}"
-
-
-def test_cooled_model_is_skipped_until_pause_ends() -> None:
-    # Arrange
-    script = Script([(429, QUOTA_7S), (200, GEMINI_OK)], [(200, ROUTER_OK), (200, ROUTER_OK)])
-    timer = FakeTime()
-    client = make_client(script, fake_time=timer)
-    # Act
-    first = client.complete_json("system", "user")
-    second = client.complete_json("system", "user")
-    timer.now += 8
-    third = client.complete_json("system", "user")
-    # Assert
-    hosts = [request.url.host for request in script.requests]
-    assert (first, second, third) == ({"ok": "router"}, {"ok": "router"}, {"ok": "gemini"}), (
-        first,
-        second,
-        third,
-    )
-    assert hosts.count("generativelanguage.googleapis.com") == 2, hosts
-
-
-def test_error_logged_on_one_line(caplog: pytest.LogCaptureFixture) -> None:
-    # Arrange
-    client = make_client(Script([(429, QUOTA_7S)], [(200, ROUTER_OK)]))
-    # Act
-    client.complete_json("system", "user")
-    # Assert
-    warning = next(rec.getMessage() for rec in caplog.records if "HTTP 429" in rec.getMessage())
-    assert warning.endswith("You exceeded your current quota, please check your plan."), warning

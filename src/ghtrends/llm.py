@@ -1,4 +1,8 @@
-"""LLM с цепочкой фолбэков: Gemini → OpenRouter, до трёх попыток на модель.
+"""LLM: работа сосредоточена на первой (сильной) модели цепочки.
+
+На 429 ждём столько, сколько попросил сервер, и повторяем ту же модель. К следующей
+модели переходим только при серьёзных сбоях: исчерпана суточная квота, ошибка 4xx,
+ответ не JSON, повторяющиеся 5xx и сетевые ошибки.
 
 Ключи уходят только в заголовках запросов и никогда не пишутся в лог.
 """
@@ -27,8 +31,10 @@ ERROR_BODY_CHARS = 200
 RETRY_BACKOFF_S = 2.0
 TOO_MANY_REQUESTS = 429
 SERVER_ERROR_STATUS = 500
-DEFAULT_COOLDOWN_S = 60.0
-MAX_COOLDOWN_S = 120.0
+DEFAULT_RATE_LIMIT_WAIT_S = 60.0
+MAX_RATE_LIMIT_WAIT_S = 120.0
+MAX_RATE_LIMIT_WAITS = 10  # дальше лимит не отпускает — считаем сбоем модели
+DAILY_QUOTA_MARKER = "perday"
 RETRY_DELAY = re.compile(r"^(\d+(?:\.\d+)?)s$")
 
 
@@ -45,7 +51,6 @@ class LLMClient:
         openrouter_models: tuple[str, ...],
         http: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
-        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._gemini_key = gemini_key
         self._gemini_models = gemini_models
@@ -53,9 +58,8 @@ class LLMClient:
         self._openrouter_models = openrouter_models
         self._http = http if http is not None else httpx.Client(timeout=TIMEOUT_S)
         self._sleep = sleep
-        self._clock = clock
-        # модель упёрлась в лимит (429) — до этого момента её пропускаем
-        self._cooldown_until: dict[str, float] = {}
+        # модели с исчерпанной суточной квотой: до конца прогона не вызываем
+        self._exhausted: set[str] = set()
 
     def close(self) -> None:
         self._http.close()
@@ -64,35 +68,14 @@ class LLMClient:
         return bool(self._gemini_key or self._openrouter_key)
 
     def complete_json(self, system: str, user: str) -> dict[str, object]:
-        """JSON-объект от первой модели цепочки, которая ответила корректно.
-
-        Модели на паузе после 429 пропускаются. Если пауза мешает всем оставшимся,
-        клиент дожидается ближайшей и проходит цепочку ещё раз.
-        """
-        parsed = self._pass(system, user)
-        if parsed is None:
-            wait = self._earliest_cooldown()
-            if wait is not None:
-                log.info("все модели на паузе после 429, жду %.0f с", wait)
-                self._sleep(wait)
-                parsed = self._pass(system, user)
-        if parsed is None:
-            raise LLMError("ни одна модель не вернула корректный JSON")
-        return parsed
-
-    def _pass(self, system: str, user: str) -> dict[str, object] | None:
+        """JSON-объект от первой модели цепочки, которая ответила корректно."""
         for provider, model in self._chain():
-            if self._cooldown_until.get(model, 0.0) > self._clock():
+            if model in self._exhausted:
                 continue
             parsed = self._try_model(provider, model, system, user)
             if parsed is not None:
                 return parsed
-        return None
-
-    def _earliest_cooldown(self) -> float | None:
-        now = self._clock()
-        waits = [until - now for until in self._cooldown_until.values() if until > now]
-        return min(waits) if waits else None
+        raise LLMError("ни одна модель не вернула корректный JSON")
 
     def _chain(self) -> list[tuple[str, str]]:
         chain: list[tuple[str, str]] = []
@@ -105,27 +88,36 @@ class LLMClient:
     def _try_model(
         self, provider: str, model: str, system: str, user: str
     ) -> dict[str, object] | None:
-        for attempt in range(1, MAX_ATTEMPTS_PER_MODEL + 1):
-            retry_left = attempt < MAX_ATTEMPTS_PER_MODEL
+        attempt = 0
+        rate_limit_waits = 0
+        while True:
             try:
                 text = self._call(provider, model, system, user)
             except httpx.HTTPStatusError as exc:
-                status = exc.response.status_code
-                log.warning(
-                    "%s %s: HTTP %s %s", provider, model, status, _error_message(exc.response)
-                )
+                response = exc.response
+                status = response.status_code
+                log.warning("%s %s: HTTP %s %s", provider, model, status, _error_message(response))
                 if status == TOO_MANY_REQUESTS:
-                    cooldown = _retry_delay(exc.response)
-                    self._cooldown_until[model] = self._clock() + cooldown
-                    log.info("%s %s: пауза %.0f с, следующая модель", provider, model, cooldown)
-                    return None
-                if retry_left and _transient(status):
+                    if _daily_quota_exhausted(response):
+                        log.warning("%s %s: суточная квота исчерпана", provider, model)
+                        self._exhausted.add(model)
+                        return None
+                    rate_limit_waits += 1
+                    if rate_limit_waits > MAX_RATE_LIMIT_WAITS:
+                        return None
+                    wait = _retry_delay(response)
+                    log.info("%s %s: лимит запросов, жду %.0f с", provider, model, wait)
+                    self._sleep(wait)
+                    continue
+                attempt += 1
+                if attempt < MAX_ATTEMPTS_PER_MODEL and _transient(status):
                     self._sleep(RETRY_BACKOFF_S * attempt)
                     continue
                 return None
             except (httpx.TransportError, LLMError) as exc:
                 log.warning("%s %s: %s %s", provider, model, type(exc).__name__, exc)
-                if retry_left:
+                attempt += 1
+                if attempt < MAX_ATTEMPTS_PER_MODEL:
                     self._sleep(RETRY_BACKOFF_S * attempt)
                     continue
                 return None
@@ -135,7 +127,6 @@ class LLMClient:
                 return None
             log.info("%s %s: ответ получен", provider, model)
             return parsed
-        return None
 
     def _call(self, provider: str, model: str, system: str, user: str) -> str:
         if provider == PROVIDER_GEMINI:
@@ -210,8 +201,17 @@ def _retry_delay(response: httpx.Response) -> float:
     for detail in as_list(_error_body(response).get("details")):
         match = RETRY_DELAY.match(as_str(as_dict(detail).get("retryDelay")))
         if match:
-            return min(float(match.group(1)), MAX_COOLDOWN_S)
+            return min(float(match.group(1)), MAX_RATE_LIMIT_WAIT_S)
     header = response.headers.get("retry-after", "")
     if header.isdigit():
-        return min(float(header), MAX_COOLDOWN_S)
-    return DEFAULT_COOLDOWN_S
+        return min(float(header), MAX_RATE_LIMIT_WAIT_S)
+    return DEFAULT_RATE_LIMIT_WAIT_S
+
+
+def _daily_quota_exhausted(response: httpx.Response) -> bool:
+    """Gemini помечает суточные квоты в QuotaFailure: quotaId вида ...PerDay..."""
+    for detail in as_list(_error_body(response).get("details")):
+        for violation in as_list(as_dict(detail).get("violations")):
+            if DAILY_QUOTA_MARKER in as_str(as_dict(violation).get("quotaId")).casefold():
+                return True
+    return False
