@@ -19,9 +19,13 @@ REPO_INDEX = re.compile(r'<repo i="(\d+)">')
 
 
 class FakeSource:
-    def __init__(self, by_day: dict[date, list[RepoInfo]]) -> None:
+    def __init__(
+        self, by_day: dict[date, list[RepoInfo]], followers: dict[str, int] | None = None
+    ) -> None:
         self.by_day = by_day
+        self.followers = followers or {}
         self.readmes: list[str] = []
+        self.owners: list[str] = []
 
     def search_created_on(self, day: date, min_stars: int) -> list[RepoInfo]:
         return self.by_day.get(day, [])
@@ -29,6 +33,10 @@ class FakeSource:
     def readme(self, full_name: str) -> str:
         self.readmes.append(full_name)
         return f"# {full_name}\n\n" + "Readme text. " * 30
+
+    def owner_followers(self, login: str) -> int | None:
+        self.owners.append(login)
+        return self.followers.get(login, 10)
 
 
 class FakeLLM:
@@ -134,3 +142,27 @@ def test_prompts_exist() -> None:
     prompt = load_prompt(ROOT / "prompts", ANNOTATE_PROMPT)
     # Assert
     assert '"repos"' in prompt, "промпт описывает формат ответа"
+
+
+def test_run_drops_star_farms_before_readme(store: DataStore, tmp_path: Path) -> None:
+    # Arrange
+    source = FakeSource(
+        {
+            date(2026, 12, 9): [
+                make_repo("farm/cracked-a", stars=108, forks=0),
+                make_repo("farm/cracked-b", stars=109, forks=0),
+                make_repo("real/tool", stars=109, forks=8),
+                make_repo("lonely/tool", stars=108, forks=0),
+            ]
+        },
+        followers={"farm": 0, "lonely": 3},
+    )
+    # Act
+    stats = run(make_settings(tmp_path), store, source, FakeLLM(), "system", TODAY)
+    # Assert
+    noise = {rec.full_name: rec.noise for rec in store.iter_records() if rec.seen_on == TODAY}
+    assert noise["farm/cracked-a"] == "star-farm" and noise["farm/cracked-b"] == "star-farm", noise
+    assert noise["lonely/tool"] != "star-farm", "у владельца есть подписчики"
+    assert source.owners == ["farm", "lonely"], f"владелец запрошен один раз: {source.owners}"
+    assert "farm/cracked-a" not in source.readmes, "README накрутки не скачивается"
+    assert stats.noise == 2 + 1, f"две накрутки + один шум по LLM: {stats}"

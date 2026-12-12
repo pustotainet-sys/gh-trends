@@ -25,7 +25,8 @@ MAX_ATTEMPTS = 4
 MAX_WAIT_S = 90.0
 MIN_WAIT_S = 1.0
 TIMEOUT_S = 30.0
-NO_README_STATUSES = frozenset({404, 451})
+NOT_FOUND = 404
+NO_README_STATUSES = frozenset({NOT_FOUND, 451})
 RATE_LIMIT_STATUSES = frozenset({403, 429})
 SERVER_ERROR_STATUS = 500
 
@@ -117,6 +118,14 @@ class GitHubClient:
             return ""
         response.raise_for_status()
         return response.text
+
+    def owner_followers(self, login: str) -> int | None:
+        """Число подписчиков владельца; None, если аккаунта нет."""
+        response = self._get(f"/users/{login}", None, JSON_ACCEPT)
+        if response.status_code == NOT_FOUND:
+            return None
+        response.raise_for_status()
+        return as_int(as_dict(response.json()).get("followers"))
 
     def _get(
         self, path: str, params: Mapping[str, str | int] | None, accept: str

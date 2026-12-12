@@ -14,6 +14,7 @@ DAY = date(2026, 12, 7)  # понедельник
 def make_repo(
     full_name: str = "acme/tool",
     stars: int = 50,
+    forks: int = 1,
     description: str = "A useful tool",
     topics: tuple[str, ...] = (),
     size_kb: int = 120,
@@ -26,7 +27,7 @@ def make_repo(
         language="Python",
         topics=topics,
         stars=stars,
-        forks=1,
+        forks=forks,
         created_at="2026-12-06T10:00:00Z",
         size_kb=size_kb,
         is_template=is_template,

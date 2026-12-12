@@ -26,7 +26,7 @@ from ghtrends.datastore import DataStore
 from ghtrends.github import GitHubClient, RepoInfo
 from ghtrends.llm import LLMClient, LLMError
 from ghtrends.logs import setup_logging
-from ghtrends.noise import readme_noise, rule_noise
+from ghtrends.noise import needs_farm_check, readme_noise, rule_noise, star_farm
 from ghtrends.records import RepoRecord
 from ghtrends.taxonomy import Taxonomy
 
@@ -41,6 +41,8 @@ class RepoSource(Protocol):
     def search_created_on(self, day: date, min_stars: int) -> list[RepoInfo]: ...
 
     def readme(self, full_name: str) -> str: ...
+
+    def owner_followers(self, login: str) -> int | None: ...
 
 
 class JsonLLM(Protocol):
@@ -83,8 +85,9 @@ def run(
 
     pending: list[RepoForAnnotation] = []
     noise_records: list[RepoRecord] = []
+    followers: dict[str, int | None] = {}
     for repo in queue:
-        reason = rule_noise(repo)
+        reason = rule_noise(repo) or _farm_noise(source, repo, followers)
         readme = (
             "" if reason else clean_readme(source.readme(repo.full_name), settings.readme_chars)
         )
@@ -111,6 +114,15 @@ def run(
         stats.annotated += store.append(today, records)
     log.info("итог: %s", stats.model_dump())
     return stats
+
+
+def _farm_noise(source: RepoSource, repo: RepoInfo, followers: dict[str, int | None]) -> str | None:
+    """Проверка на накрутку; владельца запрашиваем, только если форков подозрительно мало."""
+    if not needs_farm_check(repo):
+        return None
+    if repo.owner not in followers:
+        followers[repo.owner] = source.owner_followers(repo.owner)
+    return star_farm(repo, followers[repo.owner])
 
 
 def _annotate(

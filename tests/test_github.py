@@ -142,3 +142,25 @@ def test_parse_repo(item: object, expected_name: str | None) -> None:
     assert (repo.full_name if repo else None) == expected_name, f"получили {repo}"
     if repo:
         assert repo.topics == ("cli",) and repo.description == "", repo
+
+
+@pytest.mark.parametrize(
+    ("status", "body", "expected"),
+    [(200, {"followers": 12}, 12), (200, {"followers": 0}, 0), (200, {}, 0), (404, {}, None)],
+    ids=["has-followers", "zero", "missing-field", "no-account"],
+)
+def test_owner_followers(status: int, body: dict[str, int], expected: int | None) -> None:
+    # Arrange
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(status, json=body)
+
+    transport = httpx.MockTransport(handler)
+    client = make_client(transport, [])
+    # Act
+    followers = client.owner_followers("acme")
+    # Assert
+    assert followers == expected, f"получили {followers}"
+    assert requests[0].url.path == "/users/acme", requests[0].url
