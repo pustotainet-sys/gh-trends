@@ -59,6 +59,12 @@ class DataStore:
         _write_json(path, report.model_dump(mode="json"))
         return path
 
+    def latest_collection_day(self) -> date | None:
+        if not self._repos.is_dir():
+            return None
+        days = sorted(path.stem for path in self._repos.glob("*.jsonl"))
+        return date.fromisoformat(days[-1]) if days else None
+
     def trend_weeks(self) -> list[str]:
         if not self._trends.is_dir():
             return []

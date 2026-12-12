@@ -9,9 +9,12 @@ import asyncio
 import json
 import logging
 import subprocess
+from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
+from typing import Protocol
 
-from telegram import LinkPreviewOptions, Update
+from telegram import BotCommand, LinkPreviewOptions, Update
 from telegram.constants import ParseMode
 from telegram.error import TelegramError
 from telegram.ext import Application, CommandHandler, ContextTypes
@@ -31,11 +34,34 @@ SECONDS_IN_MINUTE = 60
 STATE_LAST_SENT = "last_sent_week"
 DATA_DIR = "data"
 NO_LINK_PREVIEW = LinkPreviewOptions(is_disabled=True)
-HELP_TEXT = (
-    "/trends — дайджест последней недели\n"
-    "/themes — все темы недели\n"
-    "/theme <название> — тема подробно"
+DATE_FORMAT = "%d.%m.%Y"
+COMMANDS = (
+    ("trends", "дайджест последней недели"),
+    ("themes", "все темы недели"),
+    ("theme", "тема подробно: /theme <название>"),
+    ("sync", "подтянуть свежие данные с GitHub"),
 )
+HELP_TEXT = "\n".join(f"/{name} — {description}" for name, description in COMMANDS)
+
+
+class CommandRegistry(Protocol):
+    async def set_my_commands(self, commands: Sequence[BotCommand]) -> bool: ...
+
+
+class BotOwner(Protocol):
+    @property
+    def bot(self) -> CommandRegistry: ...
+
+
+class DigestSender(Protocol):
+    async def send_message(
+        self,
+        chat_id: int | str,
+        text: str,
+        *,
+        parse_mode: str | None = None,
+        link_preview_options: LinkPreviewOptions | None = None,
+    ) -> object: ...
 
 
 def git_pull(repo_dir: Path) -> bool:
@@ -53,6 +79,34 @@ def git_pull(repo_dir: Path) -> bool:
     if completed.returncode != 0:
         log.warning("git pull: код %s: %s", completed.returncode, completed.stderr.strip()[:200])
     return completed.returncode == 0
+
+
+def git_head(repo_dir: Path) -> str:
+    """Текущий коммит клона; пустая строка, если git недоступен."""
+    try:
+        completed = subprocess.run(
+            ["git", "-C", str(repo_dir), "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=GIT_TIMEOUT_S,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return completed.stdout.strip() if completed.returncode == 0 else ""
+
+
+def format_sync_status(
+    pulled: bool, changed: bool, last_day: date | None, last_week: str | None
+) -> str:
+    if not pulled:
+        headline = "⚠️ Не удалось подтянуть данные с GitHub, подробности в журнале сервера."
+    elif changed:
+        headline = "✅ Данные обновлены."
+    else:
+        headline = "✅ Новых данных нет, всё актуально."
+    collected = last_day.strftime(DATE_FORMAT) if last_day else "ещё не было"
+    return f"{headline}\nПоследний сбор: {collected}\nПоследний отчёт: {last_week or 'ещё не было'}"
 
 
 def read_last_sent(state_path: Path) -> str:
@@ -81,6 +135,13 @@ class TrendsBot:
     def __init__(self, settings: BotSettings) -> None:
         self._settings = settings
         self._store = DataStore(settings.repo_dir / DATA_DIR)
+        # плановая синхронизация и /sync не должны запускать git pull одновременно
+        self._sync_lock = asyncio.Lock()
+
+    async def register_commands(self, app: BotOwner) -> None:
+        await app.bot.set_my_commands(
+            [BotCommand(name, description) for name, description in COMMANDS]
+        )
 
     async def start(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if await self._allowed(update):
@@ -109,15 +170,37 @@ class TrendsBot:
         text = format_theme(report, query)
         await self._reply(update, text or "Такой темы на этой неделе нет. Список: /themes")
 
-    async def sync(self, context: ContextTypes.DEFAULT_TYPE) -> None:
-        await asyncio.to_thread(git_pull, self._settings.repo_dir)
+    async def sync_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        if not await self._allowed(update):
+            return
+        await self._reply(update, "Подтягиваю данные с GitHub…")
+        pulled, changed = await self.sync_data(context.bot)
+        weeks = self._store.trend_weeks()
+        status = format_sync_status(
+            pulled, changed, self._store.latest_collection_day(), weeks[-1] if weeks else None
+        )
+        await self._reply(update, status)
+
+    async def scheduled_sync(self, context: ContextTypes.DEFAULT_TYPE) -> None:
+        await self.sync_data(context.bot)
+
+    async def sync_data(self, sender: DigestSender) -> tuple[bool, bool]:
+        """git pull и рассылка нового отчёта. Возвращает (pull прошёл, данные изменились)."""
+        async with self._sync_lock:
+            before = await asyncio.to_thread(git_head, self._settings.repo_dir)
+            pulled = await asyncio.to_thread(git_pull, self._settings.repo_dir)
+            after = await asyncio.to_thread(git_head, self._settings.repo_dir)
+            await self._send_pending(sender)
+        return pulled, before != after
+
+    async def _send_pending(self, sender: DigestSender) -> None:
         report = pending_digest(self._store, self._settings.state_path)
         if report is None:
             return
         text = format_digest(report)
         for chat_id in sorted(self._settings.allowed_chats):
             try:
-                await context.bot.send_message(
+                await sender.send_message(
                     chat_id, text, parse_mode=ParseMode.HTML, link_preview_options=NO_LINK_PREVIEW
                 )
             except TelegramError as exc:
@@ -147,16 +230,19 @@ def main() -> None:
     setup_logging()
     settings = BotSettings.from_env()
     bot = TrendsBot(settings)
-    app = Application.builder().token(settings.token).build()
+    app = Application.builder().token(settings.token).post_init(bot.register_commands).build()
     app.add_handler(CommandHandler("start", bot.start))
     app.add_handler(CommandHandler("help", bot.start))
     app.add_handler(CommandHandler("trends", bot.trends))
     app.add_handler(CommandHandler("themes", bot.themes))
     app.add_handler(CommandHandler("theme", bot.theme))
+    app.add_handler(CommandHandler("sync", bot.sync_command))
     if app.job_queue is None:
         raise RuntimeError("нужен python-telegram-bot[job-queue]")
     app.job_queue.run_repeating(
-        bot.sync, interval=settings.sync_minutes * SECONDS_IN_MINUTE, first=FIRST_SYNC_DELAY_S
+        bot.scheduled_sync,
+        interval=settings.sync_minutes * SECONDS_IN_MINUTE,
+        first=FIRST_SYNC_DELAY_S,
     )
     log.info("бот запущен, разрешённых чатов: %s", len(settings.allowed_chats))
     app.run_polling()
