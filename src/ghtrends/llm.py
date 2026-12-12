@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 from collections.abc import Callable
 
@@ -26,6 +27,9 @@ ERROR_BODY_CHARS = 200
 RETRY_BACKOFF_S = 2.0
 TOO_MANY_REQUESTS = 429
 SERVER_ERROR_STATUS = 500
+DEFAULT_COOLDOWN_S = 60.0
+MAX_COOLDOWN_S = 120.0
+RETRY_DELAY = re.compile(r"^(\d+(?:\.\d+)?)s$")
 
 
 class LLMError(RuntimeError):
@@ -41,6 +45,7 @@ class LLMClient:
         openrouter_models: tuple[str, ...],
         http: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._gemini_key = gemini_key
         self._gemini_models = gemini_models
@@ -48,6 +53,9 @@ class LLMClient:
         self._openrouter_models = openrouter_models
         self._http = http if http is not None else httpx.Client(timeout=TIMEOUT_S)
         self._sleep = sleep
+        self._clock = clock
+        # модель упёрлась в лимит (429) — до этого момента её пропускаем
+        self._cooldown_until: dict[str, float] = {}
 
     def close(self) -> None:
         self._http.close()
@@ -56,12 +64,35 @@ class LLMClient:
         return bool(self._gemini_key or self._openrouter_key)
 
     def complete_json(self, system: str, user: str) -> dict[str, object]:
-        """JSON-объект от первой модели цепочки, которая ответила корректно."""
+        """JSON-объект от первой модели цепочки, которая ответила корректно.
+
+        Модели на паузе после 429 пропускаются. Если пауза мешает всем оставшимся,
+        клиент дожидается ближайшей и проходит цепочку ещё раз.
+        """
+        parsed = self._pass(system, user)
+        if parsed is None:
+            wait = self._earliest_cooldown()
+            if wait is not None:
+                log.info("все модели на паузе после 429, жду %.0f с", wait)
+                self._sleep(wait)
+                parsed = self._pass(system, user)
+        if parsed is None:
+            raise LLMError("ни одна модель не вернула корректный JSON")
+        return parsed
+
+    def _pass(self, system: str, user: str) -> dict[str, object] | None:
         for provider, model in self._chain():
+            if self._cooldown_until.get(model, 0.0) > self._clock():
+                continue
             parsed = self._try_model(provider, model, system, user)
             if parsed is not None:
                 return parsed
-        raise LLMError("ни одна модель не вернула корректный JSON")
+        return None
+
+    def _earliest_cooldown(self) -> float | None:
+        now = self._clock()
+        waits = [until - now for until in self._cooldown_until.values() if until > now]
+        return min(waits) if waits else None
 
     def _chain(self) -> list[tuple[str, str]]:
         chain: list[tuple[str, str]] = []
@@ -80,8 +111,14 @@ class LLMClient:
                 text = self._call(provider, model, system, user)
             except httpx.HTTPStatusError as exc:
                 status = exc.response.status_code
-                body = exc.response.text[:ERROR_BODY_CHARS]
-                log.warning("%s %s: HTTP %s %s", provider, model, status, body)
+                log.warning(
+                    "%s %s: HTTP %s %s", provider, model, status, _error_message(exc.response)
+                )
+                if status == TOO_MANY_REQUESTS:
+                    cooldown = _retry_delay(exc.response)
+                    self._cooldown_until[model] = self._clock() + cooldown
+                    log.info("%s %s: пауза %.0f с, следующая модель", provider, model, cooldown)
+                    return None
                 if retry_left and _transient(status):
                     self._sleep(RETRY_BACKOFF_S * attempt)
                     continue
@@ -151,4 +188,30 @@ class LLMClient:
 
 
 def _transient(status: int) -> bool:
-    return status == TOO_MANY_REQUESTS or status >= SERVER_ERROR_STATUS
+    return status >= SERVER_ERROR_STATUS
+
+
+def _error_body(response: httpx.Response) -> dict[str, object]:
+    try:
+        body: object = response.json()
+    except ValueError:
+        return {}
+    return as_dict(as_dict(body).get("error"))
+
+
+def _error_message(response: httpx.Response) -> str:
+    """Одна строка вместо многострочного JSON ошибки."""
+    message = as_str(_error_body(response).get("message")) or response.text
+    return " ".join(message.split())[:ERROR_BODY_CHARS]
+
+
+def _retry_delay(response: httpx.Response) -> float:
+    """Пауза из RetryInfo Gemini или заголовка retry-after, иначе по умолчанию."""
+    for detail in as_list(_error_body(response).get("details")):
+        match = RETRY_DELAY.match(as_str(as_dict(detail).get("retryDelay")))
+        if match:
+            return min(float(match.group(1)), MAX_COOLDOWN_S)
+    header = response.headers.get("retry-after", "")
+    if header.isdigit():
+        return min(float(header), MAX_COOLDOWN_S)
+    return DEFAULT_COOLDOWN_S
