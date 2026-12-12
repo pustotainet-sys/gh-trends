@@ -1,0 +1,50 @@
+name: weekly
+
+# Раз в неделю: обновить таксономию тем и записать тренды прошедшей недели.
+on:
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Любой день нужной недели (YYYY-MM-DD); пусто — прошедшая неделя"
+        required: false
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install
+        run: uv sync --frozen --no-dev
+      - name: Trends
+        run: |
+          if [ -n "$WEEK" ]; then
+            uv run --frozen --no-dev python -m ghtrends.weekly --week "$WEEK"
+          else
+            uv run --frozen --no-dev python -m ghtrends.weekly
+          fi
+        env:
+          WEEK: ${{ inputs.week }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit --quiet -m "data: weekly trends $(date -u +%F)"
+          git pull --rebase --quiet
+          git push --quiet

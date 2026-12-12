@@ -1,0 +1,33 @@
+[Unit]
+Description=gh-trends Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ghtrends
+Group=ghtrends
+WorkingDirectory=/opt/gh-trends
+Environment=HOME=/opt/gh-trends
+EnvironmentFile=/opt/gh-trends/.env
+ExecStart=/opt/gh-trends/.venv/bin/python -m ghtrends.bot
+Restart=on-failure
+RestartSec=10
+
+# у сервера мало памяти: бот не должен вытеснять соседей
+MemoryMax=200M
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/gh-trends
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+# секреты — только на сервере и в GitHub Secrets
+.env
+.env.*
+!.env.example
+
+# окружение и кэши
+.venv/
+.uv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# состояние бота на сервере
+.state/
+*.db

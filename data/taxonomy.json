@@ -1,0 +1,122 @@
+{
+ "feature_aliases": {},
+ "theme_aliases": {},
+ "themes": [
+  {
+   "description": "Agents and assistants that write, review or refactor code",
+   "name": "AI Coding Agents"
+  },
+  {
+   "description": "Libraries and platforms for building and orchestrating LLM agents",
+   "name": "Agent Frameworks"
+  },
+  {
+   "description": "Model Context Protocol servers, clients and tooling",
+   "name": "MCP Servers"
+  },
+  {
+   "description": "Chat UIs, assistants and end-user apps on top of LLMs",
+   "name": "LLM Apps"
+  },
+  {
+   "description": "Running and serving models locally or on own hardware",
+   "name": "Local LLM Inference"
+  },
+  {
+   "description": "Retrieval, search over documents, memory for LLMs",
+   "name": "RAG and Knowledge Bases"
+  },
+  {
+   "description": "Image, video, audio and speech generation",
+   "name": "Generative Media"
+  },
+  {
+   "description": "Training, fine-tuning, datasets and ML research code",
+   "name": "Model Training"
+  },
+  {
+   "description": "Benchmarks, evals, tracing and monitoring of AI systems",
+   "name": "AI Evaluation and Observability"
+  },
+  {
+   "description": "Command-line utilities for developers",
+   "name": "Developer CLI Tools"
+  },
+  {
+   "description": "Code editors, IDE plugins and terminal emulators",
+   "name": "Editors and IDE Extensions"
+  },
+  {
+   "description": "Backend and frontend frameworks and libraries",
+   "name": "Web Frameworks"
+  },
+  {
+   "description": "Component libraries, design systems, styling",
+   "name": "UI Components"
+  },
+  {
+   "description": "iOS and Android apps and mobile frameworks",
+   "name": "Mobile Apps"
+  },
+  {
+   "description": "Desktop applications and desktop app frameworks",
+   "name": "Desktop Apps"
+  },
+  {
+   "description": "Extensions and userscripts for browsers",
+   "name": "Browser Extensions"
+  },
+  {
+   "description": "Databases, storage engines, caches, ORMs",
+   "name": "Databases and Storage"
+  },
+  {
+   "description": "Pipelines, ETL, analytics and data processing",
+   "name": "Data Engineering"
+  },
+  {
+   "description": "Deployment, containers, Kubernetes, CI/CD, monitoring",
+   "name": "DevOps and Infrastructure"
+  },
+  {
+   "description": "Security tools, scanners, privacy, pentest and defense",
+   "name": "Security"
+  },
+  {
+   "description": "Networking tools, VPN, proxies, protocols",
+   "name": "Networking and Proxies"
+  },
+  {
+   "description": "Apps meant to be self-hosted on own server",
+   "name": "Self-hosted Apps"
+  },
+  {
+   "description": "Notes, personal knowledge, task and time management",
+   "name": "Productivity and Notes"
+  },
+  {
+   "description": "Games, game engines and game development tools",
+   "name": "Games"
+  },
+  {
+   "description": "Courses, tutorials, guides and interview prep",
+   "name": "Learning Resources"
+  },
+  {
+   "description": "Trading, finance, blockchain and crypto",
+   "name": "Finance and Crypto"
+  },
+  {
+   "description": "Embedded, IoT, robotics and hardware projects",
+   "name": "Hardware and Robotics"
+  },
+  {
+   "description": "Science, math, simulation and research tools",
+   "name": "Scientific Computing"
+  },
+  {
+   "description": "Bots, scrapers, browser automation and workflows",
+   "name": "Automation and Scraping"
+  }
+ ]
+}
