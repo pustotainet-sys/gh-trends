@@ -5,7 +5,8 @@ name: collect
 # и к секретам доступа не получают.
 on:
   schedule:
-    - cron: "17 4 * * *"
+    # после 08:00 UTC: в это время сбрасывается суточная квота Gemini
+    - cron: "17 8 * * *"
   workflow_dispatch:
 
 permissions: {}
