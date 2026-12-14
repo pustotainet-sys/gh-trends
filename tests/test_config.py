@@ -24,8 +24,19 @@ def test_settings_defaults() -> None:
         ({"GH_TRENDS_MIN_STARS": "25"}, "min_stars", 25),
         ({"GEMINI_API_KEY": "  k  "}, "gemini_api_key", "k"),
         ({"GH_TRENDS_DATA_DIR": "/x/data"}, "data_dir", Path("/x/data")),
+        ({"GEMINI_API_KEY_AGENTS": " a "}, "agents_gemini_api_key", "a"),
+        ({}, "agents_gemini_models", ("gemini-3.5-flash",)),
+        ({"AGENTS_GEMINI_MODELS": "x, y"}, "agents_gemini_models", ("x", "y")),
     ],
-    ids=["model-list", "int", "trimmed-key", "data-dir"],
+    ids=[
+        "model-list",
+        "int",
+        "trimmed-key",
+        "data-dir",
+        "agents-key",
+        "agents-default",
+        "agents-models",
+    ],
 )
 def test_settings_from_env(env: dict[str, str], field: str, expected: object) -> None:
     # Arrange — env из параметров

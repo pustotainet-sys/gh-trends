@@ -51,6 +51,7 @@ class LLMClient:
         openrouter_models: tuple[str, ...],
         http: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        retry_backoff_s: float = RETRY_BACKOFF_S,
     ) -> None:
         self._gemini_key = gemini_key
         self._gemini_models = gemini_models
@@ -58,6 +59,8 @@ class LLMClient:
         self._openrouter_models = openrouter_models
         self._http = http if http is not None else httpx.Client(timeout=TIMEOUT_S)
         self._sleep = sleep
+        # пауза между повторами при 5xx и сетевых сбоях растёт с номером попытки
+        self._retry_backoff_s = retry_backoff_s
         # модели с исчерпанной суточной квотой: до конца прогона не вызываем
         self._exhausted: set[str] = set()
 
@@ -111,14 +114,14 @@ class LLMClient:
                     continue
                 attempt += 1
                 if attempt < MAX_ATTEMPTS_PER_MODEL and _transient(status):
-                    self._sleep(RETRY_BACKOFF_S * attempt)
+                    self._sleep(self._retry_backoff_s * attempt)
                     continue
                 return None
             except (httpx.TransportError, LLMError) as exc:
                 log.warning("%s %s: %s %s", provider, model, type(exc).__name__, exc)
                 attempt += 1
                 if attempt < MAX_ATTEMPTS_PER_MODEL:
-                    self._sleep(RETRY_BACKOFF_S * attempt)
+                    self._sleep(self._retry_backoff_s * attempt)
                     continue
                 return None
             parsed = parse_json_object(text)

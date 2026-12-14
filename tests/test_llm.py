@@ -195,3 +195,25 @@ def test_available(gemini_key: str, router_key: str, expected: bool) -> None:
     available = client.available()
     # Assert
     assert available is expected, f"available={available}"
+
+
+@pytest.mark.parametrize(
+    ("backoff", "expected_sleeps"),
+    [(None, [2.0, 4.0]), (30.0, [30.0, 60.0]), (0.5, [0.5, 1.0])],
+    ids=["default", "agents", "short"],
+)
+def test_server_error_backoff(backoff: float | None, expected_sleeps: list[float]) -> None:
+    # Arrange
+    script = Script([(503, {}), (503, {}), (200, GEMINI_OK)], [])
+    sleeps: list[float] = []
+    http = httpx.Client(transport=httpx.MockTransport(script))
+    if backoff is None:
+        client = LLMClient("g-key", ("g1",), "", (), http=http, sleep=sleeps.append)
+    else:
+        client = LLMClient(
+            "g-key", ("g1",), "", (), http=http, sleep=sleeps.append, retry_backoff_s=backoff
+        )
+    # Act
+    parsed = client.complete_json("system", "user")
+    # Assert
+    assert parsed == {"ok": "gemini"} and sleeps == expected_sleeps, (parsed, sleeps)

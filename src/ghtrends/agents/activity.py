@@ -152,6 +152,11 @@ class RepoActivity(BaseModel):
     items: tuple[ActivityItem, ...]
 
 
+def has_type_prefix(title: str) -> bool:
+    """Заголовок уже начинается с conventional-типа: `fix(core): …`."""
+    return _TYPE.match(title) is not None
+
+
 def classify(title: str, labels: Iterable[str]) -> Category | None:
     """Категория изменения по conventional-префиксу или меткам; None — служебное."""
     match = _TYPE.match(title)

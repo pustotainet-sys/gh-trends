@@ -15,6 +15,9 @@ DEFAULT_OPENROUTER_MODELS = (
     "nvidia/nemotron-3-nano-30b-a3b:free",
     "poolside/laguna-xs-2.1:free",
 )
+# агентам только сильная модель: разбор недели openclaw на lite-модели теряет смысл,
+# лучше отложить до следующего дня
+DEFAULT_AGENTS_GEMINI_MODELS = ("gemini-3.5-flash",)
 DEFAULT_MIN_STARS = 10
 DEFAULT_WINDOW_DAYS = 7
 DEFAULT_MAX_NEW_PER_RUN = 500
@@ -34,6 +37,8 @@ class Settings(BaseModel):
     openrouter_api_key: str
     gemini_models: tuple[str, ...]
     openrouter_models: tuple[str, ...]
+    agents_gemini_api_key: str
+    agents_gemini_models: tuple[str, ...]
     min_stars: int
     window_days: int
     max_new_per_run: int
@@ -52,6 +57,10 @@ class Settings(BaseModel):
             gemini_models=_names(source.get("GEMINI_MODELS", ""), DEFAULT_GEMINI_MODELS),
             openrouter_models=_names(
                 source.get("OPENROUTER_MODELS", ""), DEFAULT_OPENROUTER_MODELS
+            ),
+            agents_gemini_api_key=source.get("GEMINI_API_KEY_AGENTS", "").strip(),
+            agents_gemini_models=_names(
+                source.get("AGENTS_GEMINI_MODELS", ""), DEFAULT_AGENTS_GEMINI_MODELS
             ),
             min_stars=_positive(source, "GH_TRENDS_MIN_STARS", DEFAULT_MIN_STARS),
             window_days=_positive(source, "GH_TRENDS_WINDOW_DAYS", DEFAULT_WINDOW_DAYS),

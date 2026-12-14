@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from datetime import UTC, date, datetime, timedelta
 
-from ghtrends.agents.activity import Change, ItemKind, RepoMetrics
+from ghtrends.agents.activity import Change, ItemKind, RepoActivity, RepoMetrics, build_activity
 from ghtrends.agents.periods import Period
 from ghtrends.agents.store import AgentRelease
+from ghtrends.agents.watchlist import WatchedRepo
 from ghtrends.github import ReleaseInfo, RepoInfo
 from ghtrends.records import RepoRecord
 from ghtrends.taxonomy import Taxonomy, Theme
@@ -142,3 +143,20 @@ def make_change(
 
 def make_metrics(stars: int = 100) -> RepoMetrics:
     return RepoMetrics(stars=stars, forks=5, open_issues=3, open_pulls=2, watchers=7)
+
+
+def make_activity(
+    repo: str = "acme/agent",
+    changes: tuple[Change, ...] = (),
+    releases: tuple[ReleaseInfo, ...] = (),
+    stars: int = 100,
+    period: Period | None = None,
+) -> RepoActivity:
+    return build_activity(
+        WatchedRepo(repo=repo),
+        period or make_period(),
+        make_metrics(stars),
+        changes,
+        releases,
+        NOW,
+    )

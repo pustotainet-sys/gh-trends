@@ -83,3 +83,18 @@ def test_load_missing_activity(tmp_path: Path) -> None:
     activity = store.load_activity("2026-W50-a", "a/one")
     # Assert
     assert activity is None and not store.has_activity("2026-W50-a", "a/one"), "файла нет"
+
+
+def test_empty_store_lists_nothing(tmp_path: Path) -> None:
+    # Arrange
+    store = AgentStore(tmp_path / "missing")
+    # Act
+    listed = (
+        store.activity_labels(),
+        store.activities("2026-W50-a"),
+        store.reports("2026-W50-a"),
+        store.weekly_weeks(),
+    )
+    # Assert
+    assert listed == ([], [], [], []), listed
+    assert store.load_weekly("2026-W50") is None, "трендов нет"
