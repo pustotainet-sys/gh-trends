@@ -6,14 +6,18 @@ import pytest
 
 from ghtrends.digest import (
     MAX_MESSAGE_CHARS,
+    RECENT_RELEASES,
+    RELEASE_NOTES_CHARS,
     format_day,
     format_digest,
+    format_release,
+    format_release_list,
     format_theme,
     format_theme_list,
 )
 from ghtrends.records import RepoRecord
 from ghtrends.trends import TrendReport, compute
-from tests.factories import DAY, make_record, make_taxonomy
+from tests.factories import DAY, NOW, make_agent_release, make_record, make_taxonomy
 
 
 def report_with_history() -> TrendReport:
@@ -134,3 +138,69 @@ def test_format_day_fits_limit() -> None:
     text = format_day(DAY, records, make_taxonomy())
     # Assert
     assert len(text) <= MAX_MESSAGE_CHARS, len(text)
+
+
+@pytest.mark.parametrize(
+    ("notes", "expected", "absent"),
+    [
+        ("## Highlights\n\n- MCP <tools>", ["Highlights", "- MCP &lt;tools&gt;"], ["##"]),
+        ("", ["acme/agent", "14.12.2026"], ["…"]),
+        ("\n".join(f"line {n}" for n in range(20)), ["line 7", "…"], ["line 8"]),
+        ("x" * (RELEASE_NOTES_CHARS + 1), ["…"], ["x" * 10]),
+        (
+            '[CN](#cn) | [EN](#en)\n<h3 id="en">Added</h3>\n<br>\n- see [docs](https://x.dev)',
+            ["CN | EN", "Added", "- see docs"],
+            ["#cn", "h3", "br", "x.dev"],
+        ),
+    ],
+    ids=["markdown-escaped", "no-notes", "line-limit", "char-limit", "html-and-links"],
+)
+def test_format_release(notes: str, expected: list[str], absent: list[str]) -> None:
+    # Arrange
+    release = make_agent_release("v1.2.0", notes=notes)
+    # Act
+    text = format_release(release)
+    # Assert
+    missing = [part for part in expected if part not in text]
+    present = [part for part in absent if part in text]
+    assert not missing and not present, f"нет {missing}, лишнее {present} в {text!r}"
+    assert '<a href="https://github.com/acme/agent/releases/tag/v1.2.0">v1.2.0</a>' in text, text
+
+
+@pytest.mark.parametrize(
+    ("name", "expected_title"),
+    [
+        ("v1.2.0", ">v1.2.0<"),
+        ("Hermes Agent v1.2.0", ">Hermes Agent v1.2.0<"),
+        ("Olympus", ">Olympus (v1.2.0)<"),
+        ("1.2.0", ">1.2.0<"),
+        ("agent 1.2.0", ">agent 1.2.0<"),
+    ],
+    ids=["tag-only", "name-with-tag", "name-without-tag", "name-inside-tag", "product-and-version"],
+)
+def test_format_release_title(name: str, expected_title: str) -> None:
+    # Arrange
+    release = make_agent_release("v1.2.0").model_copy(update={"name": name})
+    # Act
+    text = format_release(release)
+    # Assert
+    assert expected_title in text, text
+
+
+@pytest.mark.parametrize(
+    ("count", "expected_lines"),
+    [(0, 1), (1, 2), (RECENT_RELEASES + 5, RECENT_RELEASES + 1)],
+    ids=["empty", "one", "capped"],
+)
+def test_format_release_list(count: int, expected_lines: int) -> None:
+    # Arrange
+    releases = [
+        make_agent_release(f"v1.{n}.0", published_at=NOW - timedelta(days=count - n))
+        for n in range(count)
+    ]
+    # Act
+    text = format_release_list(releases)
+    # Assert
+    assert len(text.splitlines()) == expected_lines, text
+    if count:
+        assert text.splitlines()[1].endswith(f">v1.{count - 1}.0</a>"), "новые сверху"

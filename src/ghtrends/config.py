@@ -21,6 +21,7 @@ DEFAULT_MAX_NEW_PER_RUN = 500
 DEFAULT_BATCH_SIZE = 20  # меньше запросов: суточная квота сильной модели около 20
 DEFAULT_README_CHARS = 3000
 DEFAULT_SYNC_MINUTES = 60
+RELEASES_STATE_FILE = "releases.json"
 
 
 class Settings(BaseModel):
@@ -72,6 +73,11 @@ class BotSettings(BaseModel):
     repo_dir: Path
     state_path: Path
     sync_minutes: int
+
+    @property
+    def releases_state_path(self) -> Path:
+        """Какие релизы агентных систем уже объявлены: рядом с состоянием дайджеста."""
+        return self.state_path.with_name(RELEASES_STATE_FILE)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> BotSettings:

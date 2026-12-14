@@ -1,0 +1,12 @@
+{
+ "repos": [
+  {"repo": "openclaw/openclaw", "release_tag": "v\\d{4}\\.\\d+\\.\\d+"},
+  {"repo": "NousResearch/hermes-agent", "release_tag": "v\\d+\\.\\d+\\.0"},
+  {"repo": "Significant-Gravitas/AutoGPT", "release_tag": "autogpt-platform-beta-v\\d+\\.\\d+\\.0"},
+  {"repo": "anomalyco/opencode", "release_tag": "v\\d+\\.\\d+\\.0"},
+  {"repo": "openai/codex", "release_tag": "rust-v\\d+\\.\\d+\\.0"},
+  {"repo": "google-gemini/gemini-cli", "release_tag": "v\\d+\\.\\d+\\.0"},
+  {"repo": "OpenHands/OpenHands", "release_tag": "v\\d+\\.\\d+\\.0"},
+  {"repo": "deepseek-ai/deepseek-harness", "release_tag": "dsh-v\\d+\\.\\d+\\.\\d+(-rc\\.\\d+)?", "prereleases": true}
+ ]
+}

@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
 
-from ghtrends.github import RepoInfo
+from ghtrends.agents.store import AgentRelease
+from ghtrends.github import ReleaseInfo, RepoInfo
 from ghtrends.records import RepoRecord
 from ghtrends.taxonomy import Taxonomy, Theme
 
 DAY = date(2026, 12, 7)  # понедельник
+NOW = datetime(2026, 12, 14, 12, 0, tzinfo=UTC)
 
 
 def make_repo(
@@ -70,4 +72,37 @@ def make_taxonomy(
         themes=tuple(Theme(name=name, description=f"{name} projects") for name in names),
         theme_aliases=theme_aliases or {},
         feature_aliases=feature_aliases or {},
+    )
+
+
+def make_release_info(
+    tag: str = "v1.0.0",
+    published_at: datetime = NOW,
+    prerelease: bool = False,
+    body: str = "## Highlights\n- new thing",
+) -> ReleaseInfo:
+    return ReleaseInfo(
+        tag=tag,
+        name=tag,
+        url=f"https://github.com/acme/agent/releases/tag/{tag}",
+        published_at=published_at,
+        prerelease=prerelease,
+        body=body,
+    )
+
+
+def make_agent_release(
+    tag: str = "v1.0.0",
+    repo: str = "acme/agent",
+    published_at: datetime = NOW,
+    notes: str = "new thing",
+) -> AgentRelease:
+    return AgentRelease(
+        repo=repo,
+        tag=tag,
+        name=tag,
+        url=f"https://github.com/{repo}/releases/tag/{tag}",
+        published_at=published_at,
+        prerelease=False,
+        notes=notes,
     )

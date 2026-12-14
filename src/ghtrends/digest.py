@@ -1,11 +1,13 @@
-"""Тексты для Telegram (HTML) из недельного отчёта."""
+"""Тексты для Telegram (HTML): недельный отчёт, сбор дня и релизы агентных систем."""
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import date
 from html import escape
 
+from ghtrends.agents.store import AgentRelease
 from ghtrends.records import RepoRecord
 from ghtrends.taxonomy import Taxonomy
 from ghtrends.trends import FeatureTrend, Status, ThemeTrend, TrendReport
@@ -18,6 +20,17 @@ DATE_FORMAT = "%d.%m"
 DAY_FORMAT = "%d.%m.%Y"
 DAY_TOP_THEMES = 10
 DAY_TOP_REPOS = 7
+RELEASE_NOTES_CHARS = 500
+RELEASE_NOTES_LINES = 8
+RECENT_RELEASES = 10
+# только разметка из release notes: `Vec<String>` и `<tools>` в тексте остаются
+_HTML_TAG = re.compile(
+    r"</?(?:h[1-6]|p|br|hr|div|span|a|img|details|summary|b|i|em|strong|code|pre|"
+    r"ul|ol|li|table|thead|tbody|tr|td|th|sub|sup|picture|source)\b[^>]*>",
+    flags=re.IGNORECASE,
+)
+_TAG_PREFIX = re.compile(r"^\D*")
+_MD_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 
 
 def format_digest(report: TrendReport) -> str:
@@ -100,6 +113,52 @@ def format_theme_list(report: TrendReport) -> str:
     lines = [f"<b>Темы {report.week}</b>"]
     lines += [f"• {escape(theme.name)} — {theme.count}" for theme in report.themes]
     return _fit(lines)
+
+
+def format_release(release: AgentRelease) -> str:
+    """Объявление релиза: проект, версия со ссылкой и начало release notes."""
+    # `rust-v0.177.0` и `0.177.0`, `v2026.12.11` и `openclaw 2026.12.11` — одна версия
+    version = _TAG_PREFIX.sub("", release.tag)
+    title = release.name if version in release.name else f"{release.name} ({release.tag})"
+    lines = [
+        f"🚀 <b>{escape(release.repo)}</b> — {_link(release.url, title)}",
+        f"{release.published_at.strftime(DAY_FORMAT)}"
+        + (" · pre-release" if release.prerelease else ""),
+    ]
+    notes = _notes_excerpt(release.notes)
+    if notes:
+        lines += ["", *map(escape, notes)]
+    return _fit(lines)
+
+
+def format_release_list(releases: list[AgentRelease]) -> str:
+    """Последние объявленные релизы, новые сверху."""
+    if not releases:
+        return "Релизов пока не было."
+    recent = sorted(releases, key=lambda release: release.published_at, reverse=True)
+    lines = ["<b>Последние релизы агентных систем</b>"]
+    lines += [
+        f"• {release.published_at.strftime(DATE_FORMAT)} {escape(release.repo)} — "
+        f"{_link(release.url, release.tag)}"
+        for release in recent[:RECENT_RELEASES]
+    ]
+    return _fit(lines)
+
+
+def _notes_excerpt(notes: str) -> list[str]:
+    """Первые строки release notes как текст: без HTML-тегов, разметки ссылок и заголовков."""
+    picked: list[str] = []
+    size = 0
+    for raw in notes.splitlines():
+        line = _MD_LINK.sub(r"\1", _HTML_TAG.sub("", raw)).strip().lstrip("#").strip()
+        if not line:
+            continue
+        if size + len(line) > RELEASE_NOTES_CHARS or len(picked) == RELEASE_NOTES_LINES:
+            picked.append("…")
+            break
+        picked.append(line)
+        size += len(line)
+    return picked
 
 
 def _by_delta(

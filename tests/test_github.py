@@ -5,7 +5,7 @@ from datetime import date
 import httpx
 import pytest
 
-from ghtrends.github import API_URL, GitHubClient, parse_repo
+from ghtrends.github import API_URL, GitHubClient, parse_release, parse_repo
 
 
 def repo_item(index: int) -> dict[str, object]:
@@ -164,3 +164,66 @@ def test_owner_followers(status: int, body: dict[str, int], expected: int | None
     # Assert
     assert followers == expected, f"получили {followers}"
     assert requests[0].url.path == "/users/acme", requests[0].url
+
+
+def release_item(tag: str = "v1.0.0", **overrides: object) -> dict[str, object]:
+    item: dict[str, object] = {
+        "tag_name": tag,
+        "name": f"Release {tag}",
+        "html_url": f"https://github.com/acme/agent/releases/tag/{tag}",
+        "published_at": "2026-12-14T07:05:24Z",
+        "prerelease": False,
+        "draft": False,
+        "body": "notes",
+    }
+    return {**item, **overrides}
+
+
+@pytest.mark.parametrize(
+    ("item", "expected"),
+    [
+        (release_item(), ("v1.0.0", "Release v1.0.0", False)),
+        (release_item(name=None), ("v1.0.0", "v1.0.0", False)),
+        (release_item(prerelease=True), ("v1.0.0", "Release v1.0.0", True)),
+        (release_item(draft=True), None),
+        (release_item(published_at=None), None),
+        (release_item(published_at="yesterday"), None),
+        (release_item(tag_name=""), None),
+        ("not a dict", None),
+    ],
+    ids=["stable", "no-name", "prerelease", "draft", "unpublished", "bad-date", "no-tag", "junk"],
+)
+def test_parse_release(item: object, expected: tuple[str, str, bool] | None) -> None:
+    # Arrange — item из параметров
+    # Act
+    release = parse_release(item)
+    # Assert
+    got = (release.tag, release.name, release.prerelease) if release else None
+    assert got == expected, f"получили {release}"
+    if release:
+        assert release.published_at.tzinfo is not None, "дата с часовым поясом"
+
+
+def test_releases_request() -> None:
+    # Arrange
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, json=[release_item("v2.0.0"), release_item(draft=True)])
+
+    client = make_client(httpx.MockTransport(handler), [])
+    # Act
+    releases = client.releases("acme/agent")
+    # Assert
+    assert [release.tag for release in releases] == ["v2.0.0"], "черновик отброшен"
+    assert requests[0].url.path == "/repos/acme/agent/releases", requests[0].url
+    assert requests[0].url.params["per_page"] == "30", requests[0].url.params
+
+
+def test_releases_raises_on_missing_repo() -> None:
+    # Arrange
+    client = make_client(httpx.MockTransport(lambda _: httpx.Response(404)), [])
+    # Act / Assert
+    with pytest.raises(httpx.HTTPStatusError):
+        client.releases("acme/gone")

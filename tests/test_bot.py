@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from telegram import LinkPreviewOptions
 
+from ghtrends.agents.store import AgentStore
 from ghtrends.bot import (
     SentState,
     TrendsBot,
@@ -15,13 +16,16 @@ from ghtrends.bot import (
     git_head,
     git_pull,
     pending_digest,
+    pending_releases,
+    read_release_state,
     read_sent_state,
+    write_release_state,
     write_sent_state,
 )
 from ghtrends.config import BotSettings
 from ghtrends.datastore import DataStore
 from ghtrends.trends import compute
-from tests.factories import DAY, make_record, make_taxonomy
+from tests.factories import DAY, make_agent_release, make_record, make_taxonomy
 
 
 @pytest.mark.parametrize(
@@ -193,3 +197,67 @@ def test_git_head_and_latest_collection_day(tmp_path: Path) -> None:
     assert len(head) >= 7 and missing_head == "", (head, missing_head)
     assert store.latest_collection_day() == date(2026, 12, 9), store.latest_collection_day()
     assert DataStore(tmp_path / "empty").latest_collection_day() is None, "нет данных"
+
+
+@pytest.mark.parametrize(
+    ("state", "expected_pending", "expected_sent"),
+    [
+        (None, [], {"acme/agent@v1.0.0", "acme/agent@v1.1.0"}),
+        ("broken", [], {"acme/agent@v1.0.0", "acme/agent@v1.1.0"}),
+        (set(), ["v1.0.0", "v1.1.0"], set()),
+        ({"acme/agent@v1.0.0"}, ["v1.1.0"], {"acme/agent@v1.0.0"}),
+        (
+            {"acme/agent@v1.0.0", "acme/agent@v1.1.0"},
+            [],
+            {"acme/agent@v1.0.0", "acme/agent@v1.1.0"},
+        ),
+    ],
+    ids=["first-start", "broken-state", "nothing-sent", "one-new", "all-sent"],
+)
+def test_pending_releases(
+    tmp_path: Path,
+    state: set[str] | str | None,
+    expected_pending: list[str],
+    expected_sent: set[str],
+) -> None:
+    # Arrange
+    store = AgentStore(tmp_path / "agents")
+    store.append_releases([make_agent_release("v1.0.0"), make_agent_release("v1.1.0")])
+    state_path = tmp_path / "state" / "releases.json"
+    if state == "broken":
+        state_path.parent.mkdir(parents=True)
+        state_path.write_text("{")
+    elif isinstance(state, set):
+        write_release_state(state_path, state)
+    # Act
+    pending = pending_releases(store, state_path)
+    # Assert
+    assert [release.tag for release in pending] == expected_pending, pending
+    assert read_release_state(state_path) == expected_sent, "первый запуск помечает всё"
+
+
+def test_sync_data_announces_new_releases_once(tmp_path: Path) -> None:
+    # Arrange
+    origin, clone, git = make_origin_and_clone(tmp_path)
+    settings = BotSettings(
+        token="t",
+        allowed_chats=frozenset({5}),
+        repo_dir=clone,
+        state_path=tmp_path / "state" / "bot.json",
+        sync_minutes=60,
+    )
+    bot = TrendsBot(settings)
+    sender = FakeSender()
+    asyncio.run(bot.sync_data(sender))  # первый запуск: истории релизов ещё нет
+    many = [make_agent_release(f"v1.{n}.0") for n in range(12)]
+    AgentStore(origin / "data" / "agents").append_releases(many)
+    subprocess.run([*git, "add", "-A"], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "releases"], check=True)
+    # Act
+    asyncio.run(bot.sync_data(sender))
+    asyncio.run(bot.sync_data(sender))
+    # Assert
+    texts = [text for _, text in sender.sent]
+    assert len(texts) == 11, f"10 объявлений и одна сводка остального: {len(texts)}"
+    assert "v1.0.0" in texts[0] and "ещё релизов: 2" in texts[-1], texts[-1]
+    assert read_release_state(settings.releases_state_path) == {r.key for r in many}, "помечены"

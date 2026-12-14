@@ -9,7 +9,7 @@ import asyncio
 import hashlib
 import logging
 import subprocess
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from datetime import date
 from pathlib import Path
 from typing import Protocol
@@ -20,9 +20,17 @@ from telegram.constants import ParseMode
 from telegram.error import TelegramError
 from telegram.ext import Application, CommandHandler, ContextTypes
 
+from ghtrends.agents.store import AGENTS_DIR, AgentRelease, AgentStore
 from ghtrends.config import BotSettings
 from ghtrends.datastore import DataStore
-from ghtrends.digest import format_day, format_digest, format_theme, format_theme_list
+from ghtrends.digest import (
+    format_day,
+    format_digest,
+    format_release,
+    format_release_list,
+    format_theme,
+    format_theme_list,
+)
 from ghtrends.logs import setup_logging
 from ghtrends.trends import TrendReport
 
@@ -34,11 +42,13 @@ SECONDS_IN_MINUTE = 60
 DATA_DIR = "data"
 NO_LINK_PREVIEW = LinkPreviewOptions(is_disabled=True)
 DATE_FORMAT = "%d.%m.%Y"
+MAX_RELEASE_MESSAGES = 10
 COMMANDS = (
     ("today", "сводка последнего ежедневного сбора"),
     ("trends", "дайджест последней недели"),
     ("themes", "все темы недели"),
     ("theme", "тема подробно: /theme <название>"),
+    ("releases", "последние релизы агентных систем"),
     ("sync", "подтянуть свежие данные с GitHub"),
 )
 HELP_TEXT = "\n".join(f"/{name} — {description}" for name, description in COMMANDS)
@@ -150,10 +160,45 @@ def pending_digest(store: DataStore, state_path: Path) -> TrendReport | None:
     return report
 
 
+class ReleaseState(BaseModel):
+    """Ключи `repo@tag` релизов, которые бот уже объявил."""
+
+    sent: list[str]
+
+
+def read_release_state(state_path: Path) -> set[str] | None:
+    """Объявленные релизы; None, если состояния ещё нет или оно испорчено."""
+    try:
+        state = ReleaseState.model_validate_json(state_path.read_text(encoding="utf-8"))
+    except (OSError, ValidationError):
+        return None
+    return set(state.sent)
+
+
+def write_release_state(state_path: Path, keys: Iterable[str]) -> None:
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(ReleaseState(sent=sorted(keys)).model_dump_json(), encoding="utf-8")
+
+
+def pending_releases(store: AgentStore, state_path: Path) -> list[AgentRelease]:
+    """Релизы, которые ещё не объявлены.
+
+    Без состояния (первый запуск бота) все записанные релизы считаются объявленными:
+    иначе бот разослал бы всю историю разом.
+    """
+    releases = store.releases()
+    sent = read_release_state(state_path)
+    if sent is None:
+        write_release_state(state_path, (release.key for release in releases))
+        return []
+    return [release for release in releases if release.key not in sent]
+
+
 class TrendsBot:
     def __init__(self, settings: BotSettings) -> None:
         self._settings = settings
         self._store = DataStore(settings.repo_dir / DATA_DIR)
+        self._agents = AgentStore(settings.repo_dir / DATA_DIR / AGENTS_DIR)
         # плановая синхронизация и /sync не должны запускать git pull одновременно
         self._sync_lock = asyncio.Lock()
 
@@ -199,6 +244,10 @@ class TrendsBot:
         text = format_theme(report, query)
         await self._reply(update, text or "Такой темы на этой неделе нет. Список: /themes")
 
+    async def releases(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        if await self._allowed(update):
+            await self._reply(update, format_release_list(self._agents.releases()))
+
     async def sync_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if not await self._allowed(update):
             return
@@ -214,27 +263,43 @@ class TrendsBot:
         await self.sync_data(context.bot)
 
     async def sync_data(self, sender: DigestSender) -> tuple[bool, bool]:
-        """git pull и рассылка нового отчёта. Возвращает (pull прошёл, данные изменились)."""
+        """git pull, рассылка отчёта и релизов. Возвращает (pull прошёл, данные изменились)."""
         async with self._sync_lock:
             before = await asyncio.to_thread(git_head, self._settings.repo_dir)
             pulled = await asyncio.to_thread(git_pull, self._settings.repo_dir)
             after = await asyncio.to_thread(git_head, self._settings.repo_dir)
             await self._send_pending(sender)
+            await self._send_releases(sender)
         return pulled, before != after
 
     async def _send_pending(self, sender: DigestSender) -> None:
         report = pending_digest(self._store, self._settings.state_path)
         if report is None:
             return
-        text = format_digest(report)
+        await self._broadcast(sender, format_digest(report))
+        write_sent_state(self._settings.state_path, report)
+
+    async def _send_releases(self, sender: DigestSender) -> None:
+        state_path = self._settings.releases_state_path
+        pending = pending_releases(self._agents, state_path)
+        if not pending:
+            return
+        for release in pending[:MAX_RELEASE_MESSAGES]:
+            await self._broadcast(sender, format_release(release))
+        skipped = len(pending) - MAX_RELEASE_MESSAGES
+        if skipped > 0:
+            await self._broadcast(sender, f"…и ещё релизов: {skipped}. Список: /releases")
+        sent = read_release_state(state_path) or set()
+        write_release_state(state_path, sent | {release.key for release in pending})
+
+    async def _broadcast(self, sender: DigestSender, text: str) -> None:
         for chat_id in sorted(self._settings.allowed_chats):
             try:
                 await sender.send_message(
                     chat_id, text, parse_mode=ParseMode.HTML, link_preview_options=NO_LINK_PREVIEW
                 )
             except TelegramError as exc:
-                log.warning("дайджест не доставлен в чат %s: %s", chat_id, exc)
-        write_sent_state(self._settings.state_path, report)
+                log.warning("сообщение не доставлено в чат %s: %s", chat_id, exc)
 
     async def _allowed(self, update: Update) -> bool:
         chat = update.effective_chat
@@ -266,6 +331,7 @@ def main() -> None:
     app.add_handler(CommandHandler("trends", bot.trends))
     app.add_handler(CommandHandler("themes", bot.themes))
     app.add_handler(CommandHandler("theme", bot.theme))
+    app.add_handler(CommandHandler("releases", bot.releases))
     app.add_handler(CommandHandler("sync", bot.sync_command))
     if app.job_queue is None:
         raise RuntimeError("нужен python-telegram-bot[job-queue]")

@@ -1,11 +1,11 @@
-"""GitHub REST API: поиск новых репозиториев и README."""
+"""GitHub REST API: поиск новых репозиториев, README и релизы."""
 
 from __future__ import annotations
 
 import logging
 import time
 from collections.abc import Callable, Mapping
-from datetime import date
+from datetime import date, datetime
 
 import httpx
 from pydantic import BaseModel, ConfigDict
@@ -21,6 +21,7 @@ JSON_ACCEPT = "application/vnd.github+json"
 RAW_ACCEPT = "application/vnd.github.raw+json"
 PAGE_SIZE = 100
 MAX_PAGES = 10  # поиск отдаёт не больше 1000 результатов на запрос
+RELEASES_PAGE_SIZE = 30  # больше, чем любой наблюдаемый репозиторий выпускает за двое суток
 MAX_ATTEMPTS = 4
 MAX_WAIT_S = 90.0
 MIN_WAIT_S = 1.0
@@ -75,6 +76,40 @@ def parse_repo(item: object) -> RepoInfo | None:
     )
 
 
+class ReleaseInfo(BaseModel):
+    """Опубликованный релиз репозитория."""
+
+    model_config = ConfigDict(frozen=True)
+
+    tag: str
+    name: str
+    url: str
+    published_at: datetime
+    prerelease: bool
+    body: str
+
+
+def parse_release(item: object) -> ReleaseInfo | None:
+    """Релиз из ответа API; черновик и релиз без тега или даты публикации — None."""
+    fields = as_dict(item)
+    tag = as_str(fields.get("tag_name"))
+    published = as_str(fields.get("published_at"))
+    if not tag or not published or fields.get("draft") is True:
+        return None
+    try:
+        published_at = datetime.fromisoformat(published)
+    except ValueError:
+        return None
+    return ReleaseInfo(
+        tag=tag,
+        name=as_str(fields.get("name")) or tag,
+        url=as_str(fields.get("html_url")),
+        published_at=published_at,
+        prerelease=fields.get("prerelease") is True,
+        body=as_str(fields.get("body")),
+    )
+
+
 class GitHubClient:
     """Клиент с ретраями и ожиданием сброса лимитов. Токен уходит только в заголовке."""
 
@@ -118,6 +153,15 @@ class GitHubClient:
             return ""
         response.raise_for_status()
         return response.text
+
+    def releases(self, full_name: str) -> list[ReleaseInfo]:
+        """Последние релизы, от новых к старым: одна страница, без черновиков."""
+        response = self._get(
+            f"/repos/{full_name}/releases", {"per_page": RELEASES_PAGE_SIZE}, JSON_ACCEPT
+        )
+        response.raise_for_status()
+        items = as_list(response.json())
+        return [release for release in map(parse_release, items) if release is not None]
 
     def owner_followers(self, login: str) -> int | None:
         """Число подписчиков владельца; None, если аккаунта нет."""
