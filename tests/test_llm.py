@@ -217,3 +217,57 @@ def test_server_error_backoff(backoff: float | None, expected_sleeps: list[float
     parsed = client.complete_json("system", "user")
     # Assert
     assert parsed == {"ok": "gemini"} and sleeps == expected_sleeps, (parsed, sleeps)
+
+
+GEMINI_ARRAY = {"candidates": [{"content": {"parts": [{"text": '[{"repo": "a/b"}]'}]}}]}
+THREE = '[{"repo": "a/1"}, {"repo": "a/2"}, {"repo": "a/3"}]'
+GEMINI_ARRAY3 = {"candidates": [{"content": {"parts": [{"text": THREE}]}}]}
+
+
+@pytest.mark.parametrize(
+    ("answer", "list_key", "router", "expected"),
+    [
+        (GEMINI_ARRAY, "repos", [], {"repos": [{"repo": "a/b"}]}),
+        (
+            GEMINI_ARRAY3,
+            "repos",
+            [],
+            {"repos": [{"repo": "a/1"}, {"repo": "a/2"}, {"repo": "a/3"}]},
+        ),
+        (GEMINI_ARRAY, "items", [], {"items": [{"repo": "a/b"}]}),
+        # без list_key поведение прежнее, как у ежедневной разметки: из массива
+        # в один элемент берётся сам элемент, из нескольких — следующая модель
+        (GEMINI_ARRAY, None, [], {"repo": "a/b"}),
+        (GEMINI_ARRAY3, None, [(200, ROUTER_OK)], {"ok": "router"}),
+    ],
+    ids=[
+        "single-item-wrapped",
+        "several-items-wrapped",
+        "any-key",
+        "without-key-single-item",
+        "without-key-several-fall-back",
+    ],
+)
+def test_top_level_array(
+    answer: object,
+    list_key: str | None,
+    router: list[tuple[int, object]],
+    expected: dict[str, object],
+) -> None:
+    # Arrange
+    script = Script([(200, answer)], router)
+    client = make_client(script)
+    # Act
+    parsed = client.complete_json("system", "user", list_key=list_key)
+    # Assert
+    assert parsed == expected, f"получили {parsed}"
+    assert script.gemini_calls() == 1, "массив не повод повторять модель"
+
+
+def test_object_answer_ignores_list_key() -> None:
+    # Arrange
+    client = make_client(Script([(200, GEMINI_OK)], []))
+    # Act
+    parsed = client.complete_json("system", "user", list_key="repos")
+    # Assert
+    assert parsed == {"ok": "gemini"}, f"объект берётся как есть: {parsed}"

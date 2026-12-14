@@ -16,7 +16,7 @@ from collections.abc import Callable
 
 import httpx
 
-from ghtrends.jsonutil import as_dict, as_list, as_str, parse_json_object
+from ghtrends.jsonutil import as_dict, as_list, as_str, parse_json_array, parse_json_object
 
 log = logging.getLogger(__name__)
 
@@ -70,12 +70,19 @@ class LLMClient:
     def available(self) -> bool:
         return bool(self._gemini_key or self._openrouter_key)
 
-    def complete_json(self, system: str, user: str) -> dict[str, object]:
-        """JSON-объект от первой модели цепочки, которая ответила корректно."""
+    def complete_json(
+        self, system: str, user: str, list_key: str | None = None
+    ) -> dict[str, object]:
+        """JSON-объект от первой модели цепочки, которая ответила корректно.
+
+        list_key — если ждём объект с одним списком (`{"repos": [...]}`), а модель вернула
+        сам список, он принимается как значение этого ключа: содержание при этом верное,
+        терять из-за обёртки запрос не нужно. Без list_key массив — некорректный ответ.
+        """
         for provider, model in self._chain():
             if model in self._exhausted:
                 continue
-            parsed = self._try_model(provider, model, system, user)
+            parsed = self._try_model(provider, model, system, user, list_key)
             if parsed is not None:
                 return parsed
         raise LLMError("ни одна модель не вернула корректный JSON")
@@ -89,7 +96,7 @@ class LLMClient:
         return chain
 
     def _try_model(
-        self, provider: str, model: str, system: str, user: str
+        self, provider: str, model: str, system: str, user: str, list_key: str | None
     ) -> dict[str, object] | None:
         attempt = 0
         rate_limit_waits = 0
@@ -124,7 +131,9 @@ class LLMClient:
                     self._sleep(self._retry_backoff_s * attempt)
                     continue
                 return None
-            parsed = parse_json_object(text)
+            # массив проверяется первым: из `[{...}]` разбор объекта вырезал бы первый элемент
+            wrapped = _wrapped_array(text, list_key, provider, model) if list_key else None
+            parsed = wrapped if wrapped is not None else parse_json_object(text)
             if parsed is None:
                 log.warning("%s %s: ответ не JSON, следующая модель", provider, model)
                 return None
@@ -179,6 +188,14 @@ class LLMClient:
         if not text.strip():
             raise LLMError("пустой ответ")
         return text
+
+
+def _wrapped_array(text: str, list_key: str, provider: str, model: str) -> dict[str, object] | None:
+    items = parse_json_array(text)
+    if items is None:
+        return None
+    log.info("%s %s: ответ массивом, принят как %s", provider, model, list_key)
+    return {list_key: items}
 
 
 def _transient(status: int) -> bool:

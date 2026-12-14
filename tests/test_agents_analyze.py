@@ -29,14 +29,15 @@ class FakeLLM:
         self._fail_after = fail_after
         self._skip = skip
         self.calls: list[str] = []
+        self.list_keys: list[str | None] = []
 
-    def available(self) -> bool:
-        return True
-
-    def complete_json(self, system: str, user: str) -> dict[str, object]:
+    def complete_json(
+        self, system: str, user: str, list_key: str | None = None
+    ) -> dict[str, object]:
         if self._fail_after is not None and len(self.calls) >= self._fail_after:
             raise LLMError("квота")
         self.calls.append(system)
+        self.list_keys.append(list_key)
         if system == PROMPTS.trends:
             repos = [item["repo"] for item in json.loads(user)["reports"]]
             trend = {"title": "Общее", "repos": sorted(set(repos))}
@@ -64,6 +65,7 @@ def test_run_analyzes_halves_then_week(tmp_path: Path) -> None:
     # Assert
     assert result.reports == 6 and result.weeks == [WEEK], result
     assert llm.calls == [PROMPTS.repo, PROMPTS.repo, PROMPTS.trends], "пачка на полунеделю"
+    assert llm.list_keys == ["repos", "repos", None], "массив принимается только у разборов"
     assert again.requests == 0 and again.reports == 0, "повтор ничего не делает"
     by_repo = {report.repo: report for report in store.reports(SECOND.label)}
     assert by_repo["acme/three"].summary.startswith("Заметной"), "тихий репозиторий без LLM"

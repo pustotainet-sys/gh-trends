@@ -17,11 +17,13 @@ from __future__ import annotations
 import logging
 import sys
 from datetime import UTC, datetime
+from typing import Protocol
 
 from pydantic import BaseModel, ConfigDict
 
 from ghtrends.agents.activity import RepoActivity, RepoMetrics
 from ghtrends.agents.analysis import (
+    REPORTS_KEY,
     RepoReport,
     build_request,
     empty_report,
@@ -32,7 +34,7 @@ from ghtrends.agents.analysis import (
 from ghtrends.agents.periods import FIRST_HALF, SECOND_HALF
 from ghtrends.agents.store import AGENTS_DIR, AgentStore
 from ghtrends.agents.trends import build_trends_request, parse_trends
-from ghtrends.collect import JsonLLM, load_prompt
+from ghtrends.collect import load_prompt
 from ghtrends.config import Settings
 from ghtrends.llm import LLMClient, LLMError
 from ghtrends.logs import setup_logging
@@ -45,6 +47,12 @@ MAX_REQUESTS_PER_RUN = 5
 # у агентов нет запасной модели: «высокая нагрузка» (503) лучше переждать, чем терять день
 SERVER_ERROR_BACKOFF_S = 30.0
 HALF_SUFFIX_CHARS = 2  # "-a" / "-b" в метке полунедели
+
+
+class AgentLLM(Protocol):
+    def complete_json(
+        self, system: str, user: str, list_key: str | None = None
+    ) -> dict[str, object]: ...
 
 
 class AgentPrompts(BaseModel):
@@ -63,7 +71,7 @@ class AnalyzeResult(BaseModel):
 
 def run(
     store: AgentStore,
-    llm: JsonLLM,
+    llm: AgentLLM,
     prompts: AgentPrompts,
     now: datetime,
     max_requests: int = MAX_REQUESTS_PER_RUN,
@@ -95,7 +103,7 @@ def run(
 
 def _analyze_period(
     store: AgentStore,
-    llm: JsonLLM,
+    llm: AgentLLM,
     system: str,
     label: str,
     previous: dict[str, RepoMetrics],
@@ -126,7 +134,9 @@ def _analyze_period(
         result.requests += 1
         try:
             payload = llm.complete_json(
-                system, build_request(period, (rendered[repo] for repo in batch))
+                system,
+                build_request(period, (rendered[repo] for repo in batch)),
+                list_key=REPORTS_KEY,
             )
         except LLMError as exc:
             log.warning("%s: разбор не получен, остановка до следующего запуска: %s", label, exc)
@@ -163,7 +173,7 @@ def _weeks_ready(store: AgentStore, labels: list[str]) -> list[str]:
 
 def _weekly(
     store: AgentStore,
-    llm: JsonLLM,
+    llm: AgentLLM,
     system: str,
     week: str,
     now: datetime,

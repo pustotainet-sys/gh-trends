@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from ghtrends.config import DEFAULT_GEMINI_MODELS, BotSettings, Settings
-from ghtrends.jsonutil import parse_json_object
+from ghtrends.jsonutil import parse_json_array, parse_json_object
 
 
 def test_settings_defaults() -> None:
@@ -94,5 +94,38 @@ def test_parse_json_object(text: str, expected: dict[str, object] | None) -> Non
     # Arrange — text из параметров
     # Act
     parsed = parse_json_object(text)
+    # Assert
+    assert parsed == expected, f"получили {parsed}"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ('[{"repo": "a/b"}]', [{"repo": "a/b"}]),
+        ("```json\n[1, 2]\n```", [1, 2]),
+        ('Вот ответ:\n[{"x": [1]}]\nготово', [{"x": [1]}]),
+        ("[]", []),
+        ('{"repos": []}', None),
+        ("not json", None),
+        ("[1, 2", None),
+        ('{"repos": [{"repo": "a/b"}]}', None),
+        ('ответ {"a": 1} и [1]', None),
+    ],
+    ids=[
+        "array",
+        "fenced",
+        "surrounded",
+        "empty",
+        "object",
+        "text",
+        "broken",
+        "object-with-inner-array",
+        "object-first",
+    ],
+)
+def test_parse_json_array(text: str, expected: list[object] | None) -> None:
+    # Arrange — текст ответа из параметров
+    # Act
+    parsed = parse_json_array(text)
     # Assert
     assert parsed == expected, f"получили {parsed}"

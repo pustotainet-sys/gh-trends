@@ -34,6 +34,7 @@ MAX_THEMES = 6
 MAX_REFS = 8
 PERIOD_FORMAT = "%d.%m %H:%M"
 NO_ACTIVITY_SUMMARY = "Заметной активности за период нет."
+REPORTS_KEY = "repos"  # ключ списка разборов в ответе модели
 _REPO_TAG = re.compile(r"</?\s*repo", flags=re.IGNORECASE)
 
 
@@ -121,7 +122,7 @@ def parse_reports(
     """Разборы по именам репозиториев запроса; чужие имена и повторы отбрасываются."""
     by_repo = {activity.repo: activity for activity in activities}
     parsed: dict[str, RepoReport] = {}
-    for item in as_list(payload.get("repos")):
+    for item in as_list(payload.get(REPORTS_KEY)):
         fields = as_dict(item)
         repo = as_str(fields.get("repo")).strip()
         activity = by_repo.get(repo)

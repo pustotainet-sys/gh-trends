@@ -7,6 +7,7 @@ import re
 
 _FENCE = re.compile(r"^```(?:json)?|```$", flags=re.MULTILINE)
 _OBJECT = re.compile(r"\{.*\}", flags=re.DOTALL)
+_ARRAY = re.compile(r"\[.*\]", flags=re.DOTALL)
 
 
 def as_dict(obj: object) -> dict[str, object]:
@@ -41,6 +42,29 @@ def parse_json_object(text: str) -> dict[str, object] | None:
             continue
         if isinstance(parsed, dict):
             return as_dict(parsed)
+    return None
+
+
+def parse_json_array(text: str) -> list[object] | None:
+    """JSON-массив верхнего уровня из ответа модели: так же снимает ограждения и лишний текст.
+
+    Верхний уровень определяет первая скобка: у `{"repos": [...]}` массив вложенный,
+    и это не массив, а объект.
+    """
+    cleaned = _FENCE.sub("", text.strip()).strip()
+    first = next((char for char in cleaned if char in "[{"), "")
+    if first != "[":
+        return None
+    match = _ARRAY.search(cleaned)
+    for candidate in (cleaned, match.group(0) if match else ""):
+        if not candidate:
+            continue
+        try:
+            parsed: object = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, list):
+            return parsed
     return None
 
 
