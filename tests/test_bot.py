@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -10,6 +11,7 @@ from telegram import LinkPreviewOptions
 
 from ghtrends.agents.store import AgentStore
 from ghtrends.bot import (
+    HELP_TEXT,
     SentState,
     TrendsBot,
     format_sync_status,
@@ -261,3 +263,12 @@ def test_sync_data_announces_new_releases_once(tmp_path: Path) -> None:
     assert len(texts) == 11, f"10 объявлений и одна сводка остального: {len(texts)}"
     assert "v1.0.0" in texts[0] and "ещё релизов: 2" in texts[-1], texts[-1]
     assert read_release_state(settings.releases_state_path) == {r.key for r in many}, "помечены"
+
+
+def test_help_text_is_valid_html() -> None:
+    # Arrange — справка собирается из COMMANDS при импорте
+    # Act
+    raw_tags = re.findall(r"<[^>]*>", HELP_TEXT)
+    # Assert
+    assert raw_tags == [], f"неэкранированные теги в справке: {raw_tags}"
+    assert "/theme — тема подробно: /theme &lt;название&gt;" in HELP_TEXT, HELP_TEXT

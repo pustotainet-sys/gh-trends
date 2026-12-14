@@ -11,6 +11,7 @@ import logging
 import subprocess
 from collections.abc import Iterable, Sequence
 from datetime import date
+from html import escape
 from pathlib import Path
 from typing import Protocol
 
@@ -51,7 +52,8 @@ COMMANDS = (
     ("releases", "последние релизы агентных систем"),
     ("sync", "подтянуть свежие данные с GitHub"),
 )
-HELP_TEXT = "\n".join(f"/{name} — {description}" for name, description in COMMANDS)
+# справка уходит с разметкой HTML: `<название>` без экранирования Telegram отвергает
+HELP_TEXT = "\n".join(f"/{name} — {escape(description)}" for name, description in COMMANDS)
 
 
 class CommandRegistry(Protocol):
