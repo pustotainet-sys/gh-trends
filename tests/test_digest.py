@@ -1,13 +1,19 @@
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
+from ghtrends.agents.analysis import RepoReport
+from ghtrends.agents.periods import halves_of
+from ghtrends.agents.trends import AgentWeekly
 from ghtrends.digest import (
     MAX_MESSAGE_CHARS,
     RECENT_RELEASES,
     RELEASE_NOTES_CHARS,
+    format_agent,
+    format_agent_list,
+    format_agents_weekly,
     format_day,
     format_digest,
     format_release,
@@ -17,7 +23,16 @@ from ghtrends.digest import (
 )
 from ghtrends.records import RepoRecord
 from ghtrends.trends import TrendReport, compute
-from tests.factories import DAY, NOW, make_agent_release, make_record, make_taxonomy
+from tests.factories import (
+    DAY,
+    NOW,
+    make_agent_release,
+    make_finding,
+    make_record,
+    make_report,
+    make_taxonomy,
+    make_weekly,
+)
 
 
 def report_with_history() -> TrendReport:
@@ -204,3 +219,91 @@ def test_format_release_list(count: int, expected_lines: int) -> None:
     assert len(text.splitlines()) == expected_lines, text
     if count:
         assert text.splitlines()[1].endswith(f">v1.{count - 1}.0</a>"), "новые сверху"
+
+
+@pytest.mark.parametrize(
+    ("weekly", "expected", "absent"),
+    [
+        (
+            make_weekly(),
+            [
+                "Агентные системы за 2026-W50</b> (07.12–13.12)",
+                "Неделя агентов",
+                "<b>Голос &lt;везде&gt;</b> <i>(продолжается)</i>",
+                "↳ agent, other",
+                "• agent: Релиз 2.0 — крупный",
+                "• agent ★150 (+12) · изменений 40, релизов 2",
+                "• other ★90 · изменений 3, релизов 0",
+                "/agent &lt;имя&gt;",
+            ],
+            ["<везде>"],
+        ),
+        (
+            make_weekly().model_copy(update={"trends": (), "notable": (), "summary": ""}),
+            ["Агентные системы за 2026-W50", "📊"],
+            ["🔭", "⭐"],
+        ),
+    ],
+    ids=["full", "no-trends"],
+)
+def test_format_agents_weekly(weekly: AgentWeekly, expected: list[str], absent: list[str]) -> None:
+    # Arrange — обзор из параметров
+    # Act
+    text = format_agents_weekly(weekly)
+    # Assert
+    missing = [part for part in expected if part not in text]
+    present = [part for part in absent if part in text]
+    assert not missing and not present, f"нет {missing}, лишнее {present} в {text!r}"
+
+
+FIRST, SECOND = halves_of(datetime(2026, 12, 7, tzinfo=UTC))
+
+
+@pytest.mark.parametrize(
+    ("reports", "expected", "absent"),
+    [
+        (
+            [
+                make_report(period=FIRST, summary="первая", stars_delta=3),
+                make_report(
+                    period=SECOND,
+                    summary="вторая <b>",
+                    features=(make_finding("Голос", ("#1", "#2")),),
+                    breaking=(make_finding("Удалён флаг", ("#3",)),),
+                    stars_delta=7,
+                ),
+            ],
+            [
+                "<b>acme/agent</b> ★100 (+7)",
+                "2026-W50-b · 10.12 12:00–14.12 00:00",
+                "вторая &lt;b&gt;",
+                '• Голос (<a href="https://github.com/acme/agent/pull/1">#1</a>, ',
+                "<b>Несовместимо</b>",
+                "Направления: память, голос",
+            ],
+            [],
+        ),
+        ([make_report(stars_delta=None)], ["<b>acme/agent</b> ★100\n"], ["Новое", "(+"]),
+        ([], ["Разборов этого проекта пока нет."], []),
+    ],
+    ids=["two-halves", "no-delta-no-features", "empty"],
+)
+def test_format_agent(reports: list[RepoReport], expected: list[str], absent: list[str]) -> None:
+    # Arrange — разборы из параметров
+    # Act
+    text = format_agent(reports)
+    # Assert
+    missing = [part for part in expected if part not in text]
+    present = [part for part in absent if part in text]
+    assert not missing and not present, f"нет {missing}, лишнее {present} в {text!r}"
+    if len(reports) == 2:
+        assert text.index("W50-b") < text.index("W50-a"), "свежая полунеделя первой"
+
+
+def test_format_agent_list() -> None:
+    # Arrange
+    repos = ["openai/codex", "acme/<x>"]
+    # Act
+    text = format_agent_list(repos)
+    # Assert
+    assert "• openai/codex" in text and "acme/&lt;x&gt;" in text, text

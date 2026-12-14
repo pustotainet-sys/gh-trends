@@ -22,9 +22,13 @@ from telegram.error import TelegramError
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 from ghtrends.agents.store import AGENTS_DIR, AgentRelease, AgentStore
+from ghtrends.agents.trends import AgentWeekly
 from ghtrends.config import BotSettings
 from ghtrends.datastore import DataStore
 from ghtrends.digest import (
+    format_agent,
+    format_agent_list,
+    format_agents_weekly,
     format_day,
     format_digest,
     format_release,
@@ -44,11 +48,14 @@ DATA_DIR = "data"
 NO_LINK_PREVIEW = LinkPreviewOptions(is_disabled=True)
 DATE_FORMAT = "%d.%m.%Y"
 MAX_RELEASE_MESSAGES = 10
+AGENT_HALVES = 2  # /agent показывает последнюю неделю: две полунедели
 COMMANDS = (
     ("today", "сводка последнего ежедневного сбора"),
     ("trends", "дайджест последней недели"),
     ("themes", "все темы недели"),
     ("theme", "тема подробно: /theme <название>"),
+    ("agents", "агентные системы: обзор недели"),
+    ("agent", "агентная система подробно: /agent <имя>"),
     ("releases", "последние релизы агентных систем"),
     ("sync", "подтянуть свежие данные с GitHub"),
 )
@@ -128,7 +135,7 @@ class SentState(BaseModel):
     signature: str = ""
 
 
-def report_signature(report: TrendReport) -> str:
+def report_signature(report: TrendReport | AgentWeekly) -> str:
     return hashlib.sha256(report.model_dump_json().encode()).hexdigest()
 
 
@@ -139,7 +146,7 @@ def read_sent_state(state_path: Path) -> SentState:
         return SentState()
 
 
-def write_sent_state(state_path: Path, report: TrendReport) -> None:
+def write_sent_state(state_path: Path, report: TrendReport | AgentWeekly) -> None:
     state = SentState(week=report.week, signature=report_signature(report))
     state_path.parent.mkdir(parents=True, exist_ok=True)
     state_path.write_text(state.model_dump_json(), encoding="utf-8")
@@ -152,14 +159,36 @@ def pending_digest(store: DataStore, state_path: Path) -> TrendReport | None:
     полную версию тоже нужно разослать, поэтому сравнивается и содержимое.
     """
     report = store.latest_trends()
-    if report is None:
+    return report if report is not None and _unsent(report, state_path) else None
+
+
+def pending_agents_weekly(store: AgentStore, state_path: Path) -> AgentWeekly | None:
+    """Обзор агентных систем, который ещё не рассылали; правила те же, что у дайджеста."""
+    weekly = store.latest_weekly()
+    return weekly if weekly is not None and _unsent(weekly, state_path) else None
+
+
+def find_repo(repos: Sequence[str], query: str) -> str | None:
+    """Проект по запросу из /agent: полное имя, имя без владельца или часть имени."""
+    wanted = query.strip().casefold()
+    if not wanted:
         return None
+    for matches in (
+        lambda repo: repo.casefold() == wanted,
+        lambda repo: repo.casefold().rsplit("/", 1)[-1] == wanted,
+        lambda repo: wanted in repo.casefold(),
+    ):
+        found = next((repo for repo in repos if matches(repo)), None)
+        if found is not None:
+            return found
+    return None
+
+
+def _unsent(report: TrendReport | AgentWeekly, state_path: Path) -> bool:
     sent = read_sent_state(state_path)
     if report.week < sent.week:
-        return None
-    if report.week == sent.week and report_signature(report) == sent.signature:
-        return None
-    return report
+        return False
+    return not (report.week == sent.week and report_signature(report) == sent.signature)
 
 
 class ReleaseState(BaseModel):
@@ -246,6 +275,24 @@ class TrendsBot:
         text = format_theme(report, query)
         await self._reply(update, text or "Такой темы на этой неделе нет. Список: /themes")
 
+    async def agents(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        if not await self._allowed(update):
+            return
+        weekly = self._agents.latest_weekly()
+        await self._reply(
+            update, format_agents_weekly(weekly) if weekly else "Обзоров агентных систем пока нет."
+        )
+
+    async def agent(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        if not await self._allowed(update):
+            return
+        repos = [watched.repo for watched in self._agents.load_watchlist().repos]
+        repo = find_repo(repos, " ".join(context.args or []))
+        if repo is None:
+            await self._reply(update, format_agent_list(repos))
+            return
+        await self._reply(update, format_agent(self._agents.latest_reports(repo, AGENT_HALVES)))
+
     async def releases(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if await self._allowed(update):
             await self._reply(update, format_release_list(self._agents.releases()))
@@ -271,6 +318,7 @@ class TrendsBot:
             pulled = await asyncio.to_thread(git_pull, self._settings.repo_dir)
             after = await asyncio.to_thread(git_head, self._settings.repo_dir)
             await self._send_pending(sender)
+            await self._send_agents_weekly(sender)
             await self._send_releases(sender)
         return pulled, before != after
 
@@ -280,6 +328,14 @@ class TrendsBot:
             return
         await self._broadcast(sender, format_digest(report))
         write_sent_state(self._settings.state_path, report)
+
+    async def _send_agents_weekly(self, sender: DigestSender) -> None:
+        state_path = self._settings.agents_state_path
+        weekly = pending_agents_weekly(self._agents, state_path)
+        if weekly is None:
+            return
+        await self._broadcast(sender, format_agents_weekly(weekly))
+        write_sent_state(state_path, weekly)
 
     async def _send_releases(self, sender: DigestSender) -> None:
         state_path = self._settings.releases_state_path
@@ -333,6 +389,8 @@ def main() -> None:
     app.add_handler(CommandHandler("trends", bot.trends))
     app.add_handler(CommandHandler("themes", bot.themes))
     app.add_handler(CommandHandler("theme", bot.theme))
+    app.add_handler(CommandHandler("agents", bot.agents))
+    app.add_handler(CommandHandler("agent", bot.agent))
     app.add_handler(CommandHandler("releases", bot.releases))
     app.add_handler(CommandHandler("sync", bot.sync_command))
     if app.job_queue is None:

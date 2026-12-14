@@ -120,6 +120,26 @@ class AgentStore:
             for path in sorted(folder.glob("*.json"))
         ]
 
+    def latest_reports(self, repo: str, halves: int) -> list[RepoReport]:
+        """Разборы проекта за последние halves полунеделей, где они есть, от старых к новым."""
+        if not self._reports.is_dir():
+            return []
+        labels = sorted(
+            path.name
+            for path in self._reports.iterdir()
+            if _repo_file(self._reports, path.name, repo).is_file()
+        )
+        return [
+            RepoReport.model_validate_json(
+                _repo_file(self._reports, label, repo).read_text(encoding="utf-8")
+            )
+            for label in labels[-halves:]
+        ]
+
+    def latest_weekly(self) -> AgentWeekly | None:
+        weeks = self.weekly_weeks()
+        return self.load_weekly(weeks[-1]) if weeks else None
+
     def save_weekly(self, weekly: AgentWeekly) -> Path:
         path = self._weekly / f"{weekly.week}.json"
         _write(path, weekly.model_dump_json(indent=1))

@@ -1,13 +1,15 @@
-"""Тексты для Telegram (HTML): недельный отчёт, сбор дня и релизы агентных систем."""
+"""Тексты для Telegram (HTML): недельный отчёт, сбор дня и агентные системы."""
 
 from __future__ import annotations
 
 import re
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timedelta
 from html import escape
 
+from ghtrends.agents.analysis import Finding, RepoReport
 from ghtrends.agents.store import AgentRelease
+from ghtrends.agents.trends import AgentWeekly, RepoWeek
 from ghtrends.records import RepoRecord
 from ghtrends.taxonomy import Taxonomy
 from ghtrends.trends import FeatureTrend, Status, ThemeTrend, TrendReport
@@ -30,6 +32,11 @@ _HTML_TAG = re.compile(
     flags=re.IGNORECASE,
 )
 _TAG_PREFIX = re.compile(r"^\D*")
+PERIOD_FORMAT = "%d.%m %H:%M"
+MAX_FINDINGS_PER_HALF = 8
+MAX_FINDING_REFS = 3
+# конец периода не входит в него: неделя до понедельника 00:00 — это по воскресенье
+_LAST_MOMENT = timedelta(seconds=1)
 _MD_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 
 
@@ -143,6 +150,90 @@ def format_release_list(releases: list[AgentRelease]) -> str:
         for release in recent[:RECENT_RELEASES]
     ]
     return _fit(lines)
+
+
+def format_agents_weekly(weekly: AgentWeekly) -> str:
+    """Обзор агентных систем за неделю: итог, общие тренды, заметное и цифры."""
+    lines = [
+        f"<b>Агентные системы за {weekly.week}</b> ({_span(weekly.start, weekly.end)})",
+    ]
+    if weekly.summary:
+        lines += ["", escape(weekly.summary)]
+    if weekly.trends:
+        lines += ["", "🔭 <b>Общие тренды</b>"]
+        for trend in weekly.trends:
+            mark = " <i>(продолжается)</i>" if trend.continues else ""
+            lines.append(f"• <b>{escape(trend.title)}</b>{mark}")
+            if trend.description:
+                lines.append(f"  {escape(trend.description)}")
+            lines.append(f"  ↳ {escape(', '.join(_short(repo) for repo in trend.repos))}")
+    if weekly.notable:
+        lines += ["", "⭐ <b>Заметное</b>"]
+        for item in weekly.notable:
+            why = f" — {escape(item.why)}" if item.why else ""
+            lines.append(f"• {escape(_short(item.repo))}: {escape(item.title)}{why}")
+    if weekly.repos:
+        lines += ["", "📊 <b>Активность</b>"]
+        lines += [_repo_week(week) for week in weekly.repos]
+    lines += ["", "Подробно о проекте: /agent &lt;имя&gt;"]
+    return _fit(lines)
+
+
+def format_agent(reports: list[RepoReport]) -> str:
+    """Разбор одного проекта по полунеделям, от новых к старым."""
+    if not reports:
+        return "Разборов этого проекта пока нет."
+    ordered = sorted(reports, key=lambda report: report.period.start, reverse=True)
+    latest = ordered[0]
+    delta = f" ({latest.stars_delta:+d})" if latest.stars_delta is not None else ""
+    lines = [f"<b>{escape(latest.repo)}</b> ★{latest.metrics.stars}{delta}"]
+    for report in ordered:
+        counts = report.counts
+        span = _span(report.period.start, report.period.end, PERIOD_FORMAT)
+        lines += [
+            "",
+            f"<i>{report.period.label} · {span}"
+            f" · изменений {counts.changes}, релизов {counts.releases}</i>",
+            escape(report.summary),
+        ]
+        lines += _findings("Новое", report.features)
+        lines += _findings("Несовместимо", report.breaking)
+        if report.themes_of_work:
+            lines.append(f"Направления: {escape(', '.join(report.themes_of_work))}")
+    return _fit(lines)
+
+
+def format_agent_list(repos: list[str]) -> str:
+    lines = ["Использование: /agent &lt;часть имени&gt;", "", "<b>Наблюдаемые проекты</b>"]
+    lines += [f"• {escape(repo)}" for repo in repos]
+    return _fit(lines)
+
+
+def _findings(title: str, findings: tuple[Finding, ...]) -> list[str]:
+    if not findings:
+        return []
+    lines = [f"<b>{title}</b>"]
+    for finding in findings[:MAX_FINDINGS_PER_HALF]:
+        refs = ", ".join(_link(ref.url, ref.ref) for ref in finding.refs[:MAX_FINDING_REFS])
+        lines.append(f"• {escape(finding.title)} ({refs})")
+    return lines
+
+
+def _repo_week(week: RepoWeek) -> str:
+    delta = f" ({week.stars_delta:+d})" if week.stars_delta is not None else ""
+    return (
+        f"• {escape(_short(week.repo))} ★{week.stars}{delta} · изменений {week.changes}"
+        f", релизов {week.releases}"
+    )
+
+
+def _short(repo: str) -> str:
+    return repo.rsplit("/", 1)[-1]
+
+
+def _span(start: datetime, end: datetime, fmt: str = DATE_FORMAT) -> str:
+    last = end if fmt == PERIOD_FORMAT else end - _LAST_MOMENT
+    return f"{start.strftime(fmt)}–{last.strftime(fmt)}"
 
 
 def _notes_excerpt(notes: str) -> list[str]:
