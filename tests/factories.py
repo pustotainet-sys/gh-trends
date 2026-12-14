@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 
+from ghtrends.agents.activity import Change, ItemKind, RepoMetrics
+from ghtrends.agents.periods import Period
 from ghtrends.agents.store import AgentRelease
 from ghtrends.github import ReleaseInfo, RepoInfo
 from ghtrends.records import RepoRecord
@@ -106,3 +108,37 @@ def make_agent_release(
         prerelease=False,
         notes=notes,
     )
+
+
+PERIOD_START = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)
+PERIOD_END = datetime(2026, 12, 14, 0, 0, tzinfo=UTC)
+
+
+def make_period() -> Period:
+    return Period(label="2026-W50-b", start=PERIOD_START, end=PERIOD_END)
+
+
+def make_change(
+    title: str = "feat: add memory",
+    at: datetime = PERIOD_START + timedelta(hours=1),
+    author: str = "alice",
+    is_bot: bool = False,
+    labels: tuple[str, ...] = (),
+    body: str = "",
+    ref: str = "#1",
+) -> Change:
+    return Change(
+        kind=ItemKind.PULL,
+        ref=ref,
+        title=title,
+        body=body,
+        author=author,
+        is_bot=is_bot,
+        labels=labels,
+        at=at,
+        url=f"https://github.com/acme/agent/pull/{ref.lstrip('#')}",
+    )
+
+
+def make_metrics(stars: int = 100) -> RepoMetrics:
+    return RepoMetrics(stars=stars, forks=5, open_issues=3, open_pulls=2, watchers=7)

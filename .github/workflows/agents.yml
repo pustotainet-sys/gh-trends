@@ -1,0 +1,48 @@
+name: agents
+
+# Каждый день: активность наблюдаемых агентных систем за закрытые полунедели
+# (Пн 00:00 → Чт 12:00 и Чт 12:00 → Пн 00:00 UTC). Досчитывает только недостающее,
+# поэтому реальная работа — в пятницу и понедельник, остальные дни ничего не меняют.
+# 06:00 UTC — конец суточного окна квоты Gemini: анализ через LLM будет расходовать
+# остаток, который ежедневный collect уже не тронет.
+on:
+  schedule:
+    - cron: "7 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+# своя группа: в общей группе data ожидающий запуск отменял бы ожидающие collect и weekly
+concurrency:
+  group: agents
+  cancel-in-progress: false
+
+jobs:
+  activity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install
+        run: uv sync --frozen --no-dev
+      - name: Collect activity
+        run: uv run --frozen --no-dev python -m ghtrends.agents.collect
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # файлы не пересекаются с другими workflow: rebase чистый, повтор нужен только на гонку пушей
+      - name: Commit data
+        if: success() || failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/agents/activity
+          if git diff --cached --quiet; then exit 0; fi
+          git commit --quiet -m "data: agent activity $(date -u +%F)"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push --quiet && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1

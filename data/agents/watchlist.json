@@ -7,6 +7,6 @@
   {"repo": "openai/codex", "release_tag": "rust-v\\d+\\.\\d+\\.0"},
   {"repo": "google-gemini/gemini-cli", "release_tag": "v\\d+\\.\\d+\\.0"},
   {"repo": "OpenHands/OpenHands", "release_tag": "v\\d+\\.\\d+\\.0"},
-  {"repo": "deepseek-ai/deepseek-harness", "release_tag": "dsh-v\\d+\\.\\d+\\.\\d+(-rc\\.\\d+)?", "prereleases": true}
+  {"repo": "deepseek-ai/deepseek-harness", "release_tag": "dsh-v\\d+\\.\\d+\\.\\d+(-rc\\.\\d+)?", "prereleases": true, "changes": "commits"}
  ]
 }

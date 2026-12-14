@@ -1,4 +1,4 @@
-"""GitHub REST API: поиск новых репозиториев, README и релизы."""
+"""GitHub API: поиск новых репозиториев, README, релизы и запросы GraphQL."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ API_VERSION = "2022-11-28"
 USER_AGENT = "gh-trends"
 JSON_ACCEPT = "application/vnd.github+json"
 RAW_ACCEPT = "application/vnd.github.raw+json"
+GRAPHQL_PATH = "/graphql"
 PAGE_SIZE = 100
 MAX_PAGES = 10  # поиск отдаёт не больше 1000 результатов на запрос
 RELEASES_PAGE_SIZE = 30  # больше, чем любой наблюдаемый репозиторий выпускает за двое суток
@@ -74,6 +75,10 @@ def parse_repo(item: object) -> RepoInfo | None:
         size_kb=as_int(fields.get("size")),
         is_template=fields.get("is_template") is True,
     )
+
+
+class GitHubError(Exception):
+    """GitHub ответил успешно, но с ошибкой в теле: GraphQL кладёт ошибки в errors."""
 
 
 class ReleaseInfo(BaseModel):
@@ -154,11 +159,9 @@ class GitHubClient:
         response.raise_for_status()
         return response.text
 
-    def releases(self, full_name: str) -> list[ReleaseInfo]:
-        """Последние релизы, от новых к старым: одна страница, без черновиков."""
-        response = self._get(
-            f"/repos/{full_name}/releases", {"per_page": RELEASES_PAGE_SIZE}, JSON_ACCEPT
-        )
+    def releases(self, full_name: str, limit: int = RELEASES_PAGE_SIZE) -> list[ReleaseInfo]:
+        """Последние релизы, от новых к старым: одна страница до limit, без черновиков."""
+        response = self._get(f"/repos/{full_name}/releases", {"per_page": limit}, JSON_ACCEPT)
         response.raise_for_status()
         items = as_list(response.json())
         return [release for release in map(parse_release, items) if release is not None]
@@ -171,14 +174,39 @@ class GitHubClient:
         response.raise_for_status()
         return as_int(as_dict(response.json()).get("followers"))
 
+    def graphql(self, query: str, variables: Mapping[str, object]) -> dict[str, object]:
+        """Поле data ответа GraphQL; ошибки в теле ответа — GitHubError."""
+        response = self._request(
+            "POST", GRAPHQL_PATH, None, JSON_ACCEPT, {"query": query, "variables": variables}
+        )
+        response.raise_for_status()
+        payload = as_dict(response.json())
+        errors = as_list(payload.get("errors"))
+        if errors:
+            messages = "; ".join(as_str(as_dict(error).get("message")) for error in errors)
+            raise GitHubError(f"GraphQL: {messages[:300]}")
+        return as_dict(payload.get("data"))
+
     def _get(
         self, path: str, params: Mapping[str, str | int] | None, accept: str
+    ) -> httpx.Response:
+        return self._request("GET", path, params, accept, None)
+
+    def _request(
+        self,
+        method: str,
+        path: str,
+        params: Mapping[str, str | int] | None,
+        accept: str,
+        body: Mapping[str, object] | None,
     ) -> httpx.Response:
         headers = {**self._headers, "Accept": accept}
         for attempt in range(1, MAX_ATTEMPTS + 1):
             last = attempt == MAX_ATTEMPTS
             try:
-                response = self._http.get(path, params=params, headers=headers)
+                response = self._http.request(
+                    method, path, params=params, headers=headers, json=body
+                )
             except httpx.TransportError as exc:
                 if last:
                     raise

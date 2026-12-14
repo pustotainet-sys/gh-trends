@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
@@ -10,12 +11,20 @@ from pydantic import BaseModel, ConfigDict, field_validator
 DEFAULT_RELEASE_TAG = r"v?\d+\.\d+\.\d+"
 
 
+class ChangeSource(StrEnum):
+    """Откуда брать изменения периода: смёрженные PR или коммиты основной ветки."""
+
+    PULLS = "pulls"
+    COMMITS = "commits"
+
+
 class WatchedRepo(BaseModel):
     """Репозиторий и то, какие его релизы считать заметными.
 
     release_tag — регулярное выражение на весь тег: им отсекаются побочные компоненты,
     патчи и сборки. prereleases — объявлять ли релизы с флагом prerelease, для проектов
-    без стабильных версий.
+    без стабильных версий. changes — коммиты для проектов, которые не мержат PR в
+    этом репозитории.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -23,6 +32,15 @@ class WatchedRepo(BaseModel):
     repo: str
     release_tag: str = DEFAULT_RELEASE_TAG
     prereleases: bool = False
+    changes: ChangeSource = ChangeSource.PULLS
+
+    @property
+    def owner(self) -> str:
+        return self.repo.split("/", 1)[0]
+
+    @property
+    def name(self) -> str:
+        return self.repo.split("/", 1)[1]
 
     @field_validator("repo")
     @classmethod

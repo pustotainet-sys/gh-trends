@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import json
 from datetime import date
 
 import httpx
 import pytest
 
-from ghtrends.github import API_URL, GitHubClient, parse_release, parse_repo
+from ghtrends.github import API_URL, GitHubClient, GitHubError, parse_release, parse_repo
 
 
 def repo_item(index: int) -> dict[str, object]:
@@ -227,3 +228,49 @@ def test_releases_raises_on_missing_repo() -> None:
     # Act / Assert
     with pytest.raises(httpx.HTTPStatusError):
         client.releases("acme/gone")
+
+
+@pytest.mark.parametrize(
+    ("body", "expected"),
+    [
+        ({"data": {"repository": {"stargazerCount": 1}}}, {"repository": {"stargazerCount": 1}}),
+        ({"data": None}, {}),
+        ({"data": {}, "errors": [{"message": "Could not resolve"}]}, "Could not resolve"),
+        ({"errors": [{"message": "a"}, {"message": "b"}]}, "a; b"),
+    ],
+    ids=["data", "null-data", "error", "several-errors"],
+)
+def test_graphql(body: dict[str, object], expected: dict[str, object] | str) -> None:
+    # Arrange
+    requests: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(200, json=body)
+
+    client = make_client(httpx.MockTransport(handler), [])
+    # Act
+    if isinstance(expected, str):
+        with pytest.raises(GitHubError, match=expected):
+            client.graphql("query { x }", {"owner": "acme"})
+        data = None
+    else:
+        data = client.graphql("query { x }", {"owner": "acme"})
+    # Assert
+    if data is not None:
+        assert data == expected, data
+    assert requests[0].method == "POST" and requests[0].url.path == "/graphql", requests[0]
+    sent = json.loads(requests[0].content)
+    assert sent == {"query": "query { x }", "variables": {"owner": "acme"}}, sent
+    assert requests[0].headers["authorization"] == "Bearer tok", "токен в заголовке"
+
+
+def test_graphql_retries_server_error() -> None:
+    # Arrange
+    responses = [httpx.Response(502), httpx.Response(200, json={"data": {"ok": True}})]
+    sleeps: list[float] = []
+    client = make_client(httpx.MockTransport(lambda _: responses.pop(0)), sleeps)
+    # Act
+    data = client.graphql("query { ok }", {})
+    # Assert
+    assert data == {"ok": True} and sleeps == [2.0], (data, sleeps)
