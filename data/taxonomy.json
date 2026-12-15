@@ -6,26 +6,46 @@
   "ai agents": "ai-agent",
   "ai coding agent": "ai coding agents",
   "ai-agents": "ai-agent",
+  "benchmarks": "benchmarking",
+  "browser games": "browser game",
   "claude code plugin": "claude code",
   "codex plugin": "codex",
+  "directx 12": "direct3d 12",
+  "gemini api": "gemini",
   "image generation": "text-to-image",
   "lean4": "lean 4",
+  "llm agents": "llm agent",
   "local inference": "local llm inference",
   "mcp": "mcp server",
+  "multi-agent framework": "multi-agent",
+  "multi-agent system": "multi-agent",
   "node.js": "nodejs",
+  "pentesting": "pentest",
+  "speech recognition": "speech-to-text",
+  "speech synthesis": "tts",
+  "speech to text": "speech-to-text",
+  "theorem proving": "theorem prover",
+  "threejs": "three.js",
   "transformers": "transformer",
-  "video generation": "text-to-video"
+  "video generation": "text-to-video",
+  "vision-language model": "vlm",
+  "wasm": "webassembly"
  },
  "theme_aliases": {
+  "3d graphics and rendering": "3D Graphics and Rendering",
+  "3d graphics rendering": "3D Graphics and Rendering",
+  "3d modeling and rendering": "3D Graphics and Rendering",
   "ai apps": "LLM Apps",
   "audio processing": "Generative Media",
   "automation and scraping": "Automation and Scraping",
   "computer vision and ocr": "Computer Vision and OCR",
   "computer vision applications": "Computer Vision and OCR",
+  "document formats and specs": "Developer CLI Tools",
   "emulators and runtimes": "Desktop Apps",
   "game automation tools": "Automation and Scraping",
   "music tech tools": "Generative Media",
   "open data standards": "Data Engineering",
+  "programming languages": "Developer CLI Tools",
   "system optimization": "System Utilities and Optimization",
   "system utilities": "System Utilities and Optimization"
  },
@@ -153,6 +173,10 @@
   {
    "description": "Libraries and applications for image analysis, object detection, and optical character recognition.",
    "name": "Computer Vision and OCR"
+  },
+  {
+   "description": "Tools, engines, and libraries for 3D modeling, rendering, and graphics.",
+   "name": "3D Graphics and Rendering"
   }
  ]
 }
