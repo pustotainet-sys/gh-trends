@@ -1,0 +1,127 @@
+{
+ "repo": "OpenHands/OpenHands",
+ "period": {
+  "label": "2026-W50-a",
+  "start": "2026-12-07T00:00:00Z",
+  "end": "2026-12-10T12:00:00Z"
+ },
+ "summary": "Разработка в этот период сосредоточилась на управлении проектами, интеграции настроек агентов и оптимизации боковой панели в релизах v1.50.0 и v1.51.0. Значительная часть PR отведена под фиксы интерфейса и рефакторинг геометрических контрактов. Пользователи теперь могут конвертировать разговоры в проекты и управлять ими прямо из боковой панели.",
+ "features": [
+  {
+   "title": "Преобразование активного разговора в проект и создание нового проекта из текущего чата",
+   "refs": [
+    {
+     "ref": "#20407",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20407"
+    },
+    {
+     "ref": "#20408",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20408"
+    }
+   ]
+  },
+  {
+   "title": "Консолидация настройки агентов (LLM, Secrets, MCP, Skills) на единой странице Agents",
+   "refs": [
+    {
+     "ref": "#19129",
+     "url": "https://github.com/OpenHands/OpenHands/pull/19129"
+    }
+   ]
+  },
+  {
+   "title": "Единый маркетплейс каталога расширений в разделе Customize",
+   "refs": [
+    {
+     "ref": "#20198",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20198"
+    }
+   ]
+  },
+  {
+   "title": "Отображение списка проектов непосредственно в боковой панели",
+   "refs": [
+    {
+     "ref": "#20479",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20479"
+    }
+   ]
+  },
+  {
+   "title": "Выбор LLM-профиля по умолчанию в редакторе профилей агентов",
+   "refs": [
+    {
+     "ref": "#20525",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20525"
+    }
+   ]
+  },
+  {
+   "title": "Переименование раздела боковой панели и упрощенный доступ к редактированию профилей агентов",
+   "refs": [
+    {
+     "ref": "#20519",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20519"
+    }
+   ]
+  },
+  {
+   "title": "Фильтрация, группировка и атрибуция диалогов, расшаренных на командную организацию",
+   "refs": [
+    {
+     "ref": "#20316",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20316"
+    }
+   ]
+  },
+  {
+   "title": "Создание чата в том же окружении песочницы или в параллельном воркспейсе",
+   "refs": [
+    {
+     "ref": "#20320",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20320"
+    }
+   ]
+  },
+  {
+   "title": "Отображение версий запущенных пакетов OpenHands в окне настроек",
+   "refs": [
+    {
+     "ref": "v1.50.0",
+     "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.50.0"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "управление проектами и диалогами",
+  "консолидация настроек агентов и расширений",
+  "улучшение боковой панели и мобильного адаптива",
+  "стабилизация Canvas и клиентского приложения"
+ ],
+ "metrics": {
+  "stars": 95527,
+  "forks": 12833,
+  "open_issues": 707,
+  "open_pulls": 684,
+  "watchers": 506
+ },
+ "stars_delta": null,
+ "counts": {
+  "changes": 62,
+  "bots": 15,
+  "service": 10,
+  "kept": 37,
+  "over_budget": 0,
+  "authors": 10,
+  "releases": 2,
+  "by_category": {
+   "feat": 12,
+   "fix": 20,
+   "other": 1,
+   "refactor": 4
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

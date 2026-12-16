@@ -1,0 +1,259 @@
+{
+ "repo": "anomalyco/opencode",
+ "period": {
+  "label": "2026-W50-b",
+  "start": "2026-12-10T12:00:00Z",
+  "end": "2026-12-14T00:00:00Z"
+ },
+ "summary": "Фокус периода был сосредоточен на масштабном портировании SDK @opencode/ai на Rust (packages/ai-rs), внедрении интерфейса онбординга подписки Go на Desktop и поддержке новых провайдеров (LiteLLM, Kong AI Gateway, Portkey). Также реализована поддержка функций OpenAI GPT-6.3 Astra (асинхронные инструменты, persistent reasoning, мультимодальные входы), развиваются Code Mode и система плагинов Psychoscript.",
+ "features": [
+  {
+   "title": "Масштабное портирование библиотеки @opencode/ai на Rust (packages/ai-rs)",
+   "refs": [
+    {
+     "ref": "#69922",
+     "url": "https://github.com/anomalyco/opencode/pull/69922"
+    },
+    {
+     "ref": "#69931",
+     "url": "https://github.com/anomalyco/opencode/pull/69931"
+    },
+    {
+     "ref": "#69933",
+     "url": "https://github.com/anomalyco/opencode/pull/69933"
+    },
+    {
+     "ref": "#69932",
+     "url": "https://github.com/anomalyco/opencode/pull/69932"
+    },
+    {
+     "ref": "#69942",
+     "url": "https://github.com/anomalyco/opencode/pull/69942"
+    },
+    {
+     "ref": "#69945",
+     "url": "https://github.com/anomalyco/opencode/pull/69945"
+    },
+    {
+     "ref": "#69946",
+     "url": "https://github.com/anomalyco/opencode/pull/69946"
+    },
+    {
+     "ref": "#69939",
+     "url": "https://github.com/anomalyco/opencode/pull/69939"
+    }
+   ]
+  },
+  {
+   "title": "Встроенная поддержка провайдеров Portkey, Kong AI Gateway и LiteLLM",
+   "refs": [
+    {
+     "ref": "#69096",
+     "url": "https://github.com/anomalyco/opencode/pull/69096"
+    },
+    {
+     "ref": "#69097",
+     "url": "https://github.com/anomalyco/opencode/pull/69097"
+    },
+    {
+     "ref": "#70003",
+     "url": "https://github.com/anomalyco/opencode/pull/70003"
+    },
+    {
+     "ref": "#70099",
+     "url": "https://github.com/anomalyco/opencode/pull/70099"
+    }
+   ]
+  },
+  {
+   "title": "Пошаговый онбординг и интерфейсы подписки Go в десктопном приложении",
+   "refs": [
+    {
+     "ref": "#70437",
+     "url": "https://github.com/anomalyco/opencode/pull/70437"
+    },
+    {
+     "ref": "#70435",
+     "url": "https://github.com/anomalyco/opencode/pull/70435"
+    },
+    {
+     "ref": "#70447",
+     "url": "https://github.com/anomalyco/opencode/pull/70447"
+    },
+    {
+     "ref": "#70442",
+     "url": "https://github.com/anomalyco/opencode/pull/70442"
+    },
+    {
+     "ref": "#70448",
+     "url": "https://github.com/anomalyco/opencode/pull/70448"
+    },
+    {
+     "ref": "#70458",
+     "url": "https://github.com/anomalyco/opencode/pull/70458"
+    },
+    {
+     "ref": "#70459",
+     "url": "https://github.com/anomalyco/opencode/pull/70459"
+    },
+    {
+     "ref": "#70463",
+     "url": "https://github.com/anomalyco/opencode/pull/70463"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка асинхронного вызова инструментов, persistent reasoning и инструмента video_read для OpenAI Responses / GPT-6.3 Astra",
+   "refs": [
+    {
+     "ref": "#69838",
+     "url": "https://github.com/anomalyco/opencode/pull/69838"
+    },
+    {
+     "ref": "#70449",
+     "url": "https://github.com/anomalyco/opencode/pull/70449"
+    },
+    {
+     "ref": "#70452",
+     "url": "https://github.com/anomalyco/opencode/pull/70452"
+    },
+    {
+     "ref": "#70277",
+     "url": "https://github.com/anomalyco/opencode/pull/70277"
+    }
+   ]
+  },
+  {
+   "title": "Улучшения Code Mode и REPL: полноценный globalThis, инструмент wait для фоновых задач и гибкие таймауты",
+   "refs": [
+    {
+     "ref": "#69834",
+     "url": "https://github.com/anomalyco/opencode/pull/69834"
+    },
+    {
+     "ref": "#69595",
+     "url": "https://github.com/anomalyco/opencode/pull/69595"
+    },
+    {
+     "ref": "#70294",
+     "url": "https://github.com/anomalyco/opencode/pull/70294"
+    },
+    {
+     "ref": "#69949",
+     "url": "https://github.com/anomalyco/opencode/pull/69949"
+    },
+    {
+     "ref": "#70518",
+     "url": "https://github.com/anomalyco/opencode/pull/70518"
+    },
+    {
+     "ref": "#70350",
+     "url": "https://github.com/anomalyco/opencode/pull/70350"
+    }
+   ]
+  },
+  {
+   "title": "Эндпоинты сервера для генерации и транскрипции речи",
+   "refs": [
+    {
+     "ref": "#68726",
+     "url": "https://github.com/anomalyco/opencode/pull/68726"
+    },
+    {
+     "ref": "#70112",
+     "url": "https://github.com/anomalyco/opencode/pull/70112"
+    }
+   ]
+  },
+  {
+   "title": "Кросс-сессионные инструменты и обновление автоматизаций без сброса состояния",
+   "refs": [
+    {
+     "ref": "#69582",
+     "url": "https://github.com/anomalyco/opencode/pull/69582"
+    },
+    {
+     "ref": "#69833",
+     "url": "https://github.com/anomalyco/opencode/pull/69833"
+    }
+   ]
+  },
+  {
+   "title": "Настройка выбора браузера или приложения для открытия ссылок с поддержкой Shift-click",
+   "refs": [
+    {
+     "ref": "#69666",
+     "url": "https://github.com/anomalyco/opencode/pull/69666"
+    }
+   ]
+  },
+  {
+   "title": "Отображение Claude Agent в категории Anthropic в диалогах подключения TUI и App",
+   "refs": [
+    {
+     "ref": "#70136",
+     "url": "https://github.com/anomalyco/opencode/pull/70136"
+    },
+    {
+     "ref": "#70138",
+     "url": "https://github.com/anomalyco/opencode/pull/70138"
+    }
+   ]
+  },
+  {
+   "title": "Система разрешений plugin.toml и экспериментальные GUI-типы Psychoscript для десктопных плагинов",
+   "refs": [
+    {
+     "ref": "#70590",
+     "url": "https://github.com/anomalyco/opencode/pull/70590"
+    },
+    {
+     "ref": "#70591",
+     "url": "https://github.com/anomalyco/opencode/pull/70591"
+    },
+    {
+     "ref": "#70596",
+     "url": "https://github.com/anomalyco/opencode/pull/70596"
+    },
+    {
+     "ref": "#70624",
+     "url": "https://github.com/anomalyco/opencode/pull/70624"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Портирование AI SDK на Rust (ai-rs)",
+  "Онбординг и интеграция подписки Go на Desktop",
+  "Поддержка провайдеров и AI Gateway (LiteLLM, Kong, Portkey)",
+  "Поддержка возможностей OpenAI GPT-6.3 Astra",
+  "Развитие Code Mode и REPL",
+  "Управление плагинами и интерфейсом Desktop/TUI"
+ ],
+ "metrics": {
+  "stars": 232977,
+  "forks": 31966,
+  "open_issues": 3056,
+  "open_pulls": 1366,
+  "watchers": 882
+ },
+ "stars_delta": 2,
+ "counts": {
+  "changes": 436,
+  "bots": 3,
+  "service": 80,
+  "kept": 353,
+  "over_budget": 0,
+  "authors": 19,
+  "releases": 1,
+  "by_category": {
+   "feat": 91,
+   "perf": 4,
+   "fix": 214,
+   "other": 1,
+   "refactor": 43
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

@@ -1,0 +1,156 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "period": {
+  "label": "2026-W50-a",
+  "start": "2026-12-07T00:00:00Z",
+  "end": "2026-12-10T12:00:00Z"
+ },
+ "summary": "Главным событием периода стал релиз v1.0.0 («The Olympus Release»), принёсший обновленный интерфейс Desktop и Webapp, автономный запуск при входе в систему и фоновое выполнение задач. Большая часть из 675 изменений пришлась на исправления ошибок, полировку UI и добавление новых плагинов. Для пользователей появилась возможность выполнять команды на локальном ПК через удаленных агентов и автоподключать облачные машины.",
+ "features": [
+  {
+   "title": "Выполнение команд и управление локальным ПК удалённым или облачным агентом через Desktop-приложение",
+   "refs": [
+    {
+     "ref": "#165743",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/165743"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое отображение облачных машин Hermes Cloud и их перенос командой hermes cloud transfer",
+   "refs": [
+    {
+     "ref": "#164777",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/164777"
+    },
+    {
+     "ref": "#165278",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/165278"
+    },
+    {
+     "ref": "#165385",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/165385"
+    },
+    {
+     "ref": "#165346",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/165346"
+    },
+    {
+     "ref": "#165902",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/165902"
+    }
+   ]
+  },
+  {
+   "title": "Фоновая служба шлюза с запуском при входе в систему и горячим подключением каналов без перезапуска",
+   "refs": [
+    {
+     "ref": "#165216",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/165216"
+    },
+    {
+     "ref": "#165535",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/165535"
+    }
+   ]
+  },
+  {
+   "title": "Управление уровнями рассуждений (reasoning levels) для пользовательских моделей",
+   "refs": [
+    {
+     "ref": "#164699",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/164699"
+    }
+   ]
+  },
+  {
+   "title": "Отслеживание присутствия на ПК и предупреждения о неактивных фоновых чатах",
+   "refs": [
+    {
+     "ref": "#166209",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/166209"
+    },
+    {
+     "ref": "#166212",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/166212"
+    }
+   ]
+  },
+  {
+   "title": "Выбор каналов обновлений (Stable, Canary, Main) и обновление десктопных сборок на месте",
+   "refs": [
+    {
+     "ref": "#167270",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/167270"
+    },
+    {
+     "ref": "#164186",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/164186"
+    },
+    {
+     "ref": "#166491",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/166491"
+    },
+    {
+     "ref": "#167064",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/167064"
+    }
+   ]
+  },
+  {
+   "title": "Единая страница настроек моделей и масштабируемый селектор субагентов",
+   "refs": [
+    {
+     "ref": "#166399",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/166399"
+    }
+   ]
+  },
+  {
+   "title": "Интеграция официального плагина подключения мобильного приложения по умолчанию",
+   "refs": [
+    {
+     "ref": "#163108",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/163108"
+    },
+    {
+     "ref": "#165323",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/165323"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "релиз v1.0.0 и переработка Desktop/Webapp",
+  "автоматизация и фоновые службы",
+  "управление облачными машинами Hermes Cloud",
+  "расширение каталога плагинов",
+  "стабилизация шлюза и сессий"
+ ],
+ "metrics": {
+  "stars": 272006,
+  "forks": 62541,
+  "open_issues": 21136,
+  "open_pulls": 34908,
+  "watchers": 1035
+ },
+ "stars_delta": null,
+ "counts": {
+  "changes": 675,
+  "bots": 0,
+  "service": 96,
+  "kept": 403,
+  "over_budget": 176,
+  "authors": 129,
+  "releases": 1,
+  "by_category": {
+   "feat": 97,
+   "perf": 11,
+   "fix": 359,
+   "other": 100,
+   "refactor": 12
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

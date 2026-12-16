@@ -1,0 +1,135 @@
+{
+ "repo": "openai/codex",
+ "period": {
+  "label": "2026-W50-b",
+  "start": "2026-12-10T12:00:00Z",
+  "end": "2026-12-14T00:00:00Z"
+ },
+ "summary": "Выпущены версии v0.177.0 и v0.177.3, сделавшие GPT-6.3 Astra моделью по умолчанию в каталоге и добавившие ее на Bedrock и Vertex AI. Добавлен поиск и упоминание плагинов ChatGPT через /plugins, переключение сессий без потери контекста, поддержка автономного режима /persistent для целей в TUI и улучшенные параметры безопасности.",
+ "features": [
+  {
+   "title": "Модель GPT-6.3 Astra сделана моделью по умолчанию и добавлена на Amazon Bedrock и Google Vertex AI",
+   "refs": [
+    {
+     "ref": "rust-v0.177.3",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3"
+    },
+    {
+     "ref": "#67276",
+     "url": "https://github.com/openai/codex/pull/67276"
+    }
+   ]
+  },
+  {
+   "title": "Поиск и упоминание плагинов ChatGPT через каталог /plugins и автодополнение в Cloud",
+   "refs": [
+    {
+     "ref": "rust-v0.177.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+    },
+    {
+     "ref": "#66941",
+     "url": "https://github.com/openai/codex/pull/66941"
+    }
+   ]
+  },
+  {
+   "title": "Переключение между разговорами, боковыми чатами и задачами Command Center с сохранением вывода и состояния редактора",
+   "refs": [
+    {
+     "ref": "rust-v0.177.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка числовых счетчиков и дополнительных клавиш (P, X, S) в режиме Vim",
+   "refs": [
+    {
+     "ref": "rust-v0.177.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+    }
+   ]
+  },
+  {
+   "title": "Отображение карточек ревью автономий и статусов задач в диалогах Dot",
+   "refs": [
+    {
+     "ref": "rust-v0.177.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+    }
+   ]
+  },
+  {
+   "title": "Экспорт сигналов OpenTelemetry через управляемый шлюз",
+   "refs": [
+    {
+     "ref": "rust-v0.177.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+    }
+   ]
+  },
+  {
+   "title": "Переключатель /persistent и использование авторежима для целей (/goal) в TUI",
+   "refs": [
+    {
+     "ref": "#67312",
+     "url": "https://github.com/openai/codex/pull/67312"
+    },
+    {
+     "ref": "#67313",
+     "url": "https://github.com/openai/codex/pull/67313"
+    },
+    {
+     "ref": "#67314",
+     "url": "https://github.com/openai/codex/pull/67314"
+    },
+    {
+     "ref": "#67315",
+     "url": "https://github.com/openai/codex/pull/67315"
+    }
+   ]
+  },
+  {
+   "title": "Предпросмотр Cloud-задач и отображение прогресса их запуска из Command Center",
+   "refs": [
+    {
+     "ref": "#66901",
+     "url": "https://github.com/openai/codex/pull/66901"
+    },
+    {
+     "ref": "#67005",
+     "url": "https://github.com/openai/codex/pull/67005"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Обновление каталогов моделей и интеграция GPT-6.3 Astra",
+  "Улучшение интерфейса TUI и навигации Vim",
+  "Поддержка плагинов ChatGPT и интеграция с Cloud",
+  "Автономный режим (Persistent mode) и ревью автономий"
+ ],
+ "metrics": {
+  "stars": 138413,
+  "forks": 21911,
+  "open_issues": 30650,
+  "open_pulls": 158,
+  "watchers": 671
+ },
+ "stars_delta": 0,
+ "counts": {
+  "changes": 153,
+  "bots": 0,
+  "service": 0,
+  "kept": 153,
+  "over_budget": 0,
+  "authors": 1,
+  "releases": 5,
+  "by_category": {
+   "other": 153
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

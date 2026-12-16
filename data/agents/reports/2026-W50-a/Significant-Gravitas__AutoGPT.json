@@ -1,0 +1,148 @@
+{
+ "repo": "Significant-Gravitas/AutoGPT",
+ "period": {
+  "label": "2026-W50-a",
+  "start": "2026-12-07T00:00:00Z",
+  "end": "2026-12-10T12:00:00Z"
+ },
+ "summary": "Выпущен релиз AutoGPT Platform v0.12.3, принесший поддержку новых LLM-моделей, OAuth-авторизацию для MCP-клиентов и усовершенствования онбординга. Оставшиеся изменения включают правки работы с памятью, лизами и стабильности мобильного приложения. Пользователи получили упрощенную установку Local PC и командные подключения.",
+ "features": [
+  {
+   "title": "Поддержка моделей GLM 5.4, MiniMax M4, DeepSeek V4 Pro, Command A+, MiniMax M3.1 Flash и GLM 5.3 Flash",
+   "refs": [
+    {
+     "ref": "#17723",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17723"
+    },
+    {
+     "ref": "autogpt-platform-beta-v0.12.3",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.3"
+    }
+   ]
+  },
+  {
+   "title": "OAuth-авторизация в MCP-сервере AutoGPT из внешних ИИ-приложений (включая ChatGPT) и интеграции Ramp/Higgsfield",
+   "refs": [
+    {
+     "ref": "#17879",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17879"
+    },
+    {
+     "ref": "autogpt-platform-beta-v0.12.3",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.3"
+    }
+   ]
+  },
+  {
+   "title": "Установка Local PC на Mac и Linux одной командой с автозапуском и авторизацией",
+   "refs": [
+    {
+     "ref": "#17819",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17819"
+    },
+    {
+     "ref": "autogpt-platform-beta-v0.12.3",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.3"
+    }
+   ]
+  },
+  {
+   "title": "Создание эксперта в мобильном приложении по имени и сфере деятельности",
+   "refs": [
+    {
+     "ref": "#17590",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17590"
+    }
+   ]
+  },
+  {
+   "title": "Онбординг в формате интервью с Отто (текстового или голосового) и этап подключения инструментов",
+   "refs": [
+    {
+     "ref": "#16759",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/16759"
+    },
+    {
+     "ref": "#17656",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17656"
+    }
+   ]
+  },
+  {
+   "title": "Командные и организационные подключения API-ключей и сервисов",
+   "refs": [
+    {
+     "ref": "#17885",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17885"
+    },
+    {
+     "ref": "#17907",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17907"
+    }
+   ]
+  },
+  {
+   "title": "Изменение размера боковой панели приложения",
+   "refs": [
+    {
+     "ref": "autogpt-platform-beta-v0.12.3",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.3"
+    }
+   ]
+  },
+  {
+   "title": "Запуск MCP-сервера на отдельном домене (MCP_BASE_URL)",
+   "refs": [
+    {
+     "ref": "#17896",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17896"
+    }
+   ]
+  },
+  {
+   "title": "Новые блоки документации Google Developer Docs, Google Maps Platform и генерации аватаров HeyGen",
+   "refs": [
+    {
+     "ref": "#14917",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/14917"
+    },
+    {
+     "ref": "#17933",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17933"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "расширение каталога LLM и блоков",
+  "MCP-интеграции и OAuth-авторизация",
+  "онбординг и мобильное приложение",
+  "упрощение установки Local PC",
+  "командные подключения"
+ ],
+ "metrics": {
+  "stars": 188508,
+  "forks": 45790,
+  "open_issues": 301,
+  "open_pulls": 564,
+  "watchers": 1522
+ },
+ "stars_delta": null,
+ "counts": {
+  "changes": 87,
+  "bots": 0,
+  "service": 27,
+  "kept": 60,
+  "over_budget": 0,
+  "authors": 13,
+  "releases": 1,
+  "by_category": {
+   "feat": 18,
+   "fix": 38,
+   "other": 1,
+   "refactor": 3
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

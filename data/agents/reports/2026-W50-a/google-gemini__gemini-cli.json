@@ -1,0 +1,38 @@
+{
+ "repo": "google-gemini/gemini-cli",
+ "period": {
+  "label": "2026-W50-a",
+  "start": "2026-12-07T00:00:00Z",
+  "end": "2026-12-10T12:00:00Z"
+ },
+ "summary": "Период был посвящен минорному релизу v0.73.0 и исправлению ошибок безопасности. Изменения коснулись обязательного использования HTTPS для GoogleCredentialProvider, обработки TLS/прокси-переменных и совместимости с Windows.",
+ "features": [],
+ "breaking": [],
+ "themes_of_work": [
+  "Стабилизация и техническое обслуживание",
+  "Усиление безопасности сетевых подключений",
+  "Улучшение работы CLI в среде Windows"
+ ],
+ "metrics": {
+  "stars": 109961,
+  "forks": 15161,
+  "open_issues": 531,
+  "open_pulls": 320,
+  "watchers": 582
+ },
+ "stars_delta": null,
+ "counts": {
+  "changes": 7,
+  "bots": 0,
+  "service": 3,
+  "kept": 4,
+  "over_budget": 0,
+  "authors": 3,
+  "releases": 2,
+  "by_category": {
+   "fix": 2,
+   "other": 2
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

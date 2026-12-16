@@ -1,0 +1,170 @@
+{
+ "repo": "openclaw/openclaw",
+ "period": {
+  "label": "2026-W50-b",
+  "start": "2026-12-10T12:00:00Z",
+  "end": "2026-12-14T00:00:00Z"
+ },
+ "summary": "Выпущены релизы v2026.12.8, v2026.12.9 и v2026.12.10, включившие поддержку GPT-6.3 Astra и Persistent reasoning. Проведена масштабная оптимизация производительности iOS-приложения и Gateway, восстановлена витрина ClawHub, добавлена передача инструментов OpenClaw сторонним агентам (ACP) и интеграция с локальными моделями через llmman/Ollama.",
+ "features": [
+  {
+   "title": "Поддержка GPT-6.3 Astra и Persistent reasoning в Codex и OpenClaw",
+   "refs": [
+    {
+     "ref": "v2026.12.10",
+     "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.10"
+    },
+    {
+     "ref": "#218671",
+     "url": "https://github.com/openclaw/openclaw/pull/218671"
+    },
+    {
+     "ref": "#218805",
+     "url": "https://github.com/openclaw/openclaw/pull/218805"
+    }
+   ]
+  },
+  {
+   "title": "Предоставление инструментов OpenClaw агентам нативных рантаймов и HTTP-MCP ACP агентам через Gateway loopback",
+   "refs": [
+    {
+     "ref": "#217908",
+     "url": "https://github.com/openclaw/openclaw/pull/217908"
+    },
+    {
+     "ref": "#217952",
+     "url": "https://github.com/openclaw/openclaw/pull/217952"
+    }
+   ]
+  },
+  {
+   "title": "Восстановление витрины плагинов ClawHub и прямое открытие страниц плагинов из уведомлений",
+   "refs": [
+    {
+     "ref": "#216502",
+     "url": "https://github.com/openclaw/openclaw/pull/216502"
+    },
+    {
+     "ref": "#218747",
+     "url": "https://github.com/openclaw/openclaw/pull/218747"
+    }
+   ]
+  },
+  {
+   "title": "Загрузка локальных моделей напрямую из настроек с помощью llmman или Ollama",
+   "refs": [
+    {
+     "ref": "#212713",
+     "url": "https://github.com/openclaw/openclaw/pull/212713"
+    }
+   ]
+  },
+  {
+   "title": "Отображение проектов в виде сгруппированного списка аналогично сессиям",
+   "refs": [
+    {
+     "ref": "#216772",
+     "url": "https://github.com/openclaw/openclaw/pull/216772"
+    }
+   ]
+  },
+  {
+   "title": "Обратный отсчет кэша промптов в редакторе и команде /usage",
+   "refs": [
+    {
+     "ref": "#217351",
+     "url": "https://github.com/openclaw/openclaw/pull/217351"
+    }
+   ]
+  },
+  {
+   "title": "Возможность полного удаления сессий администратором и отсоединения архивированных холодных сессий",
+   "refs": [
+    {
+     "ref": "#218292",
+     "url": "https://github.com/openclaw/openclaw/pull/218292"
+    },
+    {
+     "ref": "#218304",
+     "url": "https://github.com/openclaw/openclaw/pull/218304"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое сворачивание боковой панели при сужении окна и индикаторы активности над Home dock",
+   "refs": [
+    {
+     "ref": "#218129",
+     "url": "https://github.com/openclaw/openclaw/pull/218129"
+    },
+    {
+     "ref": "#219685",
+     "url": "https://github.com/openclaw/openclaw/pull/219685"
+    }
+   ]
+  },
+  {
+   "title": "Поиск в сети для тарифного плана Google AI Ultra и показ месячного лимита Google",
+   "refs": [
+    {
+     "ref": "#217680",
+     "url": "https://github.com/openclaw/openclaw/pull/217680"
+    },
+    {
+     "ref": "#218836",
+     "url": "https://github.com/openclaw/openclaw/pull/218836"
+    }
+   ]
+  },
+  {
+   "title": "Улучшения iOS: открытие сайдбара свайпом по Usage, нативная страница уведомлений и оповещение о завершении работы агента",
+   "refs": [
+    {
+     "ref": "#219832",
+     "url": "https://github.com/openclaw/openclaw/pull/219832"
+    },
+    {
+     "ref": "#219873",
+     "url": "https://github.com/openclaw/openclaw/pull/219873"
+    },
+    {
+     "ref": "#219536",
+     "url": "https://github.com/openclaw/openclaw/pull/219536"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Интеграция GPT-6.3 Astra и Persistent reasoning",
+  "Оптимизация производительности Gateway и клиентоских приложений (iOS)",
+  "Передача инструментов OpenClaw сторонним агентам (ACP)",
+  "Управление сессиями и кэшированием промптов",
+  "Развитие мобильного приложения iOS"
+ ],
+ "metrics": {
+  "stars": 396144,
+  "forks": 84037,
+  "open_issues": 6182,
+  "open_pulls": 4425,
+  "watchers": 1689
+ },
+ "stars_delta": 0,
+ "counts": {
+  "changes": 2672,
+  "bots": 0,
+  "service": 168,
+  "kept": 412,
+  "over_budget": 2092,
+  "authors": 97,
+  "releases": 3,
+  "by_category": {
+   "feat": 139,
+   "perf": 63,
+   "fix": 997,
+   "other": 2,
+   "refactor": 1303
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

@@ -1,0 +1,42 @@
+{
+ "repo": "deepseek-ai/deepseek-harness",
+ "period": {
+  "label": "2026-W50-a",
+  "start": "2026-12-07T00:00:00Z",
+  "end": "2026-12-10T12:00:00Z"
+ },
+ "summary": "Основной фокус периода был направлен на развитие инфраструктуры выполнения хостов (exec-host, SSH), интеграцию интерфейса компьютерного зрения CUA (Computer Use) и улучшение работы с диалогами. Для пользователей добавились боковые чаты (sidechat), возможность отзыва отправленных сообщений и инструмент передачи управления терминалом.",
+ "features": [],
+ "breaking": [],
+ "themes_of_work": [
+  "Развитие exec-host и SSH-инфраструктуры",
+  "Интеграция CUA и предпросмотра окон (app-cast)",
+  "Улучшение UI диалогов и боковых панелей",
+  "Управление устройствами и авторизацией (Device Hub)"
+ ],
+ "metrics": {
+  "stars": 294798,
+  "forks": 37075,
+  "open_issues": 0,
+  "open_pulls": 0,
+  "watchers": 1199
+ },
+ "stars_delta": null,
+ "counts": {
+  "changes": 389,
+  "bots": 0,
+  "service": 123,
+  "kept": 266,
+  "over_budget": 0,
+  "authors": 22,
+  "releases": 0,
+  "by_category": {
+   "feat": 65,
+   "perf": 14,
+   "fix": 122,
+   "other": 17,
+   "refactor": 48
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

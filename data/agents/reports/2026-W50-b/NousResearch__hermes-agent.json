@@ -1,0 +1,134 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "period": {
+  "label": "2026-W50-b",
+  "start": "2026-12-10T12:00:00Z",
+  "end": "2026-12-14T00:00:00Z"
+ },
+ "summary": "Основной фокус периода был направлен на стабилизацию и релизы Desktop-клиента v1.0.1–v1.0.3 для всех платформ, развитие голосового управления и ускорение сжатия контекста. Большую часть изменений составили исправления ошибок интерфейса, роутинга и платформенных сборок. Для пользователей появились мгновенная компакция контекста, поддержка Grok Voice и голосового ввода, а также автообновление плагинов.",
+ "features": [
+  {
+   "title": "Голосовой чат и живое голосовое управление (Jarvis-grade Voice Chat, Grok Voice, поддержка подписок ChatGPT/SuperGrok)",
+   "refs": [
+    {
+     "ref": "#168440",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168440"
+    },
+    {
+     "ref": "#168524",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168524"
+    },
+    {
+     "ref": "#168552",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168552"
+    },
+    {
+     "ref": "#166355",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/166355"
+    },
+    {
+     "ref": "#169079",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169079"
+    }
+   ]
+  },
+  {
+   "title": "Мгновенная компакция контекста с фоновой подготовкой сводок по умолчанию",
+   "refs": [
+    {
+     "ref": "#168687",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168687"
+    },
+    {
+     "ref": "#168742",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168742"
+    },
+    {
+     "ref": "#168607",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168607"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое обновление плагинов по умолчанию и горячая перезагрузка их адаптеров",
+   "refs": [
+    {
+     "ref": "#169001",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169001"
+    },
+    {
+     "ref": "#168252",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168252"
+    }
+   ]
+  },
+  {
+   "title": "Быстрый поиск в окне выбора AI-моделей и автодополнение в модальном окне ввода из прошлых промптов",
+   "refs": [
+    {
+     "ref": "#168366",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168366"
+    },
+    {
+     "ref": "#169263",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169263"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое возобновление целей (goals) при устранении блокирующего фактора",
+   "refs": [
+    {
+     "ref": "#168414",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168414"
+    }
+   ]
+  },
+  {
+   "title": "Перевод фоновой службы шлюза на headless serve и автоматический перенос фоновых процессов Windows в шлюз",
+   "refs": [
+    {
+     "ref": "#167573",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/167573"
+    },
+    {
+     "ref": "#163894",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/163894"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "стабилизация и релизы Desktop-приложения (v1.0.1–v1.0.3)",
+  "развитие голосового чата и онлайн-транскрипции",
+  "оптимизация сжатия контекста (compaction)",
+  "управление плагинами и горячая перезагрузка",
+  "расширение каталога сторонних плагинов и провайдеров"
+ ],
+ "metrics": {
+  "stars": 272006,
+  "forks": 62541,
+  "open_issues": 21136,
+  "open_pulls": 34909,
+  "watchers": 1035
+ },
+ "stars_delta": 0,
+ "counts": {
+  "changes": 592,
+  "bots": 0,
+  "service": 74,
+  "kept": 396,
+  "over_budget": 122,
+  "authors": 166,
+  "releases": 3,
+  "by_category": {
+   "feat": 107,
+   "perf": 15,
+   "fix": 268,
+   "other": 116,
+   "refactor": 12
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

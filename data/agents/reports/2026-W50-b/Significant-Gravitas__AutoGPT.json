@@ -1,0 +1,128 @@
+{
+ "repo": "Significant-Gravitas/AutoGPT",
+ "period": {
+  "label": "2026-W50-b",
+  "start": "2026-12-10T12:00:00Z",
+  "end": "2026-12-14T00:00:00Z"
+ },
+ "summary": "Период был посвящен внедрению командных организаций, разграничению доступа к запускам и расширению каталога интегрируемых AI-моделей и MCP-сервисов. Существенный объем изменений составили исправления ошибок и глубокий рефакторинг backend/frontend модулей. В продукте появилась поддержка GPT-6.3 Astra, генератора Nano Banana 3 и сохранение API-ключей в подключения прямо из чата.",
+ "features": [
+  {
+   "title": "Интеграция модели GPT-6.3 Astra и назначение её базовой моделью для продвинутого уровня Codex",
+   "refs": [
+    {
+     "ref": "#18061",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18061"
+    },
+    {
+     "ref": "#18064",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18064"
+    }
+   ]
+  },
+  {
+   "title": "Использование модели Nano Banana 3 (Gemini) в блоках генерации, редактирования изображений и аватарок",
+   "refs": [
+    {
+     "ref": "#17985",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17985"
+    },
+    {
+     "ref": "#17812",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17812"
+    }
+   ]
+  },
+  {
+   "title": "Добавление серверов Mercury, ClickUp и Mixpanel в каталог MCP-интеграций",
+   "refs": [
+    {
+     "ref": "#17990",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17990"
+    },
+    {
+     "ref": "#18082",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18082"
+    },
+    {
+     "ref": "#18127",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18127"
+    }
+   ]
+  },
+  {
+   "title": "Предложение сохранить API-ключ, вставленный в окно чата, напрямую в подключения",
+   "refs": [
+    {
+     "ref": "#17980",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17980"
+    }
+   ]
+  },
+  {
+   "title": "Мобильный интерфейс: отображение карточек одобрения и возможность перехвата управления ПК эксперта",
+   "refs": [
+    {
+     "ref": "#17984",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17984"
+    },
+    {
+     "ref": "#17983",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17983"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка командных организаций, рассылки приглашений по email и раздельного просмотра расходов по ролям",
+   "refs": [
+    {
+     "ref": "#18016",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18016"
+    },
+    {
+     "ref": "#18024",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18024"
+    },
+    {
+     "ref": "#18033",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18033"
+    },
+    {
+     "ref": "#18092",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18092"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "командные организации и управление доступом",
+  "поддержка новых AI-моделей (GPT-6.3 Astra, Nano Banana 3)",
+  "расширение каталога MCP-сервисов (Mercury, ClickUp, Mixpanel)",
+  "улучшение мобильного чата и взаимодействия с экспертами"
+ ],
+ "metrics": {
+  "stars": 188508,
+  "forks": 45790,
+  "open_issues": 301,
+  "open_pulls": 549,
+  "watchers": 1522
+ },
+ "stars_delta": 0,
+ "counts": {
+  "changes": 127,
+  "bots": 0,
+  "service": 4,
+  "kept": 123,
+  "over_budget": 0,
+  "authors": 6,
+  "releases": 0,
+  "by_category": {
+   "feat": 30,
+   "fix": 48,
+   "other": 1,
+   "refactor": 44
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

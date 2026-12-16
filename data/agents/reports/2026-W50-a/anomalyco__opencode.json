@@ -1,0 +1,216 @@
+{
+ "repo": "anomalyco/opencode",
+ "period": {
+  "label": "2026-W50-a",
+  "start": "2026-12-07T00:00:00Z",
+  "end": "2026-12-10T12:00:00Z"
+ },
+ "summary": "Вышли релизы v2.4.6, v2.5.0 и v2.5.1, сфокусированные на прямой обработке аудио и видео, оптимизации подключений к MCP-серверам и внедрении MCP Apps. Большой пласт работы составили исправления ошибок, ускорение TUI/Desktop и рефакторинг Code Mode. Пользователям доступны автоматическое восстановление сессий при превышении лимитов и глобальный поиск сессий.",
+ "features": [
+  {
+   "title": "Прямое чтение аудио и видео файлов через инструмент read на Gemini Native API с бюджетированием и компакцией",
+   "refs": [
+    {
+     "ref": "v2.4.6",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое восстановление сессий при превышении лимитов медиафайлов или размера запроса за счет обрезки вложений",
+   "refs": [
+    {
+     "ref": "#68824",
+     "url": "https://github.com/anomalyco/opencode/pull/68824"
+    },
+    {
+     "ref": "#68911",
+     "url": "https://github.com/anomalyco/opencode/pull/68911"
+    },
+    {
+     "ref": "v2.4.6",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6"
+    }
+   ]
+  },
+  {
+   "title": "Управление политикой experimental.server.pair для блокировки удаленного доступа, пейринга и туннелей",
+   "refs": [
+    {
+     "ref": "#68919",
+     "url": "https://github.com/anomalyco/opencode/pull/68919"
+    },
+    {
+     "ref": "v2.4.6",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6"
+    }
+   ]
+  },
+  {
+   "title": "Пулинг подключений к удаленным MCP-серверам между открытыми директориями",
+   "refs": [
+    {
+     "ref": "#68977",
+     "url": "https://github.com/anomalyco/opencode/pull/68977"
+    },
+    {
+     "ref": "v2.5.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0"
+    }
+   ]
+  },
+  {
+   "title": "Варианты ярусов Copilot Auto (Efficiency, Balance, Intelligence)",
+   "refs": [
+    {
+     "ref": "#63093",
+     "url": "https://github.com/anomalyco/opencode/pull/63093"
+    },
+    {
+     "ref": "#69152",
+     "url": "https://github.com/anomalyco/opencode/pull/69152"
+    },
+    {
+     "ref": "v2.5.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0"
+    }
+   ]
+  },
+  {
+   "title": "Глобальный поиск сессий по названию со стартового экрана Home в Desktop",
+   "refs": [
+    {
+     "ref": "#68892",
+     "url": "https://github.com/anomalyco/opencode/pull/68892"
+    },
+    {
+     "ref": "#69099",
+     "url": "https://github.com/anomalyco/opencode/pull/69099"
+    },
+    {
+     "ref": "v2.5.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0"
+    }
+   ]
+  },
+  {
+   "title": "Вставка упоминаний @filename и поиск по вложениям в Desktop",
+   "refs": [
+    {
+     "ref": "v2.4.6",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка отображения MCP Apps (io.modelcontextprotocol/ui) в десктопном приложении",
+   "refs": [
+    {
+     "ref": "#68890",
+     "url": "https://github.com/anomalyco/opencode/pull/68890"
+    },
+    {
+     "ref": "#69144",
+     "url": "https://github.com/anomalyco/opencode/pull/69144"
+    },
+    {
+     "ref": "#69209",
+     "url": "https://github.com/anomalyco/opencode/pull/69209"
+    },
+    {
+     "ref": "#69264",
+     "url": "https://github.com/anomalyco/opencode/pull/69264"
+    },
+    {
+     "ref": "#69269",
+     "url": "https://github.com/anomalyco/opencode/pull/69269"
+    }
+   ]
+  },
+  {
+   "title": "Провайдеры артефактов S3, Cloudflare и Vercel",
+   "refs": [
+    {
+     "ref": "#66209",
+     "url": "https://github.com/anomalyco/opencode/pull/66209"
+    },
+    {
+     "ref": "#66227",
+     "url": "https://github.com/anomalyco/opencode/pull/66227"
+    },
+    {
+     "ref": "#66231",
+     "url": "https://github.com/anomalyco/opencode/pull/66231"
+    },
+    {
+     "ref": "#68910",
+     "url": "https://github.com/anomalyco/opencode/pull/68910"
+    }
+   ]
+  },
+  {
+   "title": "Выбор модели субагентов через автоматизации",
+   "refs": [
+    {
+     "ref": "#68503",
+     "url": "https://github.com/anomalyco/opencode/pull/68503"
+    }
+   ]
+  },
+  {
+   "title": "Отображение баланса OpenCode Go и команда /usage в десктопном приложении",
+   "refs": [
+    {
+     "ref": "#68413",
+     "url": "https://github.com/anomalyco/opencode/pull/68413"
+    }
+   ]
+  }
+ ],
+ "breaking": [
+  {
+   "title": "Более строгая проверка политики plugin.use: подстановки шаблонов (например, allow acme-*) больше не совпадают с Git и URL-источниками",
+   "refs": [
+    {
+     "ref": "#69172",
+     "url": "https://github.com/anomalyco/opencode/pull/69172"
+    },
+    {
+     "ref": "v2.5.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0"
+    }
+   ]
+  }
+ ],
+ "themes_of_work": [
+  "поддержка аудио/видео медиафайлов",
+  "оптимизация и пулинг MCP-серверов",
+  "интеграция MCP Apps в Desktop",
+  "политики безопасности и удаленного доступа",
+  "производительность и рефакторинг Code Mode"
+ ],
+ "metrics": {
+  "stars": 232975,
+  "forks": 31966,
+  "open_issues": 3056,
+  "open_pulls": 1366,
+  "watchers": 882
+ },
+ "stars_delta": null,
+ "counts": {
+  "changes": 353,
+  "bots": 4,
+  "service": 83,
+  "kept": 266,
+  "over_budget": 0,
+  "authors": 19,
+  "releases": 3,
+  "by_category": {
+   "feat": 84,
+   "fix": 135,
+   "other": 1,
+   "refactor": 46
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

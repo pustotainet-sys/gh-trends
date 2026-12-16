@@ -1,0 +1,150 @@
+{
+ "week": "2026-W50",
+ "start": "2026-12-07T00:00:00Z",
+ "end": "2026-12-14T00:00:00Z",
+ "summary": "На этой неделе ключевым событием стала массовая адаптация новой модели GPT-6.3 Astra и механизмов длительных рассуждений (persistent reasoning) в крупнейших агентных фреймворках. Разработчики активно внедряли управление локальными ПК (Computer Use), расширяли экосистему MCP-интеграций и добавляли голосовое взаимодействие. Также заметен упор на систематизацию работы пользователя за счет конвертации чатов в проекты и оптимизации интерфейсов боковых панелей.",
+ "trends": [
+  {
+   "title": "Поддержка модели GPT-6.3 Astra и длительных рассуждений (Persistent Reasoning)",
+   "description": "Проекты интегрируют новую модель GPT-6.3 Astra как базовую или стандартную, а также внедряют поддержку асинхронных инструментов и длительного сохранения контекста рассуждений.",
+   "repos": [
+    "Significant-Gravitas/AutoGPT",
+    "anomalyco/opencode",
+    "openai/codex",
+    "openclaw/openclaw"
+   ],
+   "continues": false
+  },
+  {
+   "title": "Развитие протокола MCP и каталогов интеграций",
+   "description": "Проекты активно расширяют интеграции с MCP-серверами, внедряют пулинг подключений, авторизацию через OAuth и поддержку веб-интерфейсов MCP Apps.",
+   "repos": [
+    "Significant-Gravitas/AutoGPT",
+    "anomalyco/opencode",
+    "deepseek-ai/deepseek-harness",
+    "openclaw/openclaw"
+   ],
+   "continues": false
+  },
+  {
+   "title": "Автономное управление ПК и функция Computer Use",
+   "description": "Разработчики внедряют возможности выполнения команд на локальных машинах удаленными агентами, перехвата управления и улучшения интерфейсов компьютерного зрения (CUA).",
+   "repos": [
+    "NousResearch/hermes-agent",
+    "Significant-Gravitas/AutoGPT",
+    "deepseek-ai/deepseek-harness"
+   ],
+   "continues": false
+  },
+  {
+   "title": "Управление проектами, боковыми чатами и группировка сессий",
+   "description": "Появляется возможность конвертировать активные диалоги в самостоятельные проекты, создавать боковые чаты (sidechats) и структурировать историю сессий прямо в сайдбаре.",
+   "repos": [
+    "OpenHands/OpenHands",
+    "deepseek-ai/deepseek-harness",
+    "openai/codex",
+    "openclaw/openclaw"
+   ],
+   "continues": false
+  },
+  {
+   "title": "Голосовое управление и обработка медиафайлов",
+   "description": "В агентах появляются функции голосового чата в реальном времени, прямой анализ аудио/видео файлов и генерация речи.",
+   "repos": [
+    "NousResearch/hermes-agent",
+    "Significant-Gravitas/AutoGPT",
+    "anomalyco/opencode"
+   ],
+   "continues": false
+  }
+ ],
+ "notable": [
+  {
+   "repo": "NousResearch/hermes-agent",
+   "title": "Релиз v1.0.0 «The Olympus Release»",
+   "why": "Масштабное обновление принесло переработанный Desktop и Webapp интерфейс, фоновые службы шлюза и интеграцию автономного управления ПК."
+  },
+  {
+   "repo": "anomalyco/opencode",
+   "title": "Перенос AI SDK на язык Rust",
+   "why": "Портирование пакета @opencode/ai на Rust (ai-rs) существенно повышает производительность и стабильность работы ядра приложения."
+  },
+  {
+   "repo": "OpenHands/OpenHands",
+   "title": "Интеграция с self-hosted GitLab и управление бюджетами разговоров",
+   "why": "Позволяет безопасно подключать приватные инсталляции GitLab и жестко контролировать расходы на LLM-запросы в диалогах."
+  },
+  {
+   "repo": "openclaw/openclaw",
+   "title": "Передача инструментов сторонним агентам (ACP) и поддержка llmman/Ollama",
+   "why": "Открывает возможность шеринга встроенных инструментов OpenClaw внешним агентам и упрощает работу с локальными LLM."
+  }
+ ],
+ "repos": [
+  {
+   "repo": "openclaw/openclaw",
+   "stars": 396144,
+   "stars_delta": null,
+   "changes": 4109,
+   "releases": 7,
+   "authors": 97
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "stars": 272006,
+   "stars_delta": null,
+   "changes": 1267,
+   "releases": 4,
+   "authors": 166
+  },
+  {
+   "repo": "anomalyco/opencode",
+   "stars": 232977,
+   "stars_delta": null,
+   "changes": 789,
+   "releases": 4,
+   "authors": 19
+  },
+  {
+   "repo": "deepseek-ai/deepseek-harness",
+   "stars": 294802,
+   "stars_delta": null,
+   "changes": 481,
+   "releases": 1,
+   "authors": 22
+  },
+  {
+   "repo": "openai/codex",
+   "stars": 138413,
+   "stars_delta": null,
+   "changes": 411,
+   "releases": 6,
+   "authors": 1
+  },
+  {
+   "repo": "Significant-Gravitas/AutoGPT",
+   "stars": 188508,
+   "stars_delta": null,
+   "changes": 214,
+   "releases": 1,
+   "authors": 13
+  },
+  {
+   "repo": "OpenHands/OpenHands",
+   "stars": 95528,
+   "stars_delta": null,
+   "changes": 130,
+   "releases": 5,
+   "authors": 13
+  },
+  {
+   "repo": "google-gemini/gemini-cli",
+   "stars": 109961,
+   "stars_delta": null,
+   "changes": 15,
+   "releases": 2,
+   "authors": 7
+  }
+ ],
+ "generated_at": "2026-12-16T02:08:42.305630Z"
+}

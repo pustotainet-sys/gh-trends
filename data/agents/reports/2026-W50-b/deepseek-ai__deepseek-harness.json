@@ -1,0 +1,124 @@
+{
+ "repo": "deepseek-ai/deepseek-harness",
+ "period": {
+  "label": "2026-W50-b",
+  "start": "2026-12-10T12:00:00Z",
+  "end": "2026-12-14T00:00:00Z"
+ },
+ "summary": "Главным событием стал выпуск релиз-кандидата v0.3.0-rc.1 с поддержкой страниц ревью кода, управления MCP и CLI-коннекторами, Web-подключений и сайд-чатов. Основная активная разработка была сосредоточена на расширении возможностей режима Computer Use (CUA), добавлении визуальных анимаций, навыков и статусов сессий.",
+ "features": [
+  {
+   "title": "Продвижение Computer Use (CUA) в встроенные плагины, добавление навыка computer-use, шаблона профиля CUA MCP и настроек анимаций",
+   "refs": [
+    {
+     "ref": "2353c52e8",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/2353c52e8b355acf709b4b06e23e2ec4de08c41c"
+    },
+    {
+     "ref": "630c5a481",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/630c5a48127302ceaa1b58fad7b3bbaf09cefbaa"
+    },
+    {
+     "ref": "d73cdb6d1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/d73cdb6d198c86e0b3c8808a9a641116ce58037b"
+    },
+    {
+     "ref": "56f9741c4",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/56f9741c461414694018fa87fec64405e3a9201a"
+    },
+    {
+     "ref": "0685b12da",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/0685b12dad3cc782872357837c2124d0e36172a5"
+    },
+    {
+     "ref": "51a46e154",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/51a46e15451bb25f2461df2f6c7b4e96efcffe94"
+    },
+    {
+     "ref": "093b701ed",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/093b701ed139e010658b8422744e26fd625c3a9b"
+    }
+   ]
+  },
+  {
+   "title": "Отображение активных приложений Computer Use на панели сессии и островке CUA",
+   "refs": [
+    {
+     "ref": "419451326",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/419451326b12fbcf50bf2e79762e25ba6e603fa2"
+    },
+    {
+     "ref": "7aadadb12",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/7aadadb12cb4ebb29f346f6029a5f3a2f1dec736"
+    },
+    {
+     "ref": "5054f2941",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/5054f29414146f29a8a3c369f33bbd796ba97c44"
+    }
+   ]
+  },
+  {
+   "title": "Индикаторы статуса запуска/ожидания на боковых вкладках и автоархивация неактивных сайд-чатов",
+   "refs": [
+    {
+     "ref": "325e7ad23",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/325e7ad23d2c5ef42d4daecbef9afc1422cc37d3"
+    },
+    {
+     "ref": "3308338cc",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/3308338cc197692f98db0e6fa64fd43c8adfe0f0"
+    }
+   ]
+  },
+  {
+   "title": "Подписание вспомогательного модуля CUA для процесса публикаций в npm",
+   "refs": [
+    {
+     "ref": "d439d3696",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/d439d3696c8d8a0885de2f8c6013414392a57f99"
+    }
+   ]
+  }
+ ],
+ "breaking": [
+  {
+   "title": "Удален экспериментальный пакет @deepseek-ai/dsh-client-ui-rewind",
+   "refs": [
+    {
+     "ref": "3b13fbfb3",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/3b13fbfb3b09f6deb91c9ea1f89499f30d3a10c7"
+    }
+   ]
+  }
+ ],
+ "themes_of_work": [
+  "Развитие режима Computer Use (CUA)",
+  "Релиз v0.3.0-rc.1 и интеграции MCP/CLI",
+  "Улучшение боковых чатов (sidechat) и панели сессий"
+ ],
+ "metrics": {
+  "stars": 294802,
+  "forks": 37075,
+  "open_issues": 0,
+  "open_pulls": 0,
+  "watchers": 1199
+ },
+ "stars_delta": 4,
+ "counts": {
+  "changes": 92,
+  "bots": 0,
+  "service": 41,
+  "kept": 51,
+  "over_budget": 0,
+  "authors": 12,
+  "releases": 1,
+  "by_category": {
+   "feat": 16,
+   "perf": 1,
+   "fix": 26,
+   "other": 3,
+   "refactor": 5
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}

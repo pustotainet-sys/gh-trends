@@ -1,0 +1,104 @@
+{
+ "repo": "OpenHands/OpenHands",
+ "period": {
+  "label": "2026-W50-b",
+  "start": "2026-12-10T12:00:00Z",
+  "end": "2026-12-14T00:00:00Z"
+ },
+ "summary": "Разработка была сосредоточена на расширении функций работы с проектами, интеграции с сторонними маркетплейсами и поддержке self-hosted GitLab. Значительная часть работы также касалась очистки стилей, рефакторинга интерфейсных компонентов и правки багов. Для пользователей добавлены настройки ограничений бюджета разговоров и управление кастомными источниками событий в Automate.",
+ "features": [
+  {
+   "title": "Поддержка сторонних маркетплейсов расширений и просмотр их каталогов",
+   "refs": [
+    {
+     "ref": "#20199",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20199"
+    }
+   ]
+  },
+  {
+   "title": "Интеграция с self-hosted GitLab для MR, задач и ссылок, а также HTTPS-релей при старте сессии",
+   "refs": [
+    {
+     "ref": "#19742",
+     "url": "https://github.com/OpenHands/OpenHands/pull/19742"
+    },
+    {
+     "ref": "#20362",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20362"
+    }
+   ]
+  },
+  {
+   "title": "Настройка ограничений бюджета разговора по умолчанию на новой странице Conversation limits",
+   "refs": [
+    {
+     "ref": "#19741",
+     "url": "https://github.com/OpenHands/OpenHands/pull/19741"
+    }
+   ]
+  },
+  {
+   "title": "Редактирование и удаление кастомных источников событий в разделе Automate",
+   "refs": [
+    {
+     "ref": "#20455",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20455"
+    }
+   ]
+  },
+  {
+   "title": "Вход через DigitalOcean (OAuth PKCE) прямо в браузере",
+   "refs": [
+    {
+     "ref": "#18706",
+     "url": "https://github.com/OpenHands/OpenHands/pull/18706"
+    }
+   ]
+  },
+  {
+   "title": "Отображение всех ACP-провайдеров из SDK и изоляция профилей проектов от обычных чатов",
+   "refs": [
+    {
+     "ref": "#20341",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20341"
+    },
+    {
+     "ref": "#20552",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20552"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "поддержка self-hosted GitLab",
+  "управление маркетплейсами расширений",
+  "ограничения бюджетов разговоров",
+  "улучшение интерфейса проектов и автоматизаций"
+ ],
+ "metrics": {
+  "stars": 95528,
+  "forks": 12833,
+  "open_issues": 707,
+  "open_pulls": 684,
+  "watchers": 506
+ },
+ "stars_delta": 1,
+ "counts": {
+  "changes": 68,
+  "bots": 21,
+  "service": 12,
+  "kept": 35,
+  "over_budget": 0,
+  "authors": 13,
+  "releases": 3,
+  "by_category": {
+   "feat": 8,
+   "perf": 1,
+   "fix": 15,
+   "refactor": 11
+  }
+ },
+ "analyzed_at": "2026-12-16T02:08:42.305630Z"
+}
