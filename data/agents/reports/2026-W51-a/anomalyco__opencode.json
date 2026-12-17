@@ -1,0 +1,200 @@
+{
+ "repo": "anomalyco/opencode",
+ "period": {
+  "label": "2026-W51-a",
+  "start": "2026-12-14T00:00:00Z",
+  "end": "2026-12-17T12:00:00Z"
+ },
+ "summary": "Вышел крупный релиз v2.6.0, ключевым событием которого стал отказ от Electron и переход десктопной и веб-версий на нативный Rust-движок Rune. Также добавлена система GUI-плагинов Psychoscript, переработана навигация, внедрено автоматическое сжатие контекста и расширены возможности генерации медиаконтента.",
+ "features": [
+  {
+   "title": "Переход с Electron на нативный движок Rune для десктопа и веб-версии",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка GUI-плагинов на Psychoscript без сборки с манифестом plugin.toml",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    }
+   ]
+  },
+  {
+   "title": "Панель управления автоматизациями (Workbench) и редактирование автоматизаций на месте",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    },
+    {
+     "ref": "#70829",
+     "url": "https://github.com/anomalyco/opencode/pull/70829"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое сжатие контекста (Auto-Compaction) для моделей Claude и OpenAI",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    },
+    {
+     "ref": "#69198",
+     "url": "https://github.com/anomalyco/opencode/pull/69198"
+    },
+    {
+     "ref": "#70839",
+     "url": "https://github.com/anomalyco/opencode/pull/70839"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка 2 уровней вложенности субагентов по умолчанию и прямой связи между сессиями",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    },
+    {
+     "ref": "#71503",
+     "url": "https://github.com/anomalyco/opencode/pull/71503"
+    }
+   ]
+  },
+  {
+   "title": "Обновленная навигация, отрыв вкладок в отдельные окна и горячая клавиша отмены закрытия вкладок",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    },
+    {
+     "ref": "#71934",
+     "url": "https://github.com/anomalyco/opencode/pull/71934"
+    },
+    {
+     "ref": "#71992",
+     "url": "https://github.com/anomalyco/opencode/pull/71992"
+    }
+   ]
+  },
+  {
+   "title": "Генерация изображений с 16 референсами, выбором разрешения (1K/2K/4K) и стримингом прогресса",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    },
+    {
+     "ref": "#71061",
+     "url": "https://github.com/anomalyco/opencode/pull/71061"
+    },
+    {
+     "ref": "#71648",
+     "url": "https://github.com/anomalyco/opencode/pull/71648"
+    },
+    {
+     "ref": "#71654",
+     "url": "https://github.com/anomalyco/opencode/pull/71654"
+    }
+   ]
+  },
+  {
+   "title": "Отдельный системный промпт и режим persistent для GPT-6.3 Astra",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    },
+    {
+     "ref": "#70836",
+     "url": "https://github.com/anomalyco/opencode/pull/70836"
+    },
+    {
+     "ref": "#70824",
+     "url": "https://github.com/anomalyco/opencode/pull/70824"
+    }
+   ]
+  },
+  {
+   "title": "Встроенный браузер в песочнице с поддержкой H.264/AAC/HEVC и mute-контролем вкладок",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    },
+    {
+     "ref": "#71091",
+     "url": "https://github.com/anomalyco/opencode/pull/71091"
+    }
+   ]
+  },
+  {
+   "title": "Дельта-обновления приложений и автообновление Linux AppImage",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    }
+   ]
+  },
+  {
+   "title": "Автоматический экспорт навыков из подключенных MCP-серверов",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    }
+   ]
+  }
+ ],
+ "breaking": [
+  {
+   "title": "Полный отказ от Electron и SolidJS в пользу Rune; отмена бета-канала и миграция GUI-плагинов на Psychoscript",
+   "refs": [
+    {
+     "ref": "v2.6.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+    }
+   ]
+  }
+ ],
+ "themes_of_work": [
+  "Переход с Electron на нативный движок Rune",
+  "Поддержка Psychoscript GUI-плагинов",
+  "Оптимизация контекста и автосжатие (Auto-Compaction)",
+  "Улучшение навигации и работы со вкладками",
+  "Генерация и просмотр медиаконтента"
+ ],
+ "metrics": {
+  "stars": 233742,
+  "forks": 32113,
+  "open_issues": 3179,
+  "open_pulls": 1472,
+  "watchers": 883
+ },
+ "stars_delta": 765,
+ "counts": {
+  "changes": 574,
+  "bots": 2,
+  "service": 84,
+  "kept": 445,
+  "over_budget": 43,
+  "authors": 24,
+  "releases": 1,
+  "by_category": {
+   "feat": 105,
+   "perf": 22,
+   "fix": 257,
+   "refactor": 104
+  }
+ },
+ "analyzed_at": "2026-12-17T12:47:27.393209Z"
+}

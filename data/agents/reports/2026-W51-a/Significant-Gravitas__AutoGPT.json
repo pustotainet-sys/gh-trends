@@ -1,0 +1,173 @@
+{
+ "repo": "Significant-Gravitas/AutoGPT",
+ "period": {
+  "label": "2026-W51-a",
+  "start": "2026-12-14T00:00:00Z",
+  "end": "2026-12-17T12:00:00Z"
+ },
+ "summary": "Выпущен релиз платформы v0.12.4 с поддержкой новых моделей (GPT-6.3 Astra, Nano Banana 3) и восстановлением работы генераторов медиаконтента. Также расширен каталог MCP-сервисов, добавлены интерактивные визуальные ответы Otto и обновлено мобильное приложение.",
+ "features": [
+  {
+   "title": "Поддержка моделей GPT-6.3 Astra и Nano Banana 3, восстановление генератора музыки",
+   "refs": [
+    {
+     "ref": "autogpt-platform-beta-v0.12.4",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.4"
+    }
+   ]
+  },
+  {
+   "title": "Мгновенное сохранение вставленного API-ключа как соединения прямо из чата",
+   "refs": [
+    {
+     "ref": "autogpt-platform-beta-v0.12.4",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.4"
+    }
+   ]
+  },
+  {
+   "title": "Визуальные ответы Otto (карточки, графики, таблицы, диаграммы) во всех чатах",
+   "refs": [
+    {
+     "ref": "autogpt-platform-beta-v0.12.4",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.4"
+    },
+    {
+     "ref": "#18210",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18210"
+    }
+   ]
+  },
+  {
+   "title": "Интеграция сторонних сервисов Datadog, Netlify и LaunchDarkly в каталог MCP",
+   "refs": [
+    {
+     "ref": "#18164",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18164"
+    },
+    {
+     "ref": "#18217",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18217"
+    },
+    {
+     "ref": "#18259",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18259"
+    },
+    {
+     "ref": "autogpt-platform-beta-v0.12.4",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.4"
+    }
+   ]
+  },
+  {
+   "title": "Просмотр изображений, интерактивных карточек и управление рутинами в мобильном приложении",
+   "refs": [
+    {
+     "ref": "#18210",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18210"
+    },
+    {
+     "ref": "#18211",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18211"
+    },
+    {
+     "ref": "autogpt-platform-beta-v0.12.4",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.4"
+    }
+   ]
+  },
+  {
+   "title": "Запуск чатов на мобильном устройстве через ссылки, Siri и Быстрые команды Shortcuts",
+   "refs": [
+    {
+     "ref": "#18214",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18214"
+    }
+   ]
+  },
+  {
+   "title": "Отображение названий команд и общей группы General в боковой панели",
+   "refs": [
+    {
+     "ref": "#18171",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18171"
+    },
+    {
+     "ref": "#18173",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18173"
+    },
+    {
+     "ref": "#18182",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18182"
+    },
+    {
+     "ref": "#18176",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18176"
+    }
+   ]
+  },
+  {
+   "title": "Возможность приостановки и возобновления расписаний для MCP-клиентов",
+   "refs": [
+    {
+     "ref": "#18009",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18009"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка ключа повтора (idempotency key) для вызовов run_agent через MCP",
+   "refs": [
+    {
+     "ref": "#18018",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18018"
+    }
+   ]
+  },
+  {
+   "title": "Передача инструкций сервера и времени ожидания выполнения workflows MCP-клиентам",
+   "refs": [
+    {
+     "ref": "#18032",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18032"
+    },
+    {
+     "ref": "#18034",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18034"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Поддержка новых моделей и генераторов медиаконтента",
+  "Расширение интеграций через MCP",
+  "Развитие мобильного приложения и виджетов",
+  "Визуализация ответов и результатов в чате"
+ ],
+ "metrics": {
+  "stars": 188567,
+  "forks": 45778,
+  "open_issues": 294,
+  "open_pulls": 511,
+  "watchers": 1521
+ },
+ "stars_delta": 59,
+ "counts": {
+  "changes": 142,
+  "bots": 0,
+  "service": 5,
+  "kept": 137,
+  "over_budget": 0,
+  "authors": 9,
+  "releases": 1,
+  "by_category": {
+   "feat": 20,
+   "perf": 1,
+   "fix": 109,
+   "other": 2,
+   "refactor": 5
+  }
+ },
+ "analyzed_at": "2026-12-17T12:47:27.393209Z"
+}

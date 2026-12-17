@@ -1,0 +1,120 @@
+{
+ "repo": "openai/codex",
+ "period": {
+  "label": "2026-W51-a",
+  "start": "2026-12-14T00:00:00Z",
+  "end": "2026-12-17T12:00:00Z"
+ },
+ "summary": "Основной объём изменений периода связан с внутренними оптимизациями TUI, песочниц и подсистем безопасности. Для пользователей главным нововведением стал релиз v0.178.0 с моделью GPT-6.3 Astra по умолчанию, новыми командами автономных задач (/goal и /persistent), поддержкой облачных чатов на Windows и отслеживанием расходов.",
+ "features": [
+  {
+   "title": "Модель GPT-6.3 Astra по умолчанию для новых чатов и быстрый выбор модели в треде",
+   "refs": [
+    {
+     "ref": "rust-v0.178.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    }
+   ]
+  },
+  {
+   "title": "Команды /goal для отправки автономных задач и /persistent для переключения режимов с помощью Tab",
+   "refs": [
+    {
+     "ref": "rust-v0.178.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    }
+   ]
+  },
+  {
+   "title": "Облачные чаты на Windows через интеграцию /agents с поддержкой выбора навыков через $",
+   "refs": [
+    {
+     "ref": "rust-v0.178.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    }
+   ]
+  },
+  {
+   "title": "Кастомный MCP футер через /statusline в локальных чатах без перезапуска",
+   "refs": [
+    {
+     "ref": "rust-v0.178.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    }
+   ]
+  },
+  {
+   "title": "Отслеживание расходов провайдеров через /status с предупреждениями при достижении 70% и 85% лимита",
+   "refs": [
+    {
+     "ref": "rust-v0.178.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    }
+   ]
+  },
+  {
+   "title": "Подробная отчётность codex exec --json с деталями вызовов инструментов и субагентов",
+   "refs": [
+    {
+     "ref": "rust-v0.178.0",
+     "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    }
+   ]
+  },
+  {
+   "title": "Флаги --effort, --verbosity и --reasoning-summary в командах codex exec и codex review",
+   "refs": [
+    {
+     "ref": "#68370",
+     "url": "https://github.com/openai/codex/pull/68370"
+    },
+    {
+     "ref": "#68374",
+     "url": "https://github.com/openai/codex/pull/68374"
+    },
+    {
+     "ref": "#68378",
+     "url": "https://github.com/openai/codex/pull/68378"
+    }
+   ]
+  },
+  {
+   "title": "Vim-стиль выделения и копирования (yank motions) в TUI",
+   "refs": [
+    {
+     "ref": "#67780",
+     "url": "https://github.com/openai/codex/pull/67780"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "интеграция GPT-6.3 Astra и настройка моделей",
+  "улучшение интерфейса TUI и горячих клавиш",
+  "автономные задачи и управление целями (/goal)",
+  "безопасность песочницы (sandbox) и прокси-сетей",
+  "оптимизация работы субагентов и MCP-серверов"
+ ],
+ "metrics": {
+  "stars": 138899,
+  "forks": 21975,
+  "open_issues": 31211,
+  "open_pulls": 157,
+  "watchers": 670
+ },
+ "stars_delta": 486,
+ "counts": {
+  "changes": 243,
+  "bots": 0,
+  "service": 2,
+  "kept": 241,
+  "over_budget": 0,
+  "authors": 1,
+  "releases": 1,
+  "by_category": {
+   "other": 241
+  }
+ },
+ "analyzed_at": "2026-12-17T12:47:27.393209Z"
+}

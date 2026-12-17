@@ -1,0 +1,183 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "period": {
+  "label": "2026-W51-a",
+  "start": "2026-12-14T00:00:00Z",
+  "end": "2026-12-17T12:00:00Z"
+ },
+ "summary": "В данном периоде основные усилия были направлены на выпуск патчей v1.0.4, v1.0.5 и v1.0.6. Были реализованы поддержка именованных SSH-машин в качестве устройств агентов, интеграция живого голосового взаимодействия через GPT-Live, исправление мобильных push-уведомлений на Hermes Cloud и многочисленные улучшения интерфейса и каталога плагинов.",
+ "features": [
+  {
+   "title": "Поддержка именованных SSH-машин в качестве устройств агента и CLI-команда hermes machines",
+   "refs": [
+    {
+     "ref": "#169734",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169734"
+    },
+    {
+     "ref": "v1.0.5",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5"
+    }
+   ]
+  },
+  {
+   "title": "Интеграция модели GPT-Live на Nous Portal по умолчанию для голосового общения",
+   "refs": [
+    {
+     "ref": "#169675",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169675"
+    }
+   ]
+  },
+  {
+   "title": "Исправление и поддержка мобильных push-уведомлений в Hermes Cloud",
+   "refs": [
+    {
+     "ref": "v1.0.6",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6"
+    },
+    {
+     "ref": "#171223",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/171223"
+    }
+   ]
+  },
+  {
+   "title": "Подсказка следующего промпта полупрозрачным текстом в фоновом режиме компоузера",
+   "refs": [
+    {
+     "ref": "#169338",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169338"
+    }
+   ]
+  },
+  {
+   "title": "Возможность плагинам отключать автоматические фоновые проверки при редактировании навыков",
+   "refs": [
+    {
+     "ref": "#171020",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/171020"
+    },
+    {
+     "ref": "v1.0.5",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5"
+    }
+   ]
+  },
+  {
+   "title": "Настройки громкости звука завершения и возможность отключения отображения сайдбара при наведении",
+   "refs": [
+    {
+     "ref": "#167893",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/167893"
+    },
+    {
+     "ref": "#167891",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/167891"
+    },
+    {
+     "ref": "v1.0.5",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5"
+    }
+   ]
+  },
+  {
+   "title": "Ограничение вызовов /goal до 250 шагов по умолчанию с поддержкой продолжения",
+   "refs": [
+    {
+     "ref": "#169669",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169669"
+    },
+    {
+     "ref": "#169665",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169665"
+    }
+   ]
+  },
+  {
+   "title": "Добавление новых моделей (DeepSeek-v4.1-flash, GPT-6.3 Astra persistent reasoning, Kling AI)",
+   "refs": [
+    {
+     "ref": "#169870",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169870"
+    },
+    {
+     "ref": "#171036",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/171036"
+    },
+    {
+     "ref": "#168646",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168646"
+    },
+    {
+     "ref": "v1.0.5",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5"
+    }
+   ]
+  },
+  {
+   "title": "Единая загрузка локальных медиафайлов в FAL и создание аватаров с помощью Infinitalk и Grok Imagine",
+   "refs": [
+    {
+     "ref": "#170496",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/170496"
+    },
+    {
+     "ref": "#170503",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/170503"
+    }
+   ]
+  },
+  {
+   "title": "Отмена архивации чата из всплывающего уведомления и по ⌘Z",
+   "refs": [
+    {
+     "ref": "#167896",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/167896"
+    }
+   ]
+  },
+  {
+   "title": "Сохранение работоспособности CLI и восстановление при полном заполнении диска",
+   "refs": [
+    {
+     "ref": "#163253",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/163253"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Поддержка мобильных push-уведомлений в Hermes Cloud",
+  "Интеграция SSH-машин и управление устройствами",
+  "Расширение каталога плагинов и провайдеров",
+  "Улучшения десктопного приложения и интерфейса чата",
+  "Улучшения голосового ввода и вызовов (GPT-Live)"
+ ],
+ "metrics": {
+  "stars": 273762,
+  "forks": 62482,
+  "open_issues": 21670,
+  "open_pulls": 35338,
+  "watchers": 1037
+ },
+ "stars_delta": 1756,
+ "counts": {
+  "changes": 578,
+  "bots": 0,
+  "service": 53,
+  "kept": 420,
+  "over_budget": 105,
+  "authors": 196,
+  "releases": 3,
+  "by_category": {
+   "feat": 96,
+   "perf": 9,
+   "fix": 258,
+   "other": 159,
+   "refactor": 3
+  }
+ },
+ "analyzed_at": "2026-12-17T12:47:27.393209Z"
+}

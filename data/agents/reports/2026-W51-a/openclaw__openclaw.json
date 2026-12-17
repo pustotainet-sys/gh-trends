@@ -1,0 +1,190 @@
+{
+ "repo": "openclaw/openclaw",
+ "period": {
+  "label": "2026-W51-a",
+  "start": "2026-12-14T00:00:00Z",
+  "end": "2026-12-17T12:00:00Z"
+ },
+ "summary": "В течение периода велась масштабная работа по рефакторингу и оптимизации производительности: ускорен рендеринг списков, загрузка сессий и типахейки CI. Добавлены новые профили мышления для LLM (Gemini, GLM, MiMo, Voxtral), существенно расширены возможности iOS-приложения и системы знаний Knowledge.",
+ "features": [
+  {
+   "title": "Профили рассуждений и поведения моделей для адаптации настроек мышления у разных провайдеров",
+   "refs": [
+    {
+     "ref": "#211877",
+     "url": "https://github.com/openclaw/openclaw/pull/211877"
+    },
+    {
+     "ref": "#223440",
+     "url": "https://github.com/openclaw/openclaw/pull/223440"
+    },
+    {
+     "ref": "#223576",
+     "url": "https://github.com/openclaw/openclaw/pull/223576"
+    },
+    {
+     "ref": "#223624",
+     "url": "https://github.com/openclaw/openclaw/pull/223624"
+    },
+    {
+     "ref": "#223900",
+     "url": "https://github.com/openclaw/openclaw/pull/223900"
+    },
+    {
+     "ref": "#224128",
+     "url": "https://github.com/openclaw/openclaw/pull/224128"
+    },
+    {
+     "ref": "#224349",
+     "url": "https://github.com/openclaw/openclaw/pull/224349"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка диктовки через Voxtral Realtime 3, а также интеграция Gemini Live 1, Lyria 4 и Nano Banana 3",
+   "refs": [
+    {
+     "ref": "#222730",
+     "url": "https://github.com/openclaw/openclaw/pull/222730"
+    },
+    {
+     "ref": "#225678",
+     "url": "https://github.com/openclaw/openclaw/pull/225678"
+    },
+    {
+     "ref": "#225689",
+     "url": "https://github.com/openclaw/openclaw/pull/225689"
+    }
+   ]
+  },
+  {
+   "title": "Возможность доверенному агенту запускать дочерние чаты воркера от имени пользователя",
+   "refs": [
+    {
+     "ref": "#218777",
+     "url": "https://github.com/openclaw/openclaw/pull/218777"
+    }
+   ]
+  },
+  {
+   "title": "Улучшения iOS-клиента: полноэкранные виджеты чата, цитирование текста, управление целями и скрываемые блоки кода",
+   "refs": [
+    {
+     "ref": "#220161",
+     "url": "https://github.com/openclaw/openclaw/pull/220161"
+    },
+    {
+     "ref": "#220340",
+     "url": "https://github.com/openclaw/openclaw/pull/220340"
+    },
+    {
+     "ref": "#223123",
+     "url": "https://github.com/openclaw/openclaw/pull/223123"
+    },
+    {
+     "ref": "#219949",
+     "url": "https://github.com/openclaw/openclaw/pull/219949"
+    },
+    {
+     "ref": "#219900",
+     "url": "https://github.com/openclaw/openclaw/pull/219900"
+    }
+   ]
+  },
+  {
+   "title": "Раздел знаний Knowledge с возможностью импорта воспоминаний из LanceDB и автоматической консолидацией",
+   "refs": [
+    {
+     "ref": "#215320",
+     "url": "https://github.com/openclaw/openclaw/pull/215320"
+    },
+    {
+     "ref": "#223912",
+     "url": "https://github.com/openclaw/openclaw/pull/223912"
+    },
+    {
+     "ref": "#224448",
+     "url": "https://github.com/openclaw/openclaw/pull/224448"
+    }
+   ]
+  },
+  {
+   "title": "Превращение раздела Systems в единый командный центр флота в Control UI",
+   "refs": [
+    {
+     "ref": "#223135",
+     "url": "https://github.com/openclaw/openclaw/pull/223135"
+    }
+   ]
+  },
+  {
+   "title": "Шумоподавление Telnyx для входящих звонков в режиме реального времени",
+   "refs": [
+    {
+     "ref": "#183266",
+     "url": "https://github.com/openclaw/openclaw/pull/183266"
+    }
+   ]
+  },
+  {
+   "title": "Предупреждения о нетестированных изменениях перед завершением автономной работы агента",
+   "refs": [
+    {
+     "ref": "#222542",
+     "url": "https://github.com/openclaw/openclaw/pull/222542"
+    }
+   ]
+  },
+  {
+   "title": "Запуск Code Mode для участников сессии под исполнителем QuickJS",
+   "refs": [
+    {
+     "ref": "#218453",
+     "url": "https://github.com/openclaw/openclaw/pull/218453"
+    }
+   ]
+  },
+  {
+   "title": "Публикация сообщений агентом в стороннем чате с вызовом ответа в его сессии",
+   "refs": [
+    {
+     "ref": "#221755",
+     "url": "https://github.com/openclaw/openclaw/pull/221755"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "профилирование моделей и поддержка новых LLM",
+  "оптимизация производительности Control UI и списков сессий",
+  "улучшение iOS-клиента",
+  "интеграция знаний (Knowledge) и памяти",
+  "управление агентами и правами доступа"
+ ],
+ "metrics": {
+  "stars": 396347,
+  "forks": 83235,
+  "open_issues": 6161,
+  "open_pulls": 4405,
+  "watchers": 1686
+ },
+ "stars_delta": 203,
+ "counts": {
+  "changes": 2855,
+  "bots": 0,
+  "service": 444,
+  "kept": 379,
+  "over_budget": 2032,
+  "authors": 95,
+  "releases": 5,
+  "by_category": {
+   "feat": 387,
+   "perf": 57,
+   "fix": 1561,
+   "other": 3,
+   "refactor": 403
+  }
+ },
+ "analyzed_at": "2026-12-17T12:47:27.393209Z"
+}

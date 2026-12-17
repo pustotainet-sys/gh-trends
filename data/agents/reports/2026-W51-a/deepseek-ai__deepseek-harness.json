@@ -1,0 +1,191 @@
+{
+ "repo": "deepseek-ai/deepseek-harness",
+ "period": {
+  "label": "2026-W51-a",
+  "start": "2026-12-14T00:00:00Z",
+  "end": "2026-12-17T12:00:00Z"
+ },
+ "summary": "Основной фокус периода сделан на развитии и включении по умолчанию функции автоматического управления компьютером (Computer Use / CUA), включая отображение виртуального курсора и улучшение скриншотов на macOS и Windows. Также добавлены новые коннекторы импорта MCP-серверов, ограничение выполнения инструментов разрешёнными хостами и сборка Linux AppImage. В релизы вошло большое количество исправлений взаимодействия с CUA и работы интерфейса.",
+ "features": [
+  {
+   "title": "Автоматический режим управления компьютером (Computer Use / CUA) включён по умолчанию с визуализацией траектории курсора и кликов",
+   "refs": [
+    {
+     "ref": "dsh-v0.3.0-rc.2",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2"
+    },
+    {
+     "ref": "dsh-v0.3.0-rc.3",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3"
+    },
+    {
+     "ref": "ba9fd290f",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/ba9fd290f70bb5a4d196ba4dd6d201d29dfa880a"
+    },
+    {
+     "ref": "3f179c687",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/3f179c687d832b13528ab7eda9b25dfc9ea53fd5"
+    },
+    {
+     "ref": "851ac2334",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/851ac23347ee8ffc3ff51a6651b15c55aad4b962"
+    }
+   ]
+  },
+  {
+   "title": "Шаблон профиля cua-mcp для прямого запуска через dsh --profile cua-mcp",
+   "refs": [
+    {
+     "ref": "dsh-v0.3.0-rc.2",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2"
+    }
+   ]
+  },
+  {
+   "title": "Выполнение команд в инструменте Bash при отсутствии параметра description",
+   "refs": [
+    {
+     "ref": "dsh-v0.3.0-rc.4",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4"
+    },
+    {
+     "ref": "8cf7820f0",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/8cf7820f06dc0df0ef9372864fb1fac4450551ba"
+    }
+   ]
+  },
+  {
+   "title": "Импорт MCP-серверов из конфигураций Kimi Code, ZCode и Antigravity",
+   "refs": [
+    {
+     "ref": "d7f299cdf",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/d7f299cdf8647c335670576e4381b9a30cba75ff"
+    },
+    {
+     "ref": "64f6161e1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/64f6161e16a5b4316a4b541acb2afaa579e55dcf"
+    },
+    {
+     "ref": "b2ae00b93",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/b2ae00b93fc11ce4daf834dc7963d8b015b2ad93"
+    },
+    {
+     "ref": "611c5f98c",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/611c5f98ce254c4a106a210c8c68884889dab142"
+    },
+    {
+     "ref": "6ec0e8adb",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/6ec0e8adb3809f4463c90e1073ed933fbe45325d"
+    },
+    {
+     "ref": "1b7cc0b91",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/1b7cc0b91547fc23d64a163add6c17058ce8ea2e"
+    }
+   ]
+  },
+  {
+   "title": "Индикация прогресса и логов при подключении к удалённому хосту выполнения по SSH",
+   "refs": [
+    {
+     "ref": "f7d9fd6db",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/f7d9fd6dbd6ca10c27cd670396c43fa1d0864526"
+    }
+   ]
+  },
+  {
+   "title": "Настраиваемый таймаут и 30-секундный автоотклонение запросов на подтверждение CUA",
+   "refs": [
+    {
+     "ref": "c79e59dc2",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/c79e59dc256a870321189c3d081c1f6ddf6530f1"
+    }
+   ]
+  },
+  {
+   "title": "Ограничение выполнения инструментов разрешёнными хостами (exec host policy)",
+   "refs": [
+    {
+     "ref": "f7eb6fa60",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/f7eb6fa60f508fabd07b4abdf7300d4f2f8543cd"
+    },
+    {
+     "ref": "dfafee5fa",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/dfafee5fa3e8211664933a1fd55a1d573d8f22c3"
+    },
+    {
+     "ref": "15ea6f1ff",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/15ea6f1ffc205cf17860e8dd70bd73a4963e306a"
+    }
+   ]
+  },
+  {
+   "title": "Возобновление потока редактирования сообщений в IM-адаптерах при перезапуске хоста",
+   "refs": [
+    {
+     "ref": "b82e86eb0",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/b82e86eb02d1131b763a5eeabe8b4124decb0fcb"
+    }
+   ]
+  },
+  {
+   "title": "Добавление папок на удаленных хостах как рабочих пространств прямо из заголовка панели",
+   "refs": [
+    {
+     "ref": "a25462212",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/a254622122717b9b4239e071c8e593eb5ff274da"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка сборок и публикаций пакетов Linux AppImage для Desktop",
+   "refs": [
+    {
+     "ref": "e8fe7c1f3",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/e8fe7c1f3bc18a88ce73754d2c1ef6b71733559b"
+    }
+   ]
+  },
+  {
+   "title": "Обновлённый интерфейс управления плагинами и интегрированный раздел коннекторов",
+   "refs": [
+    {
+     "ref": "1cb475cb4",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/1cb475cb4049ca16f1a475181e1690738cfcabec"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "развитие и оптимизация Computer Use (CUA)",
+  "импорт MCP-серверов и коннекторов",
+  "политики хостов выполнения (exec-host)",
+  "поддержка Desktop на Linux (AppImage)",
+  "улучшение IM-адаптеров и телеметрии"
+ ],
+ "metrics": {
+  "stars": 296468,
+  "forks": 37295,
+  "open_issues": 0,
+  "open_pulls": 0,
+  "watchers": 1205
+ },
+ "stars_delta": 1666,
+ "counts": {
+  "changes": 245,
+  "bots": 0,
+  "service": 68,
+  "kept": 177,
+  "over_budget": 0,
+  "authors": 19,
+  "releases": 3,
+  "by_category": {
+   "feat": 40,
+   "perf": 2,
+   "fix": 95,
+   "other": 14,
+   "refactor": 26
+  }
+ },
+ "analyzed_at": "2026-12-17T12:47:27.393209Z"
+}

@@ -1,0 +1,134 @@
+{
+ "repo": "OpenHands/OpenHands",
+ "period": {
+  "label": "2026-W51-a",
+  "start": "2026-12-14T00:00:00Z",
+  "end": "2026-12-17T12:00:00Z"
+ },
+ "summary": "Работы велись над расширением возможностей интеграций (Apps), внедрением авторизации через DigitalOcean для пользователей и агентов, а также обновлением интерфейса чата (Focus-Forward компоузер). Дополнительно были улучшены процессы управления фабриками автоматизаций и шаблонами.",
+ "features": [
+  {
+   "title": "Авторизация пользователей через DigitalOcean и доступ агентов по API-ключам",
+   "refs": [
+    {
+     "ref": "#18707",
+     "url": "https://github.com/OpenHands/OpenHands/pull/18707"
+    },
+    {
+     "ref": "#18711",
+     "url": "https://github.com/OpenHands/OpenHands/pull/18711"
+    }
+   ]
+  },
+  {
+   "title": "Подключение сторонних устройств к Canvas через одноразовую ссылку или QR-код",
+   "refs": [
+    {
+     "ref": "#18711",
+     "url": "https://github.com/OpenHands/OpenHands/pull/18711"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка дополнительных панелей и обмена сообщениями для интеграций Apps",
+   "refs": [
+    {
+     "ref": "#20502",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20502"
+    },
+    {
+     "ref": "#20287",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20287"
+    }
+   ]
+  },
+  {
+   "title": "Обновленный Focus-Forward компоузер с соединенным выпадающим списком агента и модели",
+   "refs": [
+    {
+     "ref": "#20435",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20435"
+    }
+   ]
+  },
+  {
+   "title": "Возможность поделиться разговором с организацией прямо из списка чатов",
+   "refs": [
+    {
+     "ref": "#20636",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20636"
+    },
+    {
+     "ref": "#20637",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20637"
+    }
+   ]
+  },
+  {
+   "title": "Выбор существующей папки на сервере при создании нового проекта",
+   "refs": [
+    {
+     "ref": "#20774",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20774"
+    }
+   ]
+  },
+  {
+   "title": "Полноэкранный режим настройки шаблонов автоматизаций",
+   "refs": [
+    {
+     "ref": "#20210",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20210"
+    }
+   ]
+  },
+  {
+   "title": "Отображение описания фабрики из файла FACTORY.md",
+   "refs": [
+    {
+     "ref": "#20761",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20761"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое включение связанных экспериментальных функций при включении Projects",
+   "refs": [
+    {
+     "ref": "#20683",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20683"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Авторизация через DigitalOcean и доступ агентов",
+  "Поддержка панелей и сообщений в Apps",
+  "Обновление интерфейса чата и компоузера",
+  "Улучшение работы с фабриками автоматизаций"
+ ],
+ "metrics": {
+  "stars": 95756,
+  "forks": 12871,
+  "open_issues": 738,
+  "open_pulls": 708,
+  "watchers": 508
+ },
+ "stars_delta": 228,
+ "counts": {
+  "changes": 51,
+  "bots": 12,
+  "service": 5,
+  "kept": 34,
+  "over_budget": 0,
+  "authors": 8,
+  "releases": 0,
+  "by_category": {
+   "feat": 15,
+   "fix": 10,
+   "refactor": 9
+  }
+ },
+ "analyzed_at": "2026-12-17T12:47:27.393209Z"
+}
