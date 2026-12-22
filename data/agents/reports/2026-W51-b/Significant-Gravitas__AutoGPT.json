@@ -1,0 +1,134 @@
+{
+ "repo": "Significant-Gravitas/AutoGPT",
+ "period": {
+  "label": "2026-W51-b",
+  "start": "2026-12-17T12:00:00Z",
+  "end": "2026-12-21T00:00:00Z"
+ },
+ "summary": "Основная работа была направлена на подготовку инфраструктуры организаций, доработку прав доступа и добавление интеграционных блоков. Пользователи получили поддержку новых моделей (Mistral 5, Gemini Helium, Meta Muse Glimmer), блоки интеграций с HubSpot, Asana, QuickBooks и Zendesk, а также отображение источников файлов и улучшенную навигацию в билдере.",
+ "features": [
+  {
+   "title": "Интеграционные блоки для HubSpot, Asana, QuickBooks Online и Zendesk",
+   "refs": [
+    {
+     "ref": "#17491",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17491"
+    },
+    {
+     "ref": "#17493",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17493"
+    },
+    {
+     "ref": "#17495",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17495"
+    },
+    {
+     "ref": "#17494",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17494"
+    }
+   ]
+  },
+  {
+   "title": "Пополнение каталога моделей: Mistral 5 Flash/Nano, Gemini Helium и Meta Muse Glimmer 1.5",
+   "refs": [
+    {
+     "ref": "#18277",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18277"
+    },
+    {
+     "ref": "#18329",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18329"
+    },
+    {
+     "ref": "#18392",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18392"
+    }
+   ]
+  },
+  {
+   "title": "Отображение источника файла и ссылки на создавший его чат в разделе Files",
+   "refs": [
+    {
+     "ref": "#18302",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18302"
+    }
+   ]
+  },
+  {
+   "title": "Кнопка «Open workflow» на панели инструментов билдера",
+   "refs": [
+    {
+     "ref": "#18319",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18319"
+    }
+   ]
+  },
+  {
+   "title": "Обновление MCP-сервера до MCP SDK 2.3 и протокола 2026-07-28",
+   "refs": [
+    {
+     "ref": "#18276",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18276"
+    }
+   ]
+  },
+  {
+   "title": "Настраиваемые 5-часовые и дневные лимиты расходов для экспертов",
+   "refs": [
+    {
+     "ref": "#18295",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18295"
+    }
+   ]
+  },
+  {
+   "title": "Предупреждение при создании API-ключей об ограничениях прав доступа аккаунта",
+   "refs": [
+    {
+     "ref": "#17648",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17648"
+    }
+   ]
+  },
+  {
+   "title": "Сохранение пользовательского доступа при назначении роли Billing Manager",
+   "refs": [
+    {
+     "ref": "#18294",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18294"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "поддержка внешних сервисов и интеграционных блоков",
+  "расширение каталога LLM-моделей",
+  "развитие ролевой модели и организаций",
+  "улучшение UX билдера и управления файлами"
+ ],
+ "metrics": {
+  "stars": 188662,
+  "forks": 45774,
+  "open_issues": 351,
+  "open_pulls": 538,
+  "watchers": 1518
+ },
+ "stars_delta": 95,
+ "counts": {
+  "changes": 78,
+  "bots": 0,
+  "service": 10,
+  "kept": 68,
+  "over_budget": 0,
+  "authors": 10,
+  "releases": 0,
+  "by_category": {
+   "feat": 19,
+   "fix": 43,
+   "other": 2,
+   "refactor": 4
+  }
+ },
+ "analyzed_at": "2026-12-22T13:47:14.486722Z"
+}

@@ -1,0 +1,204 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "period": {
+  "label": "2026-W51-b",
+  "start": "2026-12-17T12:00:00Z",
+  "end": "2026-12-21T00:00:00Z"
+ },
+ "summary": "В этом периоде вышли патч-релизы v1.0.7 и v1.0.8, содержащие многочисленные исправления, оптимизации и расширение экосистемы плагинов. Для пользователей добавлены поддержка модели Inkling 2 Mini для локального запуска, Gemini Helium, возможность делиться проектами между агентами, цитирование сообщений и улучшенные настройки оформления и уведомлений.",
+ "features": [
+  {
+   "title": "Поддержка модели Inkling 2 Mini для локального запуска на GPU 16 ГБ и RTX Sparks 32 ГБ",
+   "refs": [
+    {
+     "ref": "#170027",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/170027"
+    }
+   ]
+  },
+  {
+   "title": "Добавление моделей Gemini Helium и DeepSeek-Flash в каталоги провайдеров",
+   "refs": [
+    {
+     "ref": "#172640",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172640"
+    },
+    {
+     "ref": "#172667",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172667"
+    },
+    {
+     "ref": "#172697",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172697"
+    },
+    {
+     "ref": "#172982",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172982"
+    }
+   ]
+  },
+  {
+   "title": "Возможность делиться проектами между несколькими агентами",
+   "refs": [
+    {
+     "ref": "#173032",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173032"
+    }
+   ]
+  },
+  {
+   "title": "Цитирование прошлых сообщений в чате Desktop",
+   "refs": [
+    {
+     "ref": "#169607",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169607"
+    }
+   ]
+  },
+  {
+   "title": "Настройка отключения автопредсказаний текста (ghost text) в компоузере Desktop",
+   "refs": [
+    {
+     "ref": "#171930",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/171930"
+    }
+   ]
+  },
+  {
+   "title": "Кастомизация акцентных цветов интерфейса и фоновых изображений",
+   "refs": [
+    {
+     "ref": "#172858",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172858"
+    }
+   ]
+  },
+  {
+   "title": "Обновленный трей уведомлений с пиксельными бейджами, QR-кодами и статусами прочтения",
+   "refs": [
+    {
+     "ref": "#172822",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172822"
+    },
+    {
+     "ref": "#173368",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173368"
+    }
+   ]
+  },
+  {
+   "title": "Индикаторы статуса для табов чата и уведомления Portal",
+   "refs": [
+    {
+     "ref": "#167883",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/167883"
+    },
+    {
+     "ref": "#167739",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/167739"
+    }
+   ]
+  },
+  {
+   "title": "Персональные политики разрешений для инструментов и подробные карточки согласования команд",
+   "refs": [
+    {
+     "ref": "#173731",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173731"
+    },
+    {
+     "ref": "#173702",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173702"
+    },
+    {
+     "ref": "#173730",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173730"
+    }
+   ]
+  },
+  {
+   "title": "Группировка контекста воспоминаний участников в групповых чатах",
+   "refs": [
+    {
+     "ref": "#172067",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172067"
+    }
+   ]
+  },
+  {
+   "title": "Расширение каталога плагинов и провайдеров памяти",
+   "refs": [
+    {
+     "ref": "#168042",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/168042"
+    },
+    {
+     "ref": "#169661",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/169661"
+    },
+    {
+     "ref": "#170547",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/170547"
+    },
+    {
+     "ref": "#171902",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/171902"
+    },
+    {
+     "ref": "#172509",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172509"
+    },
+    {
+     "ref": "#171560",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/171560"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка случайной задержки запуска плановых задач и очередей событий для вебхуков",
+   "refs": [
+    {
+     "ref": "#173108",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173108"
+    },
+    {
+     "ref": "#173109",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173109"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "поддержка новых моделей и локального инференса",
+  "улучшение UI/UX Desktop и настроек оформления",
+  "безопасность и политики согласования команд",
+  "расширение каталога плагинов и интеграций",
+  "оптимизация производительности и стабилизация сессий"
+ ],
+ "metrics": {
+  "stars": 275089,
+  "forks": 62897,
+  "open_issues": 22184,
+  "open_pulls": 35855,
+  "watchers": 1043
+ },
+ "stars_delta": 1327,
+ "counts": {
+  "changes": 545,
+  "bots": 0,
+  "service": 49,
+  "kept": 420,
+  "over_budget": 76,
+  "authors": 147,
+  "releases": 2,
+  "by_category": {
+   "feat": 98,
+   "perf": 14,
+   "fix": 269,
+   "other": 105,
+   "refactor": 10
+  }
+ },
+ "analyzed_at": "2026-12-22T13:47:14.486722Z"
+}

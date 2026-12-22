@@ -1,0 +1,206 @@
+{
+ "repo": "anomalyco/opencode",
+ "period": {
+  "label": "2026-W51-b",
+  "start": "2026-12-17T12:00:00Z",
+  "end": "2026-12-21T00:00:00Z"
+ },
+ "summary": "За период вышло несколько релизов (v2.6.1–v2.6.6) с масштабной оптимизацией производительности Wasm, рендеринга и работы с памятью. В продуктовом плане возвращен экран Home, обновлен поиск по проектам и сессиям, добавлена локализация, native-видеозапись, гибкие настройки горячих клавиш и поддержка моделей Gemini Helium.",
+ "features": [
+  {
+   "title": "Возвращение экрана Home с группировкой сессий по проектам и серверам",
+   "refs": [
+    {
+     "ref": "v2.6.3",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.3"
+    },
+    {
+     "ref": "#72242",
+     "url": "https://github.com/anomalyco/opencode/pull/72242"
+    },
+    {
+     "ref": "#72957",
+     "url": "https://github.com/anomalyco/opencode/pull/72957"
+    },
+    {
+     "ref": "#73717",
+     "url": "https://github.com/anomalyco/opencode/pull/73717"
+    }
+   ]
+  },
+  {
+   "title": "Единый диалог поиска Search с вкладками типов и фильтрацией по проектам",
+   "refs": [
+    {
+     "ref": "#73672",
+     "url": "https://github.com/anomalyco/opencode/pull/73672"
+    },
+    {
+     "ref": "#73673",
+     "url": "https://github.com/anomalyco/opencode/pull/73673"
+    }
+   ]
+  },
+  {
+   "title": "Просмотр галерей медиафайлов таймлайна в панели Media с бесконечной прокруткой",
+   "refs": [
+    {
+     "ref": "#72312",
+     "url": "https://github.com/anomalyco/opencode/pull/72312"
+    },
+    {
+     "ref": "#73639",
+     "url": "https://github.com/anomalyco/opencode/pull/73639"
+    }
+   ]
+  },
+  {
+   "title": "Интерактивный поиск сочетаний клавиш и новые горячие клавиши для навигации",
+   "refs": [
+    {
+     "ref": "#72185",
+     "url": "https://github.com/anomalyco/opencode/pull/72185"
+    },
+    {
+     "ref": "#72183",
+     "url": "https://github.com/anomalyco/opencode/pull/72183"
+    },
+    {
+     "ref": "#72184",
+     "url": "https://github.com/anomalyco/opencode/pull/72184"
+    },
+    {
+     "ref": "#72194",
+     "url": "https://github.com/anomalyco/opencode/pull/72194"
+    },
+    {
+     "ref": "#72197",
+     "url": "https://github.com/anomalyco/opencode/pull/72197"
+    }
+   ]
+  },
+  {
+   "title": "Локальная запись видео в rune-drive",
+   "refs": [
+    {
+     "ref": "#73078",
+     "url": "https://github.com/anomalyco/opencode/pull/73078"
+    }
+   ]
+  },
+  {
+   "title": "Редактирование автоматизаций с экрана Automations",
+   "refs": [
+    {
+     "ref": "#72767",
+     "url": "https://github.com/anomalyco/opencode/pull/72767"
+    }
+   ]
+  },
+  {
+   "title": "Модель Gemini Helium по умолчанию для Google AI",
+   "refs": [
+    {
+     "ref": "#73058",
+     "url": "https://github.com/anomalyco/opencode/pull/73058"
+    },
+    {
+     "ref": "#73079",
+     "url": "https://github.com/anomalyco/opencode/pull/73079"
+    }
+   ]
+  },
+  {
+   "title": "Загрузка Wasm-модулей по требованию для ускорения запуска Web UI",
+   "refs": [
+    {
+     "ref": "v2.6.1",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.1"
+    }
+   ]
+  },
+  {
+   "title": "Восстановление экспериментальной поддержки MCP Apps",
+   "refs": [
+    {
+     "ref": "v2.6.3",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.3"
+    },
+    {
+     "ref": "#72076",
+     "url": "https://github.com/anomalyco/opencode/pull/72076"
+    }
+   ]
+  },
+  {
+   "title": "Добавление кабыльского языка и локализация на 62 языка",
+   "refs": [
+    {
+     "ref": "#72821",
+     "url": "https://github.com/anomalyco/opencode/pull/72821"
+    },
+    {
+     "ref": "#72396",
+     "url": "https://github.com/anomalyco/opencode/pull/72396"
+    }
+   ]
+  },
+  {
+   "title": "Кастомизация сочетаний клавиш для отправки сообщений и переноса строки",
+   "refs": [
+    {
+     "ref": "#73023",
+     "url": "https://github.com/anomalyco/opencode/pull/73023"
+    }
+   ]
+  },
+  {
+   "title": "Расширение GUI Plugin SDK до версии 1.22 и поддержка удаленных GUI-плагинов",
+   "refs": [
+    {
+     "ref": "#72499",
+     "url": "https://github.com/anomalyco/opencode/pull/72499"
+    },
+    {
+     "ref": "#73679",
+     "url": "https://github.com/anomalyco/opencode/pull/73679"
+    },
+    {
+     "ref": "#73713",
+     "url": "https://github.com/anomalyco/opencode/pull/73713"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "оптимизация производительности и рендеринга",
+  "рефакторинг UI (Home, боковая панель, поиск)",
+  "поддержка плагинов и GUI SDK",
+  "расширение настроек навигации и горячих клавиш"
+ ],
+ "metrics": {
+  "stars": 234985,
+  "forks": 32353,
+  "open_issues": 3151,
+  "open_pulls": 1507,
+  "watchers": 887
+ },
+ "stars_delta": 1243,
+ "counts": {
+  "changes": 1042,
+  "bots": 9,
+  "service": 130,
+  "kept": 376,
+  "over_budget": 527,
+  "authors": 22,
+  "releases": 5,
+  "by_category": {
+   "feat": 72,
+   "perf": 514,
+   "fix": 254,
+   "refactor": 63
+  }
+ },
+ "analyzed_at": "2026-12-22T13:47:14.486722Z"
+}
