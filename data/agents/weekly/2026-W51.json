@@ -1,0 +1,129 @@
+{
+ "week": "2026-W51",
+ "start": "2026-12-14T00:00:00Z",
+ "end": "2026-12-21T00:00:00Z",
+ "summary": "На неделе 2026-W51 ключевыми направлениями стали адаптация новейших моделей (GPT-6.3 Astra и Gemini Helium), дальнейшее развитие протокола MCP и внедрение удалённого управления устройствами через SSH и Computer Use. Проекты также продолжили расширение голосовых сервисов реального времени и оптимизацию контекста. Отдельно выделяется масштабный архитектурный переход Opencode на нативный движок Rune.",
+ "trends": [
+  {
+   "title": "Поддержка моделей нового поколения (Gemini Helium и GPT-6.3 Astra)",
+   "description": "Разработчики агентов массово внедряют поддержку новых LLM: GPT-6.3 Astra вошла в Codex, AutoGPT и opencode, а Gemini Helium была добавлена в opencode, AutoGPT, Hermes Agent и OpenClaw.",
+   "repos": [
+    "openai/codex",
+    "Significant-Gravitas/AutoGPT",
+    "anomalyco/opencode",
+    "openclaw/openclaw",
+    "NousResearch/hermes-agent"
+   ],
+   "continues": true
+  },
+  {
+   "title": "Углубление интеграции MCP и поддержка сторонних сервисов",
+   "description": "Проекты расширяют экосистему MCP: AutoGPT обновил протокол до SDK 2.3 и добавил сервисы Datadog и Netlify, Codex внедрил кастомные футеры статуслайна, deepseek-harness добавил импорт MCP-конфигураций, а opencode реализовал автоэкспорт навыков и поддержку MCP Apps.",
+   "repos": [
+    "Significant-Gravitas/AutoGPT",
+    "openai/codex",
+    "deepseek-ai/deepseek-harness",
+    "anomalyco/opencode"
+   ],
+   "continues": true
+  },
+  {
+   "title": "Удалённое управление ПК и интеграция SSH-устройств",
+   "description": "Платформы активно развивают управление инфраструктурой: Hermes Agent и OpenClaw добавили подключение и управление внешними SSH-машинами, а deepseek-harness включил по умолчанию режим Computer Use с визуализацией курсора.",
+   "repos": [
+    "NousResearch/hermes-agent",
+    "openclaw/openclaw",
+    "deepseek-ai/deepseek-harness"
+   ],
+   "continues": true
+  },
+  {
+   "title": "Голосовые интерфейсы реального времени и обработка аудио",
+   "description": "Продолжается внедрение голосового взаимодействия: Hermes Agent добавил интеграцию GPT-Live по умолчанию, а OpenClaw внедрил поддержку Voxtral Realtime 3, Gemini Live и транскрибацию аудиозаметок.",
+   "repos": [
+    "NousResearch/hermes-agent",
+    "openclaw/openclaw"
+   ],
+   "continues": true
+  }
+ ],
+ "notable": [
+  {
+   "repo": "anomalyco/opencode",
+   "title": "Переход с Electron на нативный движок Rune и поддержка GUI-плагинов Psychoscript",
+   "why": "Релиз v2.6.0 кардинально меняет архитектуру десктопного приложения, повышая производительность и снижая потребление ресурсов за счёт перехода на Rust-движок."
+  },
+  {
+   "repo": "OpenHands/OpenHands",
+   "title": "Внедрение дашбордов аналитики фабрик (Factories Overview) и лимитов бюджетов",
+   "why": "Новые инструменты позволяют наглядно отслеживать метрики автоматизаций и предотвращать непредвиденные расходы при запуске промпт-сценариев."
+  }
+ ],
+ "repos": [
+  {
+   "repo": "openclaw/openclaw",
+   "stars": 396568,
+   "stars_delta": 424,
+   "changes": 4812,
+   "releases": 7,
+   "authors": 95
+  },
+  {
+   "repo": "anomalyco/opencode",
+   "stars": 234985,
+   "stars_delta": 2008,
+   "changes": 1616,
+   "releases": 6,
+   "authors": 24
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "stars": 275089,
+   "stars_delta": 3083,
+   "changes": 1123,
+   "releases": 5,
+   "authors": 196
+  },
+  {
+   "repo": "openai/codex",
+   "stars": 139486,
+   "stars_delta": 1073,
+   "changes": 391,
+   "releases": 2,
+   "authors": 1
+  },
+  {
+   "repo": "deepseek-ai/deepseek-harness",
+   "stars": 298230,
+   "stars_delta": 3428,
+   "changes": 245,
+   "releases": 3,
+   "authors": 19
+  },
+  {
+   "repo": "Significant-Gravitas/AutoGPT",
+   "stars": 188662,
+   "stars_delta": 154,
+   "changes": 220,
+   "releases": 1,
+   "authors": 10
+  },
+  {
+   "repo": "OpenHands/OpenHands",
+   "stars": 96005,
+   "stars_delta": 477,
+   "changes": 108,
+   "releases": 3,
+   "authors": 8
+  },
+  {
+   "repo": "google-gemini/gemini-cli",
+   "stars": 110152,
+   "stars_delta": 191,
+   "changes": 20,
+   "releases": 2,
+   "authors": 7
+  }
+ ],
+ "generated_at": "2026-12-23T13:29:10.753424Z"
+}

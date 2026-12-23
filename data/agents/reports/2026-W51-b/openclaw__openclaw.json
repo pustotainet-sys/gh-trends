@@ -1,0 +1,184 @@
+{
+ "repo": "openclaw/openclaw",
+ "period": {
+  "label": "2026-W51-b",
+  "start": "2026-12-17T12:00:00Z",
+  "end": "2026-12-21T00:00:00Z"
+ },
+ "summary": "Основное внимание было уделено масштабной оптимизации производительности (сокращению расхода памяти, ускорению работы SQLite и оптимизации интерфейса), а также поддержке новых моделей Gemini и Mistral. Пользователи получили возможность использовать боковой чат Side Chat, перетаскивать диалоги, подключать SSH-устройства и транскрибировать аудио с помощью Gemini.",
+ "features": [
+  {
+   "title": "Поддержка моделей Mistral 5 Flash и Nano",
+   "refs": [
+    {
+     "ref": "#226152",
+     "url": "https://github.com/openclaw/openclaw/pull/226152"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка моделей Gemini Helium, Decision 2 и Live Duplex 1",
+   "refs": [
+    {
+     "ref": "#227424",
+     "url": "https://github.com/openclaw/openclaw/pull/227424"
+    },
+    {
+     "ref": "#228682",
+     "url": "https://github.com/openclaw/openclaw/pull/228682"
+    },
+    {
+     "ref": "#228684",
+     "url": "https://github.com/openclaw/openclaw/pull/228684"
+    },
+    {
+     "ref": "#228691",
+     "url": "https://github.com/openclaw/openclaw/pull/228691"
+    },
+    {
+     "ref": "#228777",
+     "url": "https://github.com/openclaw/openclaw/pull/228777"
+    }
+   ]
+  },
+  {
+   "title": "Боковой чат (Side Chat) рядом с основным контекстом диалога",
+   "refs": [
+    {
+     "ref": "#226781",
+     "url": "https://github.com/openclaw/openclaw/pull/226781"
+    },
+    {
+     "ref": "#227529",
+     "url": "https://github.com/openclaw/openclaw/pull/227529"
+    }
+   ]
+  },
+  {
+   "title": "Пакетная обработка кликов и ввода текста в инструменте computer",
+   "refs": [
+    {
+     "ref": "#225425",
+     "url": "https://github.com/openclaw/openclaw/pull/225425"
+    }
+   ]
+  },
+  {
+   "title": "Использование SSH-устройств в Command Center и выбор устройств через /devices",
+   "refs": [
+    {
+     "ref": "#225429",
+     "url": "https://github.com/openclaw/openclaw/pull/225429"
+    },
+    {
+     "ref": "#228320",
+     "url": "https://github.com/openclaw/openclaw/pull/228320"
+    }
+   ]
+  },
+  {
+   "title": "Перетаскивание чатов для группировки и изменения вложенности",
+   "refs": [
+    {
+     "ref": "#225712",
+     "url": "https://github.com/openclaw/openclaw/pull/225712"
+    }
+   ]
+  },
+  {
+   "title": "Заглушение звука во вкладках браузера, открытых агентом, с индивидуальным управлением",
+   "refs": [
+    {
+     "ref": "#226310",
+     "url": "https://github.com/openclaw/openclaw/pull/226310"
+    }
+   ]
+  },
+  {
+   "title": "Транскрибация голосовых заметок и прямой речи с помощью Gemini STT",
+   "refs": [
+    {
+     "ref": "#211517",
+     "url": "https://github.com/openclaw/openclaw/pull/211517"
+    }
+   ]
+  },
+  {
+   "title": "Обмен знаниями о проекте на уровне пользователей между агентами",
+   "refs": [
+    {
+     "ref": "#189822",
+     "url": "https://github.com/openclaw/openclaw/pull/189822"
+    }
+   ]
+  },
+  {
+   "title": "Отображение шагов установки плагинов прямо в чате",
+   "refs": [
+    {
+     "ref": "#226331",
+     "url": "https://github.com/openclaw/openclaw/pull/226331"
+    }
+   ]
+  },
+  {
+   "title": "Управление контейнерами Crabbox и выбором провайдеров сессий",
+   "refs": [
+    {
+     "ref": "#227468",
+     "url": "https://github.com/openclaw/openclaw/pull/227468"
+    },
+    {
+     "ref": "#227694",
+     "url": "https://github.com/openclaw/openclaw/pull/227694"
+    },
+    {
+     "ref": "#228523",
+     "url": "https://github.com/openclaw/openclaw/pull/228523"
+    }
+   ]
+  },
+  {
+   "title": "Передача оригинального аудио вместе с транскрипцией при диктовке в Control UI",
+   "refs": [
+    {
+     "ref": "#225418",
+     "url": "https://github.com/openclaw/openclaw/pull/225418"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "оптимизация производительности и потребления памяти",
+  "поддержка новых моделей (Mistral, Gemini)",
+  "улучшение Control UI и навигации по сессиям",
+  "голосовые функции и обработка мультимедиа",
+  "развитие Crabbox и интеграция удалённых устройств"
+ ],
+ "metrics": {
+  "stars": 396568,
+  "forks": 83251,
+  "open_issues": 6281,
+  "open_pulls": 4490,
+  "watchers": 1682
+ },
+ "stars_delta": 221,
+ "counts": {
+  "changes": 1957,
+  "bots": 0,
+  "service": 303,
+  "kept": 415,
+  "over_budget": 1239,
+  "authors": 87,
+  "releases": 2,
+  "by_category": {
+   "feat": 243,
+   "perf": 134,
+   "fix": 1087,
+   "other": 4,
+   "refactor": 186
+  }
+ },
+ "analyzed_at": "2026-12-23T13:29:10.753424Z"
+}

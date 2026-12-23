@@ -1,0 +1,88 @@
+{
+ "repo": "openai/codex",
+ "period": {
+  "label": "2026-W51-b",
+  "start": "2026-12-17T12:00:00Z",
+  "end": "2026-12-21T00:00:00Z"
+ },
+ "summary": "Фокус периода был направлен на доработку TUI-интерфейса, добавление Vim-навигации, расширение CLI-команд exec и оптимизацию взаимодействия с MCP-серверами. Пользователи получили удобные сочетания клавиш для работы с чатами, поддержку форков облачных сессий и улучшенное открытие файлов в системном проводнике.",
+ "features": [
+  {
+   "title": "Поддержка Vim-движений для выделения текста и открывание ссылок по Enter в TUI",
+   "refs": [
+    {
+     "ref": "#69257",
+     "url": "https://github.com/openai/codex/pull/69257"
+    }
+   ]
+  },
+  {
+   "title": "Открытие и показ файлов в системном проводнике из боковой панели TUI",
+   "refs": [
+    {
+     "ref": "#68986",
+     "url": "https://github.com/openai/codex/pull/68986"
+    },
+    {
+     "ref": "#68987",
+     "url": "https://github.com/openai/codex/pull/68987"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка форков облачных диалогов в CLI и TUI",
+   "refs": [
+    {
+     "ref": "#69107",
+     "url": "https://github.com/openai/codex/pull/69107"
+    }
+   ]
+  },
+  {
+   "title": "Новые флаги --service-tier, --approvals-reviewer и --web-search для codex exec",
+   "refs": [
+    {
+     "ref": "#68914",
+     "url": "https://github.com/openai/codex/pull/68914"
+    },
+    {
+     "ref": "#68935",
+     "url": "https://github.com/openai/codex/pull/68935"
+    },
+    {
+     "ref": "#68944",
+     "url": "https://github.com/openai/codex/pull/68944"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "улучшение TUI и Vim-навигации",
+  "расширение возможностей CLI и exec",
+  "оптимизация работы с MCP-серверами",
+  "управление контекстом и сессиями",
+  "усиление безопасности и песочницы (sandbox)"
+ ],
+ "metrics": {
+  "stars": 139486,
+  "forks": 22086,
+  "open_issues": 30214,
+  "open_pulls": 157,
+  "watchers": 674
+ },
+ "stars_delta": 587,
+ "counts": {
+  "changes": 148,
+  "bots": 0,
+  "service": 0,
+  "kept": 148,
+  "over_budget": 0,
+  "authors": 1,
+  "releases": 1,
+  "by_category": {
+   "other": 148
+  }
+ },
+ "analyzed_at": "2026-12-23T13:29:10.753424Z"
+}
