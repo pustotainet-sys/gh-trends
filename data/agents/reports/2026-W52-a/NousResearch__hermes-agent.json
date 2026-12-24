@@ -1,0 +1,170 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "period": {
+  "label": "2026-W52-a",
+  "start": "2026-12-21T00:00:00Z",
+  "end": "2026-12-24T12:00:00Z"
+ },
+ "summary": "За период вышел крупный релиз v1.1.0, сфокусированный на генерации и редактировании видео, представлении нового Python Plugin SDK и ускорении работы Computer Use и Voice Chat. Также были добавлены модели Claude Opus/Sonnet 5.6, фоновая компактизация контекста и обновлён интерфейс приложений.",
+ "features": [
+  {
+   "title": "Генерация и редактирование видео с поддержкой моделей Seedance 2.6 и Muse Video 2, управлением ракурсами и заменой объектов",
+   "refs": [
+    {
+     "ref": "v1.1.0",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+    },
+    {
+     "ref": "#173913",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173913"
+    },
+    {
+     "ref": "#173498",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173498"
+    },
+    {
+     "ref": "#172304",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/172304"
+    }
+   ]
+  },
+  {
+   "title": "Публикация Hermes Plugin SDK (beta) для разработки плагинов на Python с изолированным хранилищем и офлайн-тестированием TestHost",
+   "refs": [
+    {
+     "ref": "v1.1.0",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+    },
+    {
+     "ref": "#173060",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173060"
+    },
+    {
+     "ref": "#174685",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/174685"
+    },
+    {
+     "ref": "#174777",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/174777"
+    }
+   ]
+  },
+  {
+   "title": "Многошаговое планирование действий и ожидание медленно загружающихся элементов в Computer Use",
+   "refs": [
+    {
+     "ref": "v1.1.0",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+    },
+    {
+     "ref": "#173893",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173893"
+    },
+    {
+     "ref": "#173937",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173937"
+    }
+   ]
+  },
+  {
+   "title": "Ускорение отклика Voice Chat и поддержка модели gpt-live-1.2",
+   "refs": [
+    {
+     "ref": "v1.1.0",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+    },
+    {
+     "ref": "#173902",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/173902"
+    }
+   ]
+  },
+  {
+   "title": "Фоновое сжатие контекста без паузы в длинных диалогах",
+   "refs": [
+    {
+     "ref": "v1.1.0",
+     "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка моделей Claude Opus 5.6 и Claude Sonnet 5.6",
+   "refs": [
+    {
+     "ref": "#174277",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/174277"
+    }
+   ]
+  },
+  {
+   "title": "Переработанные карточки подключения инструментов и свёртывание детальной активности инструментов в чате Desktop",
+   "refs": [
+    {
+     "ref": "#174238",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/174238"
+    },
+    {
+     "ref": "#174311",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/174311"
+    }
+   ]
+  },
+  {
+   "title": "Публикация каталогов навыков из плагинов через HTTP API и в интерфейсе Desktop",
+   "refs": [
+    {
+     "ref": "#158218",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/158218"
+    },
+    {
+     "ref": "#158219",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/158219"
+    }
+   ]
+  },
+  {
+   "title": "Короткие абсолютные пути к вложениям для прямых вызовов инструментами",
+   "refs": [
+    {
+     "ref": "#174156",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/174156"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "генерация и редактирование видео",
+  "развитие Plugin SDK",
+  "оптимизация Computer Use",
+  "улучшение Voice Chat",
+  "фоновая компактизация контекста",
+  "обновление интерфейса Desktop"
+ ],
+ "metrics": {
+  "stars": 275884,
+  "forks": 63244,
+  "open_issues": 22549,
+  "open_pulls": 36149,
+  "watchers": 1048
+ },
+ "stars_delta": 795,
+ "counts": {
+  "changes": 367,
+  "bots": 0,
+  "service": 35,
+  "kept": 332,
+  "over_budget": 0,
+  "authors": 20,
+  "releases": 1,
+  "by_category": {
+   "feat": 40,
+   "perf": 30,
+   "fix": 183,
+   "other": 78,
+   "refactor": 1
+  }
+ },
+ "analyzed_at": "2026-12-24T13:39:41.781027Z"
+}

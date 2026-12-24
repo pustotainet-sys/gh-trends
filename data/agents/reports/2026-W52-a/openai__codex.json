@@ -1,0 +1,126 @@
+{
+ "repo": "openai/codex",
+ "period": {
+  "label": "2026-W52-a",
+  "start": "2026-12-21T00:00:00Z",
+  "end": "2026-12-24T12:00:00Z"
+ },
+ "summary": "Основные усилия были сосредоточены на релизе v0.180.0 и расширении возможностей CLI/TUI, поддержке долговременных MCP-задач и обновлении SDK. Пользователи получили гибкое управление уровнем рассуждений (--effort), улучшенную навигацию и просмотр локальных файлов в TUI, а также поддержку нескольких OAuth-аккаунтов для шлюзов моделей.",
+ "features": [
+  {
+   "title": "Навигация «Назад» и «Вперед» в интерфейсе TUI",
+   "refs": [
+    {
+     "ref": "#70413",
+     "url": "https://github.com/openai/codex/pull/70413"
+    }
+   ]
+  },
+  {
+   "title": "Просмотр и навигация по локальным папкам в боковой панели TUI",
+   "refs": [
+    {
+     "ref": "#69926",
+     "url": "https://github.com/openai/codex/pull/69926"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка нескольких OAuth-учетных записей для одного шлюза моделей",
+   "refs": [
+    {
+     "ref": "#70221",
+     "url": "https://github.com/openai/codex/pull/70221"
+    },
+    {
+     "ref": "#70412",
+     "url": "https://github.com/openai/codex/pull/70412"
+    },
+    {
+     "ref": "#70415",
+     "url": "https://github.com/openai/codex/pull/70415"
+    }
+   ]
+  },
+  {
+   "title": "Запуск новой сессии, возобновление треда или открытие настроек во время активного хода",
+   "refs": [
+    {
+     "ref": "#70205",
+     "url": "https://github.com/openai/codex/pull/70205"
+    }
+   ]
+  },
+  {
+   "title": "Переход TypeScript SDK на codex app-server и поддержка экспериментальных функций-инструментов",
+   "refs": [
+    {
+     "ref": "#70268",
+     "url": "https://github.com/openai/codex/pull/70268"
+    },
+    {
+     "ref": "#70270",
+     "url": "https://github.com/openai/codex/pull/70270"
+    },
+    {
+     "ref": "#70271",
+     "url": "https://github.com/openai/codex/pull/70271"
+    },
+    {
+     "ref": "#70272",
+     "url": "https://github.com/openai/codex/pull/70272"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка структурированного вывода Pydantic в Python SDK",
+   "refs": [
+    {
+     "ref": "#70259",
+     "url": "https://github.com/openai/codex/pull/70259"
+    },
+    {
+     "ref": "#70377",
+     "url": "https://github.com/openai/codex/pull/70377"
+    }
+   ]
+  },
+  {
+   "title": "Команда Vim ~ для инвертирования регистра символов в редакторе TUI",
+   "refs": [
+    {
+     "ref": "#70261",
+     "url": "https://github.com/openai/codex/pull/70261"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "расширение параметров CLI и уровня рассуждений",
+  "развитие MCP-протокола и долгоживущих задач",
+  "доработка навигации и интерфейса TUI",
+  "обновление SDK для TypeScript и Python"
+ ],
+ "metrics": {
+  "stars": 139877,
+  "forks": 22155,
+  "open_issues": 30645,
+  "open_pulls": 157,
+  "watchers": 675
+ },
+ "stars_delta": 391,
+ "counts": {
+  "changes": 155,
+  "bots": 0,
+  "service": 1,
+  "kept": 154,
+  "over_budget": 0,
+  "authors": 1,
+  "releases": 1,
+  "by_category": {
+   "other": 154
+  }
+ },
+ "analyzed_at": "2026-12-24T13:39:41.781027Z"
+}

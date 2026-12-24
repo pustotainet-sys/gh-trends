@@ -1,0 +1,139 @@
+{
+ "repo": "anomalyco/opencode",
+ "period": {
+  "label": "2026-W52-a",
+  "start": "2026-12-21T00:00:00Z",
+  "end": "2026-12-24T12:00:00Z"
+ },
+ "summary": "Основной фокус периода был направлен на глубокую оптимизацию производительности UI и загрузки WASM-модулей, а также на выравнивание работы с LLM-провайдерами. Пользователям стали доступны экспорт сессий в Markdown/JSON, встроенный просмотр HTML и медиафайлов, а также режимы доступности (screen-reader) и устойчивый режим Persistent для большего числа моделей.",
+ "features": [
+  {
+   "title": "Поддержка устойчивого режима (Persistent mode) для моделей в Responses API",
+   "refs": [
+    {
+     "ref": "#74258",
+     "url": "https://github.com/anomalyco/opencode/pull/74258"
+    }
+   ]
+  },
+  {
+   "title": "Экспорт транскриптов сессий в формате Markdown и JSON",
+   "refs": [
+    {
+     "ref": "#74448",
+     "url": "https://github.com/anomalyco/opencode/pull/74448"
+    }
+   ]
+  },
+  {
+   "title": "Режим чтения с экрана (Screen-reader mode) и звуковые сигналы статуса размышления/остановки",
+   "refs": [
+    {
+     "ref": "#74793",
+     "url": "https://github.com/anomalyco/opencode/pull/74793"
+    },
+    {
+     "ref": "#74804",
+     "url": "https://github.com/anomalyco/opencode/pull/74804"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка Azure OpenAI и Google Vertex AI в механизме решений (decisions)",
+   "refs": [
+    {
+     "ref": "#74378",
+     "url": "https://github.com/anomalyco/opencode/pull/74378"
+    }
+   ]
+  },
+  {
+   "title": "Отдельные входы и каталоги для именованных шлюзов LiteLLM",
+   "refs": [
+    {
+     "ref": "#71623",
+     "url": "https://github.com/anomalyco/opencode/pull/71623"
+    },
+    {
+     "ref": "#74424",
+     "url": "https://github.com/anomalyco/opencode/pull/74424"
+    },
+    {
+     "ref": "#75096",
+     "url": "https://github.com/anomalyco/opencode/pull/75096"
+    }
+   ]
+  },
+  {
+   "title": "Воспроизведение аудио и видео прямо во вкладке Media",
+   "refs": [
+    {
+     "ref": "#74524",
+     "url": "https://github.com/anomalyco/opencode/pull/74524"
+    }
+   ]
+  },
+  {
+   "title": "Увеличение лимита вывода shell в Code Mode до 1 МБ",
+   "refs": [
+    {
+     "ref": "#74292",
+     "url": "https://github.com/anomalyco/opencode/pull/74292"
+    }
+   ]
+  },
+  {
+   "title": "Слэш-команда /restart и поддержка скриптов на TypeScript",
+   "refs": [
+    {
+     "ref": "#75549",
+     "url": "https://github.com/anomalyco/opencode/pull/75549"
+    },
+    {
+     "ref": "#69968",
+     "url": "https://github.com/anomalyco/opencode/pull/69968"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка первичного буфера обмена Linux в TUI",
+   "refs": [
+    {
+     "ref": "#32370",
+     "url": "https://github.com/anomalyco/opencode/pull/32370"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "масштабная оптимизация производительности и WASM",
+  "расширение интеграций с LLM-провайдерами и шлюзами",
+  "улучшение UI/UX и доступности Desktop/Web",
+  "развитие возможностей CLI и инструментария Code Mode"
+ ],
+ "metrics": {
+  "stars": 235868,
+  "forks": 32583,
+  "open_issues": 2561,
+  "open_pulls": 1494,
+  "watchers": 887
+ },
+ "stars_delta": 883,
+ "counts": {
+  "changes": 799,
+  "bots": 4,
+  "service": 43,
+  "kept": 408,
+  "over_budget": 344,
+  "authors": 20,
+  "releases": 1,
+  "by_category": {
+   "feat": 53,
+   "perf": 439,
+   "fix": 216,
+   "refactor": 44
+  }
+ },
+ "analyzed_at": "2026-12-24T13:39:41.781027Z"
+}

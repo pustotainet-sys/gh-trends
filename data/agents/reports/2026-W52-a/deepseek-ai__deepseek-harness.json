@@ -1,0 +1,160 @@
+{
+ "repo": "deepseek-ai/deepseek-harness",
+ "period": {
+  "label": "2026-W52-a",
+  "start": "2026-12-21T00:00:00Z",
+  "end": "2026-12-24T12:00:00Z"
+ },
+ "summary": "Значительная часть работы была посвящена переработке механизма сжатия контекста (compaction), доработкам управления CUA (Computer Use Agent) и интеграции редактора CodeMirror для просмотра кода. Для пользователей улучшено отображение ответов в чате, добавлена возможность редактировать рабочие области и выпущена поддержка сборки под Windows ARM64.",
+ "features": [
+  {
+   "title": "Сворачивание промежуточных ответов ассистента в UI чата по умолчанию",
+   "refs": [
+    {
+     "ref": "dee449428",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/dee4494289ffae3c2109cb19b5962f2e70f2b22f"
+    }
+   ]
+  },
+  {
+   "title": "Редактирование названия и структуры папок рабочей области из клиента",
+   "refs": [
+    {
+     "ref": "7093839bf",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/7093839bffa60108f07205428adace6f04a4c50d"
+    }
+   ]
+  },
+  {
+   "title": "Интеграция просмотрового режима CodeMirror в боковой панели с подсветкой и горячими клавишами",
+   "refs": [
+    {
+     "ref": "25c3aaf0c",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/25c3aaf0c49908285fd3eb2a85509b86d959770c"
+    },
+    {
+     "ref": "a2c7d5ed2",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/a2c7d5ed22c68368e7e6d38e63ae0380ed482bf2"
+    },
+    {
+     "ref": "f2d5b18b3",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/f2d5b18b3a3b2407bd0f215c661ad7ae384c5efe"
+    }
+   ]
+  },
+  {
+   "title": "Сборка и автоматическое обновление нативных пакетов для Windows ARM64",
+   "refs": [
+    {
+     "ref": "6a6355b8b",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/6a6355b8b04860b93bb9ae29eca0b8fd15f7d10c"
+    }
+   ]
+  },
+  {
+   "title": "Гибкие настройки цитирования недавних сообщений и обрезки длинных вызовов инструментов при сжатии",
+   "refs": [
+    {
+     "ref": "aed1f3055",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/aed1f3055e593162b72c6e65ed0a0023401dd9f6"
+    },
+    {
+     "ref": "2bef8e92e",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/2bef8e92e7c83393accb9bdcd25d83eb73407717"
+    },
+    {
+     "ref": "a88bbf819",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/a88bbf819e5644f57de7bb636c76fed20e40e8ef"
+    },
+    {
+     "ref": "d5833967c",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/d5833967c9b399e9032dc27690bffa7b6d5882ef"
+    }
+   ]
+  },
+  {
+   "title": "Улучшения CUA для обработки относительного перемещения мыши и системного ввода",
+   "refs": [
+    {
+     "ref": "ef98281a9",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/ef98281a9d60821bc3be72452f08fc147b16e18d"
+    },
+    {
+     "ref": "8a0962264",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/8a096226460666d6511f01c10662e8ee84b56a0c"
+    },
+    {
+     "ref": "ad7b2ea3b",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/ad7b2ea3bc8d507cc7da7006f9c912887c5ec616"
+    }
+   ]
+  },
+  {
+   "title": "Обновление адаптера pi-ai до версии 1.11.0 с поддержкой Claude 5.6 и Gemini Helium",
+   "refs": [
+    {
+     "ref": "d6cf8b68e",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/d6cf8b68e3e8561a9fefcbc5ec9a9d07d7946694"
+    }
+   ]
+  },
+  {
+   "title": "Раздельный учет идентификаторов запроса (requestId) и трассировки (traceId) для DeepSeek API",
+   "refs": [
+    {
+     "ref": "2912c9ac8",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/2912c9ac89e207302320444dded584d27c0518bd"
+    }
+   ]
+  }
+ ],
+ "breaking": [
+  {
+   "title": "Изменение параметров сжатия контекста: retainAs и quotePosition заменены на булевые ключи, удален compactionRetries, обновлены правила расчета бюджета",
+   "refs": [
+    {
+     "ref": "8db22cfbd",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/8db22cfbdfa775147212e7d7cc5b15bad1b233c7"
+    },
+    {
+     "ref": "582899bf9",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/582899bf957cca888794f79333834a4dd6122844"
+    },
+    {
+     "ref": "3f03f5f5c",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/3f03f5f5c2742c00a5b26922b3ee0266157ccfb6"
+    }
+   ]
+  }
+ ],
+ "themes_of_work": [
+  "переработка и настройка сжатия контекста",
+  "улучшение интерфейса чата и просмотра кода",
+  "поддержка Windows ARM64",
+  "развитие Computer Use Agent (CUA)"
+ ],
+ "metrics": {
+  "stars": 299700,
+  "forks": 37782,
+  "open_issues": 0,
+  "open_pulls": 0,
+  "watchers": 1218
+ },
+ "stars_delta": 1470,
+ "counts": {
+  "changes": 283,
+  "bots": 0,
+  "service": 100,
+  "kept": 183,
+  "over_budget": 0,
+  "authors": 22,
+  "releases": 1,
+  "by_category": {
+   "feat": 35,
+   "perf": 2,
+   "fix": 109,
+   "refactor": 37
+  }
+ },
+ "analyzed_at": "2026-12-24T13:39:41.781027Z"
+}

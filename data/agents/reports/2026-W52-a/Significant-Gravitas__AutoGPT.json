@@ -1,0 +1,166 @@
+{
+ "repo": "Significant-Gravitas/AutoGPT",
+ "period": {
+  "label": "2026-W52-a",
+  "start": "2026-12-21T00:00:00Z",
+  "end": "2026-12-24T12:00:00Z"
+ },
+ "summary": "В этом периоде основные усилия были направлены на интеграцию новейших моделей (Claude Opus/Sonnet 5.6, Meta Muse Ember 1.1) и расширение каталога блоков и hosted MCP-серверов. Также активно развивалась функциональность командных организаций и улучшался мобильный интерфейс.",
+ "features": [
+  {
+   "title": "Интеграция моделей Claude Opus 5.6 и Sonnet 5.6 и использование их по умолчанию ассистентом Otto",
+   "refs": [
+    {
+     "ref": "autogpt-platform-beta-v0.12.7",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.7"
+    },
+    {
+     "ref": "#18454",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18454"
+    },
+    {
+     "ref": "#18455",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18455"
+    },
+    {
+     "ref": "#18457",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18457"
+    },
+    {
+     "ref": "#18459",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18459"
+    }
+   ]
+  },
+  {
+   "title": "Новые блоки SAM.gov для поиска госзаказов и проверки регистраций подрядчиков",
+   "refs": [
+    {
+     "ref": "#18551",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18551"
+    }
+   ]
+  },
+  {
+   "title": "Добавление 51 сервиса малого бизнеса и Monid в каталог hosted MCP-серверов",
+   "refs": [
+    {
+     "ref": "#18559",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18559"
+    },
+    {
+     "ref": "#18202",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18202"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка организаций и командных рабочих пространств с управлением участниками и планами",
+   "refs": [
+    {
+     "ref": "#18427",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18427"
+    },
+    {
+     "ref": "#18472",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18472"
+    },
+    {
+     "ref": "#18485",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18485"
+    },
+    {
+     "ref": "#18492",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18492"
+    }
+   ]
+  },
+  {
+   "title": "Добавление моделей Meta Muse Ember 1.1 и Meta Muse Glimmer 1.5 в каталог",
+   "refs": [
+    {
+     "ref": "#18470",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18470"
+    }
+   ]
+  },
+  {
+   "title": "Улучшения мобильного приложения: уведомления по экспертам, черновики чатов и адаптация экранов",
+   "refs": [
+    {
+     "ref": "autogpt-platform-beta-v0.12.8",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/autogpt-platform-beta-v0.12.8"
+    },
+    {
+     "ref": "#18275",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18275"
+    },
+    {
+     "ref": "#18484",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18484"
+    },
+    {
+     "ref": "#18475",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18475"
+    },
+    {
+     "ref": "#18498",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18498"
+    }
+   ]
+  },
+  {
+   "title": "Сохранение файлов, сгенерированных Replicate-блоками, напрямую в рабочее пространство",
+   "refs": [
+    {
+     "ref": "#18039",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18039"
+    }
+   ]
+  },
+  {
+   "title": "Мгновенный отклик на кнопку Stop и корректная обработка последующих сообщений",
+   "refs": [
+    {
+     "ref": "#18506",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18506"
+    },
+    {
+     "ref": "#18502",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18502"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "интеграция новейших LLM",
+  "расширение hosted MCP каталога и блоков",
+  "поддержка организаций и команд",
+  "адаптация мобильного интерфейса",
+  "повышение надёжности работы агента"
+ ],
+ "metrics": {
+  "stars": 188705,
+  "forks": 45753,
+  "open_issues": 326,
+  "open_pulls": 525,
+  "watchers": 1518
+ },
+ "stars_delta": 43,
+ "counts": {
+  "changes": 108,
+  "bots": 0,
+  "service": 18,
+  "kept": 90,
+  "over_budget": 0,
+  "authors": 13,
+  "releases": 11,
+  "by_category": {
+   "feat": 17,
+   "fix": 72,
+   "refactor": 1
+  }
+ },
+ "analyzed_at": "2026-12-24T13:39:41.781027Z"
+}

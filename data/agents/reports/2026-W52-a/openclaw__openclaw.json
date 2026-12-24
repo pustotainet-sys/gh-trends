@@ -1,0 +1,214 @@
+{
+ "repo": "openclaw/openclaw",
+ "period": {
+  "label": "2026-W52-a",
+  "start": "2026-12-21T00:00:00Z",
+  "end": "2026-12-24T12:00:00Z"
+ },
+ "summary": "Основной фокус периода был направлен на исправление ошибок и существенную оптимизацию производительности Gateway, интерфейса и работы со SQLite. Для пользователей добавлены поддержка свежих моделей (включая Claude 5.6, GPT-6.2 Cyber и Kimi K3.2 Flash), трансляция видео с камеры в реальном времени и новые возможности удалённого доступа через OpenClaw ID v2.",
+ "features": [
+  {
+   "title": "Поддержка новых моделей Claude Opus 5.6 и Sonnet 5.6, GPT-6.2 Cyber и Kimi K3.2 Flash",
+   "refs": [
+    {
+     "ref": "#229816",
+     "url": "https://github.com/openclaw/openclaw/pull/229816"
+    },
+    {
+     "ref": "#230555",
+     "url": "https://github.com/openclaw/openclaw/pull/230555"
+    },
+    {
+     "ref": "#230112",
+     "url": "https://github.com/openclaw/openclaw/pull/230112"
+    }
+   ]
+  },
+  {
+   "title": "Обновления удалённого доступа и OpenClaw ID v2 с поддержкой 1Password, Tailscale и Cloudflare Access",
+   "refs": [
+    {
+     "ref": "#228979",
+     "url": "https://github.com/openclaw/openclaw/pull/228979"
+    },
+    {
+     "ref": "#228982",
+     "url": "https://github.com/openclaw/openclaw/pull/228982"
+    },
+    {
+     "ref": "#229753",
+     "url": "https://github.com/openclaw/openclaw/pull/229753"
+    },
+    {
+     "ref": "#231390",
+     "url": "https://github.com/openclaw/openclaw/pull/231390"
+    },
+    {
+     "ref": "#231518",
+     "url": "https://github.com/openclaw/openclaw/pull/231518"
+    }
+   ]
+  },
+  {
+   "title": "Передача видео с камеры в реальном времени во время звонков и в чате на iOS и Android",
+   "refs": [
+    {
+     "ref": "#229693",
+     "url": "https://github.com/openclaw/openclaw/pull/229693"
+    },
+    {
+     "ref": "#229707",
+     "url": "https://github.com/openclaw/openclaw/pull/229707"
+    },
+    {
+     "ref": "#229710",
+     "url": "https://github.com/openclaw/openclaw/pull/229710"
+    }
+   ]
+  },
+  {
+   "title": "Улучшения TUI: управление очередью сообщений при загрузке, вставка картинок и эмодзи-автодополнение",
+   "refs": [
+    {
+     "ref": "#229803",
+     "url": "https://github.com/openclaw/openclaw/pull/229803"
+    },
+    {
+     "ref": "#229832",
+     "url": "https://github.com/openclaw/openclaw/pull/229832"
+    },
+    {
+     "ref": "#229795",
+     "url": "https://github.com/openclaw/openclaw/pull/229795"
+    }
+   ]
+  },
+  {
+   "title": "Подготовка пулл-реквестов агентами для публикации через личную учётную запись GitHub",
+   "refs": [
+    {
+     "ref": "#210138",
+     "url": "https://github.com/openclaw/openclaw/pull/210138"
+    }
+   ]
+  },
+  {
+   "title": "Интеграция новых провайдеров и моделей: MiniMax-M4, DeepSeek-Flash, Stencil Cloud и аудио в Google Vertex",
+   "refs": [
+    {
+     "ref": "#211479",
+     "url": "https://github.com/openclaw/openclaw/pull/211479"
+    },
+    {
+     "ref": "#221683",
+     "url": "https://github.com/openclaw/openclaw/pull/221683"
+    },
+    {
+     "ref": "#229331",
+     "url": "https://github.com/openclaw/openclaw/pull/229331"
+    },
+    {
+     "ref": "#229815",
+     "url": "https://github.com/openclaw/openclaw/pull/229815"
+    },
+    {
+     "ref": "#231675",
+     "url": "https://github.com/openclaw/openclaw/pull/231675"
+    }
+   ]
+  },
+  {
+   "title": "Приостановка и возобновление автоматизаций сессии в один клик и настройка Tool Search для агентов",
+   "refs": [
+    {
+     "ref": "#229893",
+     "url": "https://github.com/openclaw/openclaw/pull/229893"
+    },
+    {
+     "ref": "#230727",
+     "url": "https://github.com/openclaw/openclaw/pull/230727"
+    }
+   ]
+  },
+  {
+   "title": "Улучшения Telegram: привязка личного аккаунта при настройке бота и управление приватностью каналов",
+   "refs": [
+    {
+     "ref": "#231247",
+     "url": "https://github.com/openclaw/openclaw/pull/231247"
+    },
+    {
+     "ref": "#231321",
+     "url": "https://github.com/openclaw/openclaw/pull/231321"
+    },
+    {
+     "ref": "#231839",
+     "url": "https://github.com/openclaw/openclaw/pull/231839"
+    }
+   ]
+  },
+  {
+   "title": "Метаданные плагинов (ссылки на сайт и документы) и возможность просмотра файлов плагина",
+   "refs": [
+    {
+     "ref": "#230904",
+     "url": "https://github.com/openclaw/openclaw/pull/230904"
+    },
+    {
+     "ref": "#230969",
+     "url": "https://github.com/openclaw/openclaw/pull/230969"
+    },
+    {
+     "ref": "#230996",
+     "url": "https://github.com/openclaw/openclaw/pull/230996"
+    }
+   ]
+  },
+  {
+   "title": "Фильтрация сессий по устройствам в Control UI и поддержка общего файла AGENTS.md",
+   "refs": [
+    {
+     "ref": "#230645",
+     "url": "https://github.com/openclaw/openclaw/pull/230645"
+    },
+    {
+     "ref": "#231889",
+     "url": "https://github.com/openclaw/openclaw/pull/231889"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Оптимизация производительности и памяти Gateway",
+  "Интеграция новых LLM и провайдеров",
+  "Развитие удалённого доступа и OpenClaw ID v2",
+  "Поддержка видео в реальном времени на мобильных платформах",
+  "Улучшение интерфейсов TUI и Control UI"
+ ],
+ "metrics": {
+  "stars": 396712,
+  "forks": 83276,
+  "open_issues": 6378,
+  "open_pulls": 3592,
+  "watchers": 1683
+ },
+ "stars_delta": 144,
+ "counts": {
+  "changes": 1676,
+  "bots": 0,
+  "service": 170,
+  "kept": 412,
+  "over_budget": 1094,
+  "authors": 140,
+  "releases": 4,
+  "by_category": {
+   "feat": 158,
+   "perf": 46,
+   "fix": 1225,
+   "other": 6,
+   "refactor": 71
+  }
+ },
+ "analyzed_at": "2026-12-24T13:39:41.781027Z"
+}

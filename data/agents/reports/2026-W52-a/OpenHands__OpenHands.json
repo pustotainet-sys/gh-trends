@@ -1,0 +1,132 @@
+{
+ "repo": "OpenHands/OpenHands",
+ "period": {
+  "label": "2026-W52-a",
+  "start": "2026-12-21T00:00:00Z",
+  "end": "2026-12-24T12:00:00Z"
+ },
+ "summary": "Основной фокус периода был направлен на развитие карточек метрик (Factory metric cards) в Canvas, включая графики временных рядов, таблицы и соотношения. Также добавлена возможность очереди сообщений в браузере до завершения текущей работы агента.",
+ "features": [
+  {
+   "title": "Поддержка карточек метрик с таблицами, временными рядами и соотношениями (Ratio cards) в Canvas",
+   "refs": [
+    {
+     "ref": "v1.58.0",
+     "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0"
+    },
+    {
+     "ref": "v1.60.0",
+     "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.60.0"
+    },
+    {
+     "ref": "#20920",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20920"
+    },
+    {
+     "ref": "#20911",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20911"
+    },
+    {
+     "ref": "#21008",
+     "url": "https://github.com/OpenHands/OpenHands/pull/21008"
+    }
+   ]
+  },
+  {
+   "title": "Возможность многократного размещения одной карточки метрики с индивидуальными настройками для каждого экземпляра",
+   "refs": [
+    {
+     "ref": "v1.59.0",
+     "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.59.0"
+    },
+    {
+     "ref": "#20944",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20944"
+    },
+    {
+     "ref": "#21009",
+     "url": "https://github.com/OpenHands/OpenHands/pull/21009"
+    },
+    {
+     "ref": "#21018",
+     "url": "https://github.com/OpenHands/OpenHands/pull/21018"
+    }
+   ]
+  },
+  {
+   "title": "Очередь сообщений в браузере, удерживающая отправку до завершения шага агента",
+   "refs": [
+    {
+     "ref": "v1.59.0",
+     "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.59.0"
+    },
+    {
+     "ref": "#20755",
+     "url": "https://github.com/OpenHands/OpenHands/pull/20755"
+    }
+   ]
+  },
+  {
+   "title": "Набор образцов карточек (sample cards) и группировка панели выбора карточек",
+   "refs": [
+    {
+     "ref": "v1.60.0",
+     "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.60.0"
+    },
+    {
+     "ref": "#21041",
+     "url": "https://github.com/OpenHands/OpenHands/pull/21041"
+    },
+    {
+     "ref": "#21035",
+     "url": "https://github.com/OpenHands/OpenHands/pull/21035"
+    },
+    {
+     "ref": "#21036",
+     "url": "https://github.com/OpenHands/OpenHands/pull/21036"
+    },
+    {
+     "ref": "#21037",
+     "url": "https://github.com/OpenHands/OpenHands/pull/21037"
+    }
+   ]
+  },
+  {
+   "title": "Режим All Hands Mode для продолжения диалогов от имени сервисного аккаунта",
+   "refs": [
+    {
+     "ref": "v1.58.0",
+     "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "развитие карточек метрик Canvas",
+  "управление чатом и очередью сообщений",
+  "поддержка сервисных аккаунтов"
+ ],
+ "metrics": {
+  "stars": 96265,
+  "forks": 12960,
+  "open_issues": 772,
+  "open_pulls": 729,
+  "watchers": 507
+ },
+ "stars_delta": 260,
+ "counts": {
+  "changes": 42,
+  "bots": 12,
+  "service": 9,
+  "kept": 21,
+  "over_budget": 0,
+  "authors": 7,
+  "releases": 3,
+  "by_category": {
+   "feat": 11,
+   "fix": 10
+  }
+ },
+ "analyzed_at": "2026-12-24T13:39:41.781027Z"
+}
