@@ -1,0 +1,31 @@
+{
+ "repo": "google-gemini/gemini-cli",
+ "period": {
+  "label": "2026-W52-b",
+  "start": "2026-12-24T12:00:00Z",
+  "end": "2026-12-28T00:00:00Z"
+ },
+ "summary": "Заметной активности за период нет.",
+ "features": [],
+ "breaking": [],
+ "themes_of_work": [],
+ "metrics": {
+  "stars": 110347,
+  "forks": 15245,
+  "open_issues": 574,
+  "open_pulls": 345,
+  "watchers": 582
+ },
+ "stars_delta": 124,
+ "counts": {
+  "changes": 0,
+  "bots": 0,
+  "service": 0,
+  "kept": 0,
+  "over_budget": 0,
+  "authors": 0,
+  "releases": 0,
+  "by_category": {}
+ },
+ "analyzed_at": "2026-12-28T16:06:57.792158Z"
+}
