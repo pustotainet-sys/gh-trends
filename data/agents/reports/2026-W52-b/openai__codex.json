@@ -1,0 +1,163 @@
+{
+ "repo": "openai/codex",
+ "period": {
+  "label": "2026-W52-b",
+  "start": "2026-12-24T12:00:00Z",
+  "end": "2026-12-28T00:00:00Z"
+ },
+ "summary": "Период был полностью посвящён внутренним доработкам и расширению возможностей TypeScript и Python SDK. В библиотеках появились функции управления тредами, чекпоинты файлов, оценка расхода токенов и хостинг MCP-серверов. Также улучшена работа со структурированным выводом и отслеживанием активности субагентов.",
+ "features": [
+  {
+   "title": "Добавление очереди контекста Thread.queueContext() в TypeScript SDK",
+   "refs": [
+    {
+     "ref": "#71015",
+     "url": "https://github.com/openai/codex/pull/71015"
+    },
+    {
+     "ref": "#71037",
+     "url": "https://github.com/openai/codex/pull/71037"
+    }
+   ]
+  },
+  {
+   "title": "Экспериментальное подтверждение инструментов и конкурентность функций в TypeScript SDK",
+   "refs": [
+    {
+     "ref": "#71058",
+     "url": "https://github.com/openai/codex/pull/71058"
+    },
+    {
+     "ref": "#71059",
+     "url": "https://github.com/openai/codex/pull/71059"
+    }
+   ]
+  },
+  {
+   "title": "Изолированные динамические задачи и именованные роли субагентов в SDK",
+   "refs": [
+    {
+     "ref": "#71038",
+     "url": "https://github.com/openai/codex/pull/71038"
+    },
+    {
+     "ref": "#71089",
+     "url": "https://github.com/openai/codex/pull/71089"
+    },
+    {
+     "ref": "#71111",
+     "url": "https://github.com/openai/codex/pull/71111"
+    }
+   ]
+  },
+  {
+   "title": "Чекпоинты файлов, тегирование и архивация/восстановление тредов",
+   "refs": [
+    {
+     "ref": "#71113",
+     "url": "https://github.com/openai/codex/pull/71113"
+    },
+    {
+     "ref": "#71114",
+     "url": "https://github.com/openai/codex/pull/71114"
+    },
+    {
+     "ref": "#71123",
+     "url": "https://github.com/openai/codex/pull/71123"
+    },
+    {
+     "ref": "#71227",
+     "url": "https://github.com/openai/codex/pull/71227"
+    }
+   ]
+  },
+  {
+   "title": "Внутрипроцессный хостинг и управление MCP-серверами в SDK",
+   "refs": [
+    {
+     "ref": "#71107",
+     "url": "https://github.com/openai/codex/pull/71107"
+    },
+    {
+     "ref": "#71115",
+     "url": "https://github.com/openai/codex/pull/71115"
+    },
+    {
+     "ref": "#71125",
+     "url": "https://github.com/openai/codex/pull/71125"
+    }
+   ]
+  },
+  {
+   "title": "Оценка стоимости и расхода токенов за ход по моделям",
+   "refs": [
+    {
+     "ref": "#71099",
+     "url": "https://github.com/openai/codex/pull/71099"
+    },
+    {
+     "ref": "#71116",
+     "url": "https://github.com/openai/codex/pull/71116"
+    }
+   ]
+  },
+  {
+   "title": "Типизированный структурированный вывод с функцией автоматического локального исправления",
+   "refs": [
+    {
+     "ref": "#71117",
+     "url": "https://github.com/openai/codex/pull/71117"
+    },
+    {
+     "ref": "#71131",
+     "url": "https://github.com/openai/codex/pull/71131"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка хуков PreToolUse и пользовательских транспортов/лаунчеров в SDK",
+   "refs": [
+    {
+     "ref": "#71103",
+     "url": "https://github.com/openai/codex/pull/71103"
+    },
+    {
+     "ref": "#71104",
+     "url": "https://github.com/openai/codex/pull/71104"
+    },
+    {
+     "ref": "#71105",
+     "url": "https://github.com/openai/codex/pull/71105"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Развитие TypeScript и Python SDK",
+  "Интеграция и контроль MCP-серверов",
+  "Управление состоянием и сессиями тредов",
+  "Оценка расхода токенов и обработка ошибок"
+ ],
+ "metrics": {
+  "stars": 140408,
+  "forks": 22231,
+  "open_issues": 31267,
+  "open_pulls": 157,
+  "watchers": 675
+ },
+ "stars_delta": 531,
+ "counts": {
+  "changes": 132,
+  "bots": 0,
+  "service": 0,
+  "kept": 132,
+  "over_budget": 0,
+  "authors": 1,
+  "releases": 0,
+  "by_category": {
+   "other": 132
+  }
+ },
+ "analyzed_at": "2026-12-30T13:57:30.342013Z"
+}

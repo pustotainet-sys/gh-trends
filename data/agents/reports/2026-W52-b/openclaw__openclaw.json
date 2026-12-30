@@ -1,0 +1,182 @@
+{
+ "repo": "openclaw/openclaw",
+ "period": {
+  "label": "2026-W52-b",
+  "start": "2026-12-24T12:00:00Z",
+  "end": "2026-12-28T00:00:00Z"
+ },
+ "summary": "Выпущены два релиза (v2026.12.20 и v2026.12.21) с огромным количеством исправлений и оптимизацией производительности PostgreSQL и SQLite. Для пользователей обновлён интерфейс на iOS и в TUI, добавлены умные напоминания в чатах, прослушивание аудиофайлов и улучшенное отображение статусов в Telegram. Основная масса изменений направлена на снижение нагрузки на CPU и оперативную память.",
+ "features": [
+  {
+   "title": "Добавление режима чтения экрана (screen reader mode) в TUI",
+   "refs": [
+    {
+     "ref": "#185921",
+     "url": "https://github.com/openclaw/openclaw/pull/185921"
+    }
+   ]
+  },
+  {
+   "title": "Кнопка отмены и отображение статуса сообщений в очереди/запуске в Telegram",
+   "refs": [
+    {
+     "ref": "#232337",
+     "url": "https://github.com/openclaw/openclaw/pull/232337"
+    },
+    {
+     "ref": "#232910",
+     "url": "https://github.com/openclaw/openclaw/pull/232910"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка прослушивания агентами локальных аудиофайлов WAV и MP3",
+   "refs": [
+    {
+     "ref": "#230585",
+     "url": "https://github.com/openclaw/openclaw/pull/230585"
+    }
+   ]
+  },
+  {
+   "title": "Автоматические напоминания и обновление планов при упоминании дат и цен в чате",
+   "refs": [
+    {
+     "ref": "#232209",
+     "url": "https://github.com/openclaw/openclaw/pull/232209"
+    },
+    {
+     "ref": "#232294",
+     "url": "https://github.com/openclaw/openclaw/pull/232294"
+    }
+   ]
+  },
+  {
+   "title": "Поиск по архивированным чатам и быстрая передача результатов в Knowledge",
+   "refs": [
+    {
+     "ref": "#233563",
+     "url": "https://github.com/openclaw/openclaw/pull/233563"
+    },
+    {
+     "ref": "#233587",
+     "url": "https://github.com/openclaw/openclaw/pull/233587"
+    }
+   ]
+  },
+  {
+   "title": "Передача OpenTelemetry контекста в HTTP MCP серверы и запросы PostgreSQL",
+   "refs": [
+    {
+     "ref": "#231575",
+     "url": "https://github.com/openclaw/openclaw/pull/231575"
+    },
+    {
+     "ref": "#231786",
+     "url": "https://github.com/openclaw/openclaw/pull/231786"
+    },
+    {
+     "ref": "#231800",
+     "url": "https://github.com/openclaw/openclaw/pull/231800"
+    }
+   ]
+  },
+  {
+   "title": "Запуск проверенных нативных скиллов в песочнице (autoreview)",
+   "refs": [
+    {
+     "ref": "#232147",
+     "url": "https://github.com/openclaw/openclaw/pull/232147"
+    }
+   ]
+  },
+  {
+   "title": "Просмотр кода/JSON в листах, перетаскивание скриншотов и виджеты на iOS",
+   "refs": [
+    {
+     "ref": "#220172",
+     "url": "https://github.com/openclaw/openclaw/pull/220172"
+    },
+    {
+     "ref": "#220239",
+     "url": "https://github.com/openclaw/openclaw/pull/220239"
+    },
+    {
+     "ref": "#233651",
+     "url": "https://github.com/openclaw/openclaw/pull/233651"
+    },
+    {
+     "ref": "#233965",
+     "url": "https://github.com/openclaw/openclaw/pull/233965"
+    },
+    {
+     "ref": "#234133",
+     "url": "https://github.com/openclaw/openclaw/pull/234133"
+    }
+   ]
+  },
+  {
+   "title": "Приглашения по ссылке и единый Inbox в функционале Reef",
+   "refs": [
+    {
+     "ref": "#230902",
+     "url": "https://github.com/openclaw/openclaw/pull/230902"
+    }
+   ]
+  },
+  {
+   "title": "Счётчик непрочитанных сессий на иконке Dock в macOS",
+   "refs": [
+    {
+     "ref": "#224374",
+     "url": "https://github.com/openclaw/openclaw/pull/224374"
+    }
+   ]
+  },
+  {
+   "title": "Принудительное завершение зависших сессий и детализация MCP-трассировки",
+   "refs": [
+    {
+     "ref": "#233578",
+     "url": "https://github.com/openclaw/openclaw/pull/233578"
+    },
+    {
+     "ref": "#233588",
+     "url": "https://github.com/openclaw/openclaw/pull/233588"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "Оптимизация PostgreSQL, SQLite и памяти",
+  "Улучшение клиенто-ориентированного UI (iOS, TUI, Web)",
+  "Расширение интеграций (Telegram, OpenTelemetry, MCP)",
+  "Стабилизация работы агентов и подсистемы сессий"
+ ],
+ "metrics": {
+  "stars": 396972,
+  "forks": 83306,
+  "open_issues": 6464,
+  "open_pulls": 3764,
+  "watchers": 1686
+ },
+ "stars_delta": 260,
+ "counts": {
+  "changes": 1139,
+  "bots": 4,
+  "service": 107,
+  "kept": 420,
+  "over_budget": 608,
+  "authors": 98,
+  "releases": 2,
+  "by_category": {
+   "feat": 116,
+   "perf": 24,
+   "fix": 850,
+   "other": 4,
+   "refactor": 34
+  }
+ },
+ "analyzed_at": "2026-12-30T13:57:30.342013Z"
+}

@@ -1,0 +1,216 @@
+{
+ "repo": "Significant-Gravitas/AutoGPT",
+ "period": {
+  "label": "2026-W52-b",
+  "start": "2026-12-24T12:00:00Z",
+  "end": "2026-12-28T00:00:00Z"
+ },
+ "summary": "Основной фокус был направлен на создание и развитие командных экспертов (Team Experts), их автономных рутин, подключений и бюджетов. Также добавлены многочисленные интеграционные блоки для бизнес-сервисов (Xero, Outlook, Jobber, Gusto, Square, Deputy, Clover), улучшен онбординг с мобильных устройств и оптимизировано потребление памяти воркером.",
+ "features": [
+  {
+   "title": "Поддержка командных экспертов, их общего доступа к подключениям и автономным рутинам",
+   "refs": [
+    {
+     "ref": "#18499",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18499"
+    },
+    {
+     "ref": "#18512",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18512"
+    },
+    {
+     "ref": "#18529",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18529"
+    },
+    {
+     "ref": "#18574",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18574"
+    },
+    {
+     "ref": "#18760",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18760"
+    },
+    {
+     "ref": "#18773",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18773"
+    },
+    {
+     "ref": "#18774",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18774"
+    }
+   ]
+  },
+  {
+   "title": "Новые блоки интеграций с Xero, Outlook, Jobber, Gusto, Square, Deputy и Clover",
+   "refs": [
+    {
+     "ref": "#18562",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18562"
+    },
+    {
+     "ref": "#18582",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18582"
+    },
+    {
+     "ref": "#18560",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18560"
+    },
+    {
+     "ref": "#18561",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18561"
+    },
+    {
+     "ref": "#18580",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18580"
+    },
+    {
+     "ref": "#18728",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18728"
+    },
+    {
+     "ref": "#18730",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18730"
+    }
+   ]
+  },
+  {
+   "title": "Добавление моделей Tencent Hy4.1 Flash и Kimi K3.2 Flash в каталог LLM",
+   "refs": [
+    {
+     "ref": "#18578",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18578"
+    },
+    {
+     "ref": "#18682",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18682"
+    }
+   ]
+  },
+  {
+   "title": "Перевод AutoGPT Classic на модели Claude 5 и замена `autogpt serve` на `autogpt acp` для интеграции с редакторами",
+   "refs": [
+    {
+     "ref": "#18611",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18611"
+    },
+    {
+     "ref": "#18752",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18752"
+    }
+   ]
+  },
+  {
+   "title": "Просмотр расходов за неделю и редактирование бюджета эксперта прямо в меню карточки команды",
+   "refs": [
+    {
+     "ref": "#18343",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18343"
+    }
+   ]
+  },
+  {
+   "title": "Ограничение команд по нагрузке на процессор и поддержка очереди исполнения в локальном клиенте",
+   "refs": [
+    {
+     "ref": "#18363",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18363"
+    }
+   ]
+  },
+  {
+   "title": "Выделенный эндпоинт для генерации эмбеддингов в поиске",
+   "refs": [
+    {
+     "ref": "#18389",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18389"
+    }
+   ]
+  },
+  {
+   "title": "Информирование пользователя о причинах сбоев памяти и вывод её состояния в диагностику",
+   "refs": [
+    {
+     "ref": "#18366",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18366"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка нескольких локальных папок в рамках одного разговора",
+   "refs": [
+    {
+     "ref": "#18354",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18354"
+    }
+   ]
+  },
+  {
+   "title": "Автоматический поиск и использование инструментов за gateway MCP-серверами",
+   "refs": [
+    {
+     "ref": "#18737",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18737"
+    }
+   ]
+  },
+  {
+   "title": "Настройка запрета для организаций на использование ПК и экранов участников",
+   "refs": [
+    {
+     "ref": "#18739",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18739"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка проверки владения и авторизации MCP для сервисов Antigravity и Muse",
+   "refs": [
+    {
+     "ref": "#18601",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18601"
+    },
+    {
+     "ref": "#18603",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18603"
+    },
+    {
+     "ref": "#18604",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18604"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "поддержка командных экспертов и их рутин",
+  "расширение библиотеки интеграционных блоков",
+  "оптимизация использования памяти воркером",
+  "улучшение работы с MCP-серверами",
+  "обновление AutoGPT Classic"
+ ],
+ "metrics": {
+  "stars": 188794,
+  "forks": 45749,
+  "open_issues": 287,
+  "open_pulls": 483,
+  "watchers": 1517
+ },
+ "stars_delta": 89,
+ "counts": {
+  "changes": 203,
+  "bots": 0,
+  "service": 28,
+  "kept": 175,
+  "over_budget": 0,
+  "authors": 36,
+  "releases": 11,
+  "by_category": {
+   "feat": 47,
+   "perf": 5,
+   "fix": 121,
+   "other": 1,
+   "refactor": 1
+  }
+ },
+ "analyzed_at": "2026-12-30T13:57:30.342013Z"
+}

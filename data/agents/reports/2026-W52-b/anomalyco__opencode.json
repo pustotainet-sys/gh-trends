@@ -1,0 +1,157 @@
+{
+ "repo": "anomalyco/opencode",
+ "period": {
+  "label": "2026-W52-b",
+  "start": "2026-12-24T12:00:00Z",
+  "end": "2026-12-28T00:00:00Z"
+ },
+ "summary": "Основные усилия были сосредоточены на исправлении ошибок в Desktop/TUI интерфейсах, Nix-сборках, работе с провайдерами моделей и движке ai-rs. Из новых возможностей появились нормализация идентификаторов Git-проектов, поддержка отмены сообщений с сохранением файлов и включение opencode:// API fetch по умолчанию.",
+ "features": [
+  {
+   "title": "Нормализация идентификаторов Git-проектов и определение удалённых рабочих пространств",
+   "refs": [
+    {
+     "ref": "#75880",
+     "url": "https://github.com/anomalyco/opencode/pull/75880"
+    }
+   ]
+  },
+  {
+   "title": "Автоматический резолвинг x-opencode-project из изменённого Git-репозитория",
+   "refs": [
+    {
+     "ref": "#75878",
+     "url": "https://github.com/anomalyco/opencode/pull/75878"
+    }
+   ]
+  },
+  {
+   "title": "Добавление сортировки и фильтрации по дате в поиск по сессиям",
+   "refs": [
+    {
+     "ref": "#76015",
+     "url": "https://github.com/anomalyco/opencode/pull/76015"
+    }
+   ]
+  },
+  {
+   "title": "Возможность отмены сообщений с сохранением локальных изменений файлов в TUI",
+   "refs": [
+    {
+     "ref": "#76246",
+     "url": "https://github.com/anomalyco/opencode/pull/76246"
+    }
+   ]
+  },
+  {
+   "title": "Включение API fetch через opencode:// по умолчанию для Code Mode",
+   "refs": [
+    {
+     "ref": "#76081",
+     "url": "https://github.com/anomalyco/opencode/pull/76081"
+    },
+    {
+     "ref": "#76688",
+     "url": "https://github.com/anomalyco/opencode/pull/76688"
+    }
+   ]
+  },
+  {
+   "title": "Перенос полей прогресса очередей задач и телеметрии xai-video в ai-rs",
+   "refs": [
+    {
+     "ref": "#76059",
+     "url": "https://github.com/anomalyco/opencode/pull/76059"
+    }
+   ]
+  },
+  {
+   "title": "Оценка стоимости использования моделей и поддержка векторов конформанса в ai-rs",
+   "refs": [
+    {
+     "ref": "#76062",
+     "url": "https://github.com/anomalyco/opencode/pull/76062"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка WebSocket-каналов и компакции контекста для xai-responses в ai-rs",
+   "refs": [
+    {
+     "ref": "#76066",
+     "url": "https://github.com/anomalyco/opencode/pull/76066"
+    }
+   ]
+  },
+  {
+   "title": "Экспериментальное согласование сессий в режиме реального времени в ai-rs",
+   "refs": [
+    {
+     "ref": "#76073",
+     "url": "https://github.com/anomalyco/opencode/pull/76073"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка опций генерации на уровне моделей и параметров запроса Venice в ai-rs",
+   "refs": [
+    {
+     "ref": "#76073",
+     "url": "https://github.com/anomalyco/opencode/pull/76073"
+    }
+   ]
+  },
+  {
+   "title": "Включение согласования HTTP/2 в reqwest-транспорте ai-rs",
+   "refs": [
+    {
+     "ref": "#76494",
+     "url": "https://github.com/anomalyco/opencode/pull/76494"
+    }
+   ]
+  },
+  {
+   "title": "Маркировка Runtime API в каталоге Code Mode и уточнение диагностических подсказок",
+   "refs": [
+    {
+     "ref": "#76531",
+     "url": "https://github.com/anomalyco/opencode/pull/76531"
+    },
+    {
+     "ref": "#76528",
+     "url": "https://github.com/anomalyco/opencode/pull/76528"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "массовое исправление ошибок в Desktop UI и TUI",
+  "развитие и синхронизация движка ai-rs",
+  "улучшение Code Mode и opencode:// API",
+  "поддержка и исправление Nix-пакетов"
+ ],
+ "metrics": {
+  "stars": 237150,
+  "forks": 32870,
+  "open_issues": 2269,
+  "open_pulls": 1436,
+  "watchers": 893
+ },
+ "stars_delta": 1282,
+ "counts": {
+  "changes": 245,
+  "bots": 1,
+  "service": 8,
+  "kept": 236,
+  "over_budget": 0,
+  "authors": 14,
+  "releases": 0,
+  "by_category": {
+   "feat": 16,
+   "fix": 206,
+   "refactor": 14
+  }
+ },
+ "analyzed_at": "2026-12-30T13:57:30.342013Z"
+}

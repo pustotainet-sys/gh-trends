@@ -1,0 +1,183 @@
+{
+ "repo": "deepseek-ai/deepseek-harness",
+ "period": {
+  "label": "2026-W52-b",
+  "start": "2026-12-24T12:00:00Z",
+  "end": "2026-12-28T00:00:00Z"
+ },
+ "summary": "Выпущен первый релиз-кандидат v0.4.0-rc.1 с новыми функциями полнотекстового поиска, вспомогательных моделей и поддержки нескольких папок в рабочих пространствах. Проведена большая работа по оптимизации плавности интерфейса при длинных диалогах и снижению нагрузки на память. Также внесены многочисленные изменения в API агентов, подсистему CUA и сервисы Forge.",
+ "features": [
+  {
+   "title": "Полнотекстовый поиск по сессиям и интеграция с поисковыми инструментами моделей",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Конфигурация вспомогательных моделей под отдельные задачи",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка нескольких локальных папок в рабочем пространстве",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Сохранение режима командного взаимодействия (Team mode) для новых сессий",
+   "refs": [
+    {
+     "ref": "792fc855e",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/792fc855e0c975de7bed4555b9e63cf6e4d40228"
+    },
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Регистрация и удаление программных расширений CUA",
+   "refs": [
+    {
+     "ref": "497f60874",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/497f608746a2a94e1afe70cf3d68c52b70ae9cf7"
+    }
+   ]
+  },
+  {
+   "title": "Маршрутизация файловых операций по hostId в WorkspaceLocation",
+   "refs": [
+    {
+     "ref": "7e69215dc",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/7e69215dc274e05322ce466dbaf6fdd99f25f18a"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка перетаскивания (drag-and-drop) фоновых вкладок и боковой панели",
+   "refs": [
+    {
+     "ref": "c2d85abee",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/c2d85abee832f72caeace8141315e16cf90ec2c7"
+    }
+   ]
+  },
+  {
+   "title": "Обновление кандидатов и кастомные иконки цитирования в редакторе сообщений",
+   "refs": [
+    {
+     "ref": "4dbd82bc5",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/4dbd82bc594e55036e60ba1c40eb6bb05bc6863a"
+    }
+   ]
+  },
+  {
+   "title": "Открытие целевых разделов настроек из плагинов",
+   "refs": [
+    {
+     "ref": "5d907b5e0",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/5d907b5e0c87ed2a42359a387553611caeac4ea7"
+    }
+   ]
+  }
+ ],
+ "breaking": [
+  {
+   "title": "Изменён механизм и моменты сжатия контекста: история ответов заменяется контрольной точкой",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Переход PTC на единый режим выполнения scoped-repl и отказ от альтернативных конфигураций",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Переработка интерфейсов создания и запуска агентов через agents.create и AgentFactory.start",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Удаление экспортов agentCarrier и parentAgentOptionsForDelegation в интерфейсах Agent/SubAgent",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Замена события agent/request-error на agent/request-finish при завершении запроса к модели",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  },
+  {
+   "title": "Удаление встроенных инструментов workflow и Ralph",
+   "refs": [
+    {
+     "ref": "dsh-v0.4.0-rc.1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    }
+   ]
+  }
+ ],
+ "themes_of_work": [
+  "Рефакторинг агентного движка и API",
+  "Оптимизация производительности UI и рендеринга",
+  "Расширение возможностей CUA и Workspaces",
+  "Интеграция MCP и плагинов"
+ ],
+ "metrics": {
+  "stars": 301619,
+  "forks": 38019,
+  "open_issues": 0,
+  "open_pulls": 0,
+  "watchers": 1241
+ },
+ "stars_delta": 1919,
+ "counts": {
+  "changes": 70,
+  "bots": 0,
+  "service": 22,
+  "kept": 48,
+  "over_budget": 0,
+  "authors": 13,
+  "releases": 1,
+  "by_category": {
+   "feat": 12,
+   "perf": 13,
+   "fix": 13,
+   "other": 3,
+   "refactor": 7
+  }
+ },
+ "analyzed_at": "2026-12-30T13:57:30.342013Z"
+}

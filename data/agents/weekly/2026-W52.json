@@ -1,0 +1,152 @@
+{
+ "week": "2026-W52",
+ "start": "2026-12-21T00:00:00Z",
+ "end": "2026-12-28T00:00:00Z",
+ "summary": "На неделе 2026-W52 ключевыми направлениями развития open-source агентных систем стали интеграция новейших моделей семейства Claude 5.6 и Kimi K3.2, расширение экосистемы MCP-серверов и внедрение возможностей работы с видео в реальном времени и мультимедиа. Проекты также активно оптимизировали механизмы фонового сжатия контекста, повышали производительность баз данных и внедряли функции доступности, такие как режимы чтения с экрана в TUI. Кроме того, заметно выросло внимание к командным рабочим пространствам и автономным агентам-экспертам.",
+ "trends": [
+  {
+   "title": "Интеграция новейших языковых моделей (Claude 5.6 и Kimi K3.2)",
+   "description": "Разработчики активно внедряют поддержку свежих флагманских моделей, в частности Claude Opus 5.6 и Sonnet 5.6, а также высокопроизводительных Kimi K3.2 Flash и Meta Muse. Модели интегрируются как в качестве базовых ассистентов по умолчанию, так и в рамках обновлённых адаптеров провайдеров.",
+   "repos": [
+    "NousResearch/hermes-agent",
+    "Significant-Gravitas/AutoGPT",
+    "openclaw/openclaw",
+    "deepseek-ai/deepseek-harness"
+   ],
+   "continues": true
+  },
+  {
+   "title": "Расширение инфраструктуры и встроенная поддержка MCP",
+   "description": "Проекты продолжают углублять интеграцию с протоколом MCP. Это проявляется через добавление десятков новых сервисов в hosted-каталоги, поддержку внутрипроцессного хостинга MCP в SDK и сквозную передачу OpenTelemetry-контекста в MCP-запросы.",
+   "repos": [
+    "Significant-Gravitas/AutoGPT",
+    "openai/codex",
+    "openclaw/openclaw"
+   ],
+   "continues": true
+  },
+  {
+   "title": "Интеграция видеопотоков и расширенная обработка мультимедиа",
+   "description": "Агентные системы выходят за рамки текстового интерфейса: добавляются функции генерации и редактирования видео, передача видеопотока с камеры во время звонков на мобильных устройствах и прослушивание аудиофайлов напрямую моделью.",
+   "repos": [
+    "NousResearch/hermes-agent",
+    "openclaw/openclaw",
+    "anomalyco/opencode"
+   ],
+   "continues": false
+  },
+  {
+   "title": "Оптимизация и фоновая компакция контекста",
+   "description": "Системы внедряют фоновое сжатие длинных диалогов без паузы для пользователя, гибкие правила сохранения контрольных точек и прозрачное объяснение причин промахов промпт-кэша.",
+   "repos": [
+    "NousResearch/hermes-agent",
+    "deepseek-ai/deepseek-harness",
+    "anomalyco/opencode"
+   ],
+   "continues": false
+  },
+  {
+   "title": "Развитие режимов доступности в терминальных интерфейсах",
+   "description": "В интерфейсах командной строки (TUI) появляется встроенная поддержка чтения с экрана (Screen-reader mode), автодополнение эмодзи и звуковое сопровождение статусов рассуждения и завершения задач.",
+   "repos": [
+    "anomalyco/opencode",
+    "openclaw/openclaw"
+   ],
+   "continues": false
+  }
+ ],
+ "notable": [
+  {
+   "repo": "NousResearch/hermes-agent",
+   "title": "Релиз v1.1.0 с Hermes Plugin SDK и генерацией видео",
+   "why": "Обновление открывает разработку плагинов на Python с офлайн-тестированием и добавляет генерацию видео на моделях Seedance 2.6 и Muse Video 2."
+  },
+  {
+   "repo": "deepseek-ai/deepseek-harness",
+   "title": "Первый релиз-кандидат v0.4.0-rc.1 и breaking-изменения контекста",
+   "why": "Версия приносит полнотекстовый поиск по сессиям и мульти-папочные пространства, но существенно меняет контракты создания агентов и контрольные точки сжатия истории."
+  },
+  {
+   "repo": "openai/codex",
+   "title": "Релиз v0.180.0 и управление MCP-серверами из SDK",
+   "why": "Пользователи получили навигацию по файлам в TUI, параметр уровня рассуждений --effort и возможность хостить MCP-серверы прямо внутри SDK."
+  },
+  {
+   "repo": "openclaw/openclaw",
+   "title": "Релизы v2026.12.20/21 и удалённый доступ OpenClaw ID v2",
+   "why": "Масштабная оптимизация баз данных PostgreSQL/SQLite снизила нагрузку на CPU/RAM, а новая система удалённого доступа добавила интеграцию с Tailscale, 1Password и Cloudflare Access."
+  },
+  {
+   "repo": "OpenHands/OpenHands",
+   "title": "Карточки метрик (Factory metric cards) в Canvas",
+   "why": "Изменение позволяет выводить динамические графики временных рядов, таблицы и соотношения напрямую в интерактивном Canvas."
+  }
+ ],
+ "repos": [
+  {
+   "repo": "openclaw/openclaw",
+   "stars": 396972,
+   "stars_delta": 404,
+   "changes": 2815,
+   "releases": 6,
+   "authors": 140
+  },
+  {
+   "repo": "anomalyco/opencode",
+   "stars": 237150,
+   "stars_delta": 2165,
+   "changes": 1044,
+   "releases": 1,
+   "authors": 20
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "stars": 276881,
+   "stars_delta": 1792,
+   "changes": 709,
+   "releases": 2,
+   "authors": 20
+  },
+  {
+   "repo": "deepseek-ai/deepseek-harness",
+   "stars": 301619,
+   "stars_delta": 3389,
+   "changes": 353,
+   "releases": 2,
+   "authors": 22
+  },
+  {
+   "repo": "Significant-Gravitas/AutoGPT",
+   "stars": 188794,
+   "stars_delta": 132,
+   "changes": 311,
+   "releases": 22,
+   "authors": 36
+  },
+  {
+   "repo": "openai/codex",
+   "stars": 140408,
+   "stars_delta": 922,
+   "changes": 287,
+   "releases": 1,
+   "authors": 1
+  },
+  {
+   "repo": "OpenHands/OpenHands",
+   "stars": 96588,
+   "stars_delta": 583,
+   "changes": 59,
+   "releases": 3,
+   "authors": 7
+  },
+  {
+   "repo": "google-gemini/gemini-cli",
+   "stars": 110347,
+   "stars_delta": 195,
+   "changes": 3,
+   "releases": 0,
+   "authors": 3
+  }
+ ],
+ "generated_at": "2026-12-30T13:57:30.342013Z"
+}

@@ -1,0 +1,160 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "period": {
+  "label": "2026-W52-b",
+  "start": "2026-12-24T12:00:00Z",
+  "end": "2026-12-28T00:00:00Z"
+ },
+ "summary": "Период был сфокусирован на массовой оптимизации производительности (база данных state.db, компакция контекста и UI в Desktop) и исправлении ошибок (включая авторизацию в мобильных приложениях). Для пользователей расширены возможности работы с видео- и аудиофайлами, улучшен интерфейс Desktop HUD и добавлено автоматическое предложение повтора задач по расписанию.",
+ "features": [
+  {
+   "title": "Передача оригинальных видеофайлов с аудио вместо кадров для поддерживающих моделей",
+   "refs": [
+    {
+     "ref": "#175750",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/175750"
+    }
+   ]
+  },
+  {
+   "title": "Сохранение прикреплённых видео- и аудиофайлов в последующих вопросах диалога",
+   "refs": [
+    {
+     "ref": "#175783",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/175783"
+    }
+   ]
+  },
+  {
+   "title": "Объяснение причин промахов промпт-кэша в /context и индикаторе Desktop",
+   "refs": [
+    {
+     "ref": "#170220",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/170220"
+    }
+   ]
+  },
+  {
+   "title": "Фоновая распаковка обновлений Linux AppImage до перезапуска приложения",
+   "refs": [
+    {
+     "ref": "#175952",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/175952"
+    }
+   ]
+  },
+  {
+   "title": "Новые команды браузера для получения элементов страницы по ссылкам и взаимодействия с ними",
+   "refs": [
+    {
+     "ref": "#175792",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/175792"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое предложение повторить завершённую задачу по расписанию",
+   "refs": [
+    {
+     "ref": "#176049",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/176049"
+    }
+   ]
+  },
+  {
+   "title": "Единый блок доведения задач до конца для самостоятельного исправления багов моделью",
+   "refs": [
+    {
+     "ref": "#175144",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/175144"
+    }
+   ]
+  },
+  {
+   "title": "Передача обновлений из сохранённой памяти в уже открытые чаты",
+   "refs": [
+    {
+     "ref": "#176405",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/176405"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое переключение на резервную модель при превышении лимитов плана Nous",
+   "refs": [
+    {
+     "ref": "#176573",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/176573"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическое информирование агента об аппаратных характеристиках и назначении машин",
+   "refs": [
+    {
+     "ref": "#176893",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/176893"
+    }
+   ]
+  },
+  {
+   "title": "Прямой доступ к Computer Use и мгновенное переключение вкладок Chrome из Desktop HUD",
+   "refs": [
+    {
+     "ref": "#177329",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/177329"
+    },
+    {
+     "ref": "#177346",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/177346"
+    }
+   ]
+  },
+  {
+   "title": "Вход в Desktop по токену сессии и обновлённый интерфейс просмотра изменений памяти",
+   "refs": [
+    {
+     "ref": "#177452",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/177452"
+    },
+    {
+     "ref": "#176096",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/176096"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "оптимизация производительности Desktop и gateway",
+  "рефакторинг и стабилизация компакции контекста",
+  "улучшение работы с мультимедиа",
+  "исправление авторизации и синхронизации сессий",
+  "развитие Desktop HUD и браузерных инструментов"
+ ],
+ "metrics": {
+  "stars": 276881,
+  "forks": 63654,
+  "open_issues": 22825,
+  "open_pulls": 36172,
+  "watchers": 1042
+ },
+ "stars_delta": 997,
+ "counts": {
+  "changes": 342,
+  "bots": 0,
+  "service": 9,
+  "kept": 333,
+  "over_budget": 0,
+  "authors": 15,
+  "releases": 1,
+  "by_category": {
+   "feat": 19,
+   "perf": 85,
+   "fix": 116,
+   "other": 95,
+   "refactor": 18
+  }
+ },
+ "analyzed_at": "2026-12-30T13:57:30.342013Z"
+}
