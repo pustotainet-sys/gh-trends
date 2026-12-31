@@ -1,0 +1,31 @@
+{
+ "repo": "OpenHands/OpenHands",
+ "period": {
+  "label": "2026-W53-a",
+  "start": "2026-12-28T00:00:00Z",
+  "end": "2026-12-31T12:00:00Z"
+ },
+ "summary": "Заметной активности за период нет.",
+ "features": [],
+ "breaking": [],
+ "themes_of_work": [],
+ "metrics": {
+  "stars": 96765,
+  "forks": 13055,
+  "open_issues": 814,
+  "open_pulls": 752,
+  "watchers": 506
+ },
+ "stars_delta": 177,
+ "counts": {
+  "changes": 3,
+  "bots": 3,
+  "service": 0,
+  "kept": 0,
+  "over_budget": 0,
+  "authors": 0,
+  "releases": 0,
+  "by_category": {}
+ },
+ "analyzed_at": "2026-12-31T14:15:44.497397Z"
+}
