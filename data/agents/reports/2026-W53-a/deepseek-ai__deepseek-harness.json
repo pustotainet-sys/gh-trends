@@ -1,0 +1,182 @@
+{
+ "repo": "deepseek-ai/deepseek-harness",
+ "period": {
+  "label": "2026-W53-a",
+  "start": "2026-12-28T00:00:00Z",
+  "end": "2026-12-31T12:00:00Z"
+ },
+ "summary": "Основной фокус периода был направлен на реализацию и отладку режима автоматической проверки разрешений (Auto permission mode / Auto mode), который анализирует риски вызовов инструментов на основе всего транскрипта сессии. Также представлены обновленные пресеты агентов (Agent Mode вынесен на первый план, Chat и Code установлены по умолчанию), улучшена работа с правами файлов POSIX и подготовлен кандидат в релиз v0.4.0-rc.2.",
+ "features": [
+  {
+   "title": "Режим автоматического рецензирования вызовов инструментов (Auto mode) с оценкой рисков по транскрипту",
+   "refs": [
+    {
+     "ref": "00ffb308d",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/00ffb308dbac8a3b8a9c8d45b4c8ae7ceb4ef4d6"
+    },
+    {
+     "ref": "f4ea9913e",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/f4ea9913e212c057194e5a677316274ef516c893"
+    },
+    {
+     "ref": "41334621b",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/41334621b0daf65a0bf79b2003dd87d503ac0a6e"
+    },
+    {
+     "ref": "21cfebf34",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/21cfebf34bb5f3063e2b1f419290a345cd70f2b0"
+    },
+    {
+     "ref": "e23e5b2d9",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/e23e5b2d97c634afdf9eb7c62c1ea21d1fda34cd"
+    }
+   ]
+  },
+  {
+   "title": "Строгие правила оценки рисков при использовании моделей DeepSeek в роли рецензента",
+   "refs": [
+    {
+     "ref": "09b441a3a",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/09b441a3a7766b68b8e8598e996f892f3b2ecf09"
+    }
+   ]
+  },
+  {
+   "title": "Окно подтверждения для Auto mode с указанием модели проверки, предупреждениями и расчетом стоимости",
+   "refs": [
+    {
+     "ref": "0da6951e2",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/0da6951e23b0161d918c958cf0c3cd16869af381"
+    },
+    {
+     "ref": "ade08290d",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/ade08290d77712c3b46388af59940eda2775caa9"
+    },
+    {
+     "ref": "8baf1408d",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/8baf1408d6293d13055a00ba29e666758144649d"
+    }
+   ]
+  },
+  {
+   "title": "Обновление пресетов сессий: вынос Agent Mode на первый план, выбор Chat и Code по умолчанию",
+   "refs": [
+    {
+     "ref": "a90ba7923",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/a90ba792364ca7d306da154b4b7648d90d964b7b"
+    },
+    {
+     "ref": "434aa5bdf",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/434aa5bdf521c34140ad59c3c7f46a089e5e51f7"
+    },
+    {
+     "ref": "b0478afa8",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/b0478afa88f19fffd9529053f86b37e86f016c97"
+    }
+   ]
+  },
+  {
+   "title": "Подключение инструментов Computer Use к пресетам агентов",
+   "refs": [
+    {
+     "ref": "3563c0d4a",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/3563c0d4a61cb6b90ed75d4123c45442f9d87df6"
+    },
+    {
+     "ref": "d7b57dab8",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/d7b57dab8364ca1c76a327034002cb211e438530"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка создания файлов со всеми 9 битами разрешений POSIX и использование прав 0644 по умолчанию",
+   "refs": [
+    {
+     "ref": "7f1151ca2",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/7f1151ca29b79d68329bb0fd1dc09fd9b08d0095"
+    },
+    {
+     "ref": "dsh-v0.4.0-rc.2",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка моделей Claude Opus 5.6 и Sonnet 5.6 через обновление runtime pi-ai до 1.12.0",
+   "refs": [
+    {
+     "ref": "0dd447aa1",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/0dd447aa1a6b39382a7985260cb7d28db2905f03"
+    }
+   ]
+  },
+  {
+   "title": "Группировка и выбор моделей субагентов по провайдерам",
+   "refs": [
+    {
+     "ref": "5d102eefc",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/5d102eefcabd5fa3e2aac9f63ea7fcde35fc219d"
+    }
+   ]
+  },
+  {
+   "title": "Маршрутизация предпросмотра и поблочного чтения документов Office по hostId",
+   "refs": [
+    {
+     "ref": "911457390",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/911457390f56e88f761345d19d43ef6d52fd37c8"
+    }
+   ]
+  }
+ ],
+ "breaking": [
+  {
+   "title": "Изменение сигнатуры записи файлов: требуется явное указание режима создания (creation mode)",
+   "refs": [
+    {
+     "ref": "c7079c14b",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/c7079c14be90ecbfa7f897e5489820e78b0d7243"
+    }
+   ]
+  },
+  {
+   "title": "Разделение проекций inbox и admitting с объединением клиентских идентификаторов",
+   "refs": [
+    {
+     "ref": "3bf1c0fb0",
+     "url": "https://github.com/deepseek-ai/deepseek-harness/commit/3bf1c0fb0b0bd45112b48026c97da9101ec1ed87"
+    }
+   ]
+  }
+ ],
+ "themes_of_work": [
+  "автоматическая проверка разрешений (Auto permission mode)",
+  "обновление пресетов агентов и UI сессий",
+  "безопасность sandbox и права доступа POSIX",
+  "интеграция моделей и обновление pi-ai runtime"
+ ],
+ "metrics": {
+  "stars": 303274,
+  "forks": 38235,
+  "open_issues": 0,
+  "open_pulls": 0,
+  "watchers": 1247
+ },
+ "stars_delta": 1655,
+ "counts": {
+  "changes": 209,
+  "bots": 0,
+  "service": 71,
+  "kept": 138,
+  "over_budget": 0,
+  "authors": 18,
+  "releases": 1,
+  "by_category": {
+   "feat": 35,
+   "fix": 74,
+   "other": 5,
+   "refactor": 24
+  }
+ },
+ "analyzed_at": "2027-01-01T14:47:27.665362Z"
+}

@@ -1,0 +1,188 @@
+{
+ "repo": "openclaw/openclaw",
+ "period": {
+  "label": "2026-W53-a",
+  "start": "2026-12-28T00:00:00Z",
+  "end": "2026-12-31T12:00:00Z"
+ },
+ "summary": "За период выпущено несколько релизов (включая v2026.12.22 и LTS-версию v2026.11.35), добавивших поддержку моделей Claude Opus 5.6 и Sonnet 5.6. Расширены функциональные возможности: появилась авторизация на SSH-серверах, предпросмотр 3D CAD/KiCad файлов, запуск Node-скиллов в sandbox и обновленный мобильный клиент для iOS. Также проведена масштабная оптимизация производительности рендеринга и работы с памятью.",
+ "features": [
+  {
+   "title": "Вход на сохраненные SSH-серверы по паролю или закрытому ключу",
+   "refs": [
+    {
+     "ref": "#233914",
+     "url": "https://github.com/openclaw/openclaw/pull/233914"
+    }
+   ]
+  },
+  {
+   "title": "Встроенный предпросмотр 3D CAD и KiCad файлов прямо в чате",
+   "refs": [
+    {
+     "ref": "#236453",
+     "url": "https://github.com/openclaw/openclaw/pull/236453"
+    }
+   ]
+  },
+  {
+   "title": "Запуск автономных Node-скиллов в стандартном образе sandbox",
+   "refs": [
+    {
+     "ref": "#234571",
+     "url": "https://github.com/openclaw/openclaw/pull/234571"
+    }
+   ]
+  },
+  {
+   "title": "Мгновенное открытие форков и боковых чатов для длинных диалогов",
+   "refs": [
+    {
+     "ref": "#233059",
+     "url": "https://github.com/openclaw/openclaw/pull/233059"
+    }
+   ]
+  },
+  {
+   "title": "Список Remote access для управления устройствами, пользователями и приглашениями",
+   "refs": [
+    {
+     "ref": "#234323",
+     "url": "https://github.com/openclaw/openclaw/pull/234323"
+    },
+    {
+     "ref": "#236071",
+     "url": "https://github.com/openclaw/openclaw/pull/236071"
+    }
+   ]
+  },
+  {
+   "title": "Предпросмотр файлов рабочей области через плагины просмотра",
+   "refs": [
+    {
+     "ref": "#234610",
+     "url": "https://github.com/openclaw/openclaw/pull/234610"
+    }
+   ]
+  },
+  {
+   "title": "Управление панелями плагинов и ответы в чате с iOS Dashboard",
+   "refs": [
+    {
+     "ref": "#233969",
+     "url": "https://github.com/openclaw/openclaw/pull/233969"
+    },
+    {
+     "ref": "#236915",
+     "url": "https://github.com/openclaw/openclaw/pull/236915"
+    },
+    {
+     "ref": "#234174",
+     "url": "https://github.com/openclaw/openclaw/pull/234174"
+    }
+   ]
+  },
+  {
+   "title": "Экспорт моделей GLiClass Instruct в ONNX без использования Python",
+   "refs": [
+    {
+     "ref": "#234988",
+     "url": "https://github.com/openclaw/openclaw/pull/234988"
+    }
+   ]
+  },
+  {
+   "title": "Отображение межчатовых сообщений агента и индикация присоединения к задаче",
+   "refs": [
+    {
+     "ref": "#236967",
+     "url": "https://github.com/openclaw/openclaw/pull/236967"
+    },
+    {
+     "ref": "#234798",
+     "url": "https://github.com/openclaw/openclaw/pull/234798"
+    },
+    {
+     "ref": "#234804",
+     "url": "https://github.com/openclaw/openclaw/pull/234804"
+    },
+    {
+     "ref": "#234799",
+     "url": "https://github.com/openclaw/openclaw/pull/234799"
+    },
+    {
+     "ref": "#234802",
+     "url": "https://github.com/openclaw/openclaw/pull/234802"
+    },
+    {
+     "ref": "#234815",
+     "url": "https://github.com/openclaw/openclaw/pull/234815"
+    }
+   ]
+  },
+  {
+   "title": "Настройка пользовательских таймаутов операций, начиная с автозаголовков",
+   "refs": [
+    {
+     "ref": "#233844",
+     "url": "https://github.com/openclaw/openclaw/pull/233844"
+    }
+   ]
+  },
+  {
+   "title": "Восстановление выбранного субагента из проверенного чекпоинта",
+   "refs": [
+    {
+     "ref": "#236023",
+     "url": "https://github.com/openclaw/openclaw/pull/236023"
+    }
+   ]
+  },
+  {
+   "title": "Обновление QQBot до версии 2.0.5 с поддержкой личных сообщений",
+   "refs": [
+    {
+     "ref": "#236164",
+     "url": "https://github.com/openclaw/openclaw/pull/236164"
+    },
+    {
+     "ref": "#236477",
+     "url": "https://github.com/openclaw/openclaw/pull/236477"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "поддержка новых моделей и провайдеров",
+  "расширение возможностей Sandbox и SSH",
+  "улучшение мобильного клиента для iOS",
+  "оптимизация производительности и рендеринга",
+  "интеграции с мессенджерами"
+ ],
+ "metrics": {
+  "stars": 397191,
+  "forks": 83338,
+  "open_issues": 6289,
+  "open_pulls": 3762,
+  "watchers": 1685
+ },
+ "stars_delta": 219,
+ "counts": {
+  "changes": 1771,
+  "bots": 0,
+  "service": 158,
+  "kept": 415,
+  "over_budget": 1198,
+  "authors": 172,
+  "releases": 4,
+  "by_category": {
+   "feat": 112,
+   "perf": 44,
+   "fix": 1242,
+   "other": 2,
+   "refactor": 213
+  }
+ },
+ "analyzed_at": "2027-01-01T14:47:27.665362Z"
+}

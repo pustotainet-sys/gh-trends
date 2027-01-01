@@ -1,0 +1,221 @@
+{
+ "repo": "NousResearch/hermes-agent",
+ "period": {
+  "label": "2026-W53-a",
+  "start": "2026-12-28T00:00:00Z",
+  "end": "2026-12-31T12:00:00Z"
+ },
+ "summary": "За отчетный период выпущен патч-релиз v1.1.2. Основная масса изменений сосредоточена на багфиксах и пополнении каталога плагинов, но также представлены значительные улучшения интерфейса Desktop (встроенный браузер, просмотр версий файлов, работа с библиотекой) и фундаментальные доработки сжатия контекста (compaction).",
+ "features": [
+  {
+   "title": "Встроенный браузер в Desktop с поддержкой авторизации в попапах, поиска, масштабирования и доступа к камере/микрофону",
+   "refs": [
+    {
+     "ref": "#179692",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179692"
+    },
+    {
+     "ref": "#179693",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179693"
+    },
+    {
+     "ref": "#179695",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179695"
+    },
+    {
+     "ref": "#179694",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179694"
+    },
+    {
+     "ref": "#179722",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179722"
+    },
+    {
+     "ref": "#180027",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/180027"
+    },
+    {
+     "ref": "#180038",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/180038"
+    },
+    {
+     "ref": "#180542",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/180542"
+    }
+   ]
+  },
+  {
+   "title": "Просмотр, сравнение и восстановление прошлых версий файлов в Desktop",
+   "refs": [
+    {
+     "ref": "#177589",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/177589"
+    },
+    {
+     "ref": "#179951",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179951"
+    }
+   ]
+  },
+  {
+   "title": "Обновленный раздел Библиотеки (Library) с поиском по тексту, фильтрацией, видом сеткой/таймлайном и возможностью драг-н-дропа",
+   "refs": [
+    {
+     "ref": "#179916",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179916"
+    },
+    {
+     "ref": "#179907",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179907"
+    },
+    {
+     "ref": "#179952",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179952"
+    },
+    {
+     "ref": "#179920",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179920"
+    },
+    {
+     "ref": "#179950",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179950"
+    },
+    {
+     "ref": "#179953",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179953"
+    },
+    {
+     "ref": "#179949",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179949"
+    }
+   ]
+  },
+  {
+   "title": "Рефакторинг и фаза 2 системы сжатия контекста (Compaction) с изолированными контрактами и единым хранителем решений",
+   "refs": [
+    {
+     "ref": "#178012",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/178012"
+    },
+    {
+     "ref": "#177996",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/177996"
+    },
+    {
+     "ref": "#178030",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/178030"
+    },
+    {
+     "ref": "#178405",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/178405"
+    },
+    {
+     "ref": "#178569",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/178569"
+    },
+    {
+     "ref": "#178582",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/178582"
+    },
+    {
+     "ref": "#178632",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/178632"
+    },
+    {
+     "ref": "#179296",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179296"
+    }
+   ]
+  },
+  {
+   "title": "Переход локальной транскрипции (STT) на модель TinyASR по умолчанию с поддержкой 75 языков",
+   "refs": [
+    {
+     "ref": "#180057",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/180057"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка сквозного шифрования в комнатах Matrix через vodozemac",
+   "refs": [
+    {
+     "ref": "#178311",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/178311"
+    }
+   ]
+  },
+  {
+   "title": "Опциональный режим одобрения всего скрипта для execute_code в локальных ходах",
+   "refs": [
+    {
+     "ref": "#179338",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179338"
+    }
+   ]
+  },
+  {
+   "title": "Выбор, создание и открытие проектов прямо из поля ввода чата",
+   "refs": [
+    {
+     "ref": "#177740",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/177740"
+    }
+   ]
+  },
+  {
+   "title": "Упрощение меню настроек Desktop и быстрая навигация по страницам агента",
+   "refs": [
+    {
+     "ref": "#177630",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/177630"
+    },
+    {
+     "ref": "#179959",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179959"
+    }
+   ]
+  },
+  {
+   "title": "Предупреждение о стоимости и запросы подтверждения перед генерацией дорогого видео",
+   "refs": [
+    {
+     "ref": "#179153",
+     "url": "https://github.com/NousResearch/hermes-agent/pull/179153"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "развитие Desktop-клиента и встроенного браузера",
+  "расширение каталога плагинов и интеграций",
+  "стабилизация шлюзов и межмашинного взаимодействия",
+  "оптимизация сжатия контекста (compaction)"
+ ],
+ "metrics": {
+  "stars": 278500,
+  "forks": 64006,
+  "open_issues": 22416,
+  "open_pulls": 35156,
+  "watchers": 1044
+ },
+ "stars_delta": 1619,
+ "counts": {
+  "changes": 1530,
+  "bots": 0,
+  "service": 110,
+  "kept": 441,
+  "over_budget": 979,
+  "authors": 238,
+  "releases": 1,
+  "by_category": {
+   "feat": 196,
+   "perf": 20,
+   "fix": 776,
+   "other": 404,
+   "refactor": 24
+  }
+ },
+ "analyzed_at": "2027-01-01T14:47:27.665362Z"
+}

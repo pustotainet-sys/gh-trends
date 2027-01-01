@@ -1,0 +1,281 @@
+{
+ "repo": "anomalyco/opencode",
+ "period": {
+  "label": "2026-W53-a",
+  "start": "2026-12-28T00:00:00Z",
+  "end": "2026-12-31T12:00:00Z"
+ },
+ "summary": "В этом периоде состоялся релиз v2.7.0, сфокусированный на углублении интеграции Code Mode (перенос веб-фечинга в fetch(), вызов OpenCode API через новое разрешение opencode_api и включение full Code Mode по умолчанию). Также существенно переработан пользовательский интерфейс Desktop (добавлены режимы фокусировки, иерархическое отображение активности, реорганизованы настройки) и улучшен опыт авторизации через CLI и TUI.",
+ "features": [
+  {
+   "title": "Вызов OpenCode API из Code Mode через разрешение opencode_api",
+   "refs": [
+    {
+     "ref": "#77067",
+     "url": "https://github.com/anomalyco/opencode/pull/77067"
+    },
+    {
+     "ref": "#77072",
+     "url": "https://github.com/anomalyco/opencode/pull/77072"
+    },
+    {
+     "ref": "v2.7.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+    }
+   ]
+  },
+  {
+   "title": "Перенос веб-фечинга в Code Mode через функцию fetch()",
+   "refs": [
+    {
+     "ref": "#77063",
+     "url": "https://github.com/anomalyco/opencode/pull/77063"
+    },
+    {
+     "ref": "v2.7.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+    }
+   ]
+  },
+  {
+   "title": "Синхронизация субагентов и фоновых задач с сохранением состояния при компакции",
+   "refs": [
+    {
+     "ref": "v2.7.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+    }
+   ]
+  },
+  {
+   "title": "Включение полнофункционального Code Mode по умолчанию",
+   "refs": [
+    {
+     "ref": "#75816",
+     "url": "https://github.com/anomalyco/opencode/pull/75816"
+    },
+    {
+     "ref": "#77616",
+     "url": "https://github.com/anomalyco/opencode/pull/77616"
+    }
+   ]
+  },
+  {
+   "title": "Новый режим фокусировки Full panel в Desktop с плавающим редактором и эффектом матового стекла",
+   "refs": [
+    {
+     "ref": "#77009",
+     "url": "https://github.com/anomalyco/opencode/pull/77009"
+    },
+    {
+     "ref": "#77011",
+     "url": "https://github.com/anomalyco/opencode/pull/77011"
+    },
+    {
+     "ref": "#77012",
+     "url": "https://github.com/anomalyco/opencode/pull/77012"
+    }
+   ]
+  },
+  {
+   "title": "Иерархическое отображение вложенных субагентов и фоновых скриптов в панели активности Desktop",
+   "refs": [
+    {
+     "ref": "#77065",
+     "url": "https://github.com/anomalyco/opencode/pull/77065"
+    },
+    {
+     "ref": "#77383",
+     "url": "https://github.com/anomalyco/opencode/pull/77383"
+    },
+    {
+     "ref": "#77423",
+     "url": "https://github.com/anomalyco/opencode/pull/77423"
+    }
+   ]
+  },
+  {
+   "title": "Реорганизация настроек Desktop на четыре тематические группы",
+   "refs": [
+    {
+     "ref": "#77404",
+     "url": "https://github.com/anomalyco/opencode/pull/77404"
+    }
+   ]
+  },
+  {
+   "title": "Автоматическая регистрация MCP-сервера browse и интеграция со встроенным браузером",
+   "refs": [
+    {
+     "ref": "#77013",
+     "url": "https://github.com/anomalyco/opencode/pull/77013"
+    },
+    {
+     "ref": "#77030",
+     "url": "https://github.com/anomalyco/opencode/pull/77030"
+    }
+   ]
+  },
+  {
+   "title": "Улучшение процесса входа и авторизации устройств в CLI и TUI",
+   "refs": [
+    {
+     "ref": "#76841",
+     "url": "https://github.com/anomalyco/opencode/pull/76841"
+    },
+    {
+     "ref": "#76842",
+     "url": "https://github.com/anomalyco/opencode/pull/76842"
+    },
+    {
+     "ref": "#76843",
+     "url": "https://github.com/anomalyco/opencode/pull/76843"
+    },
+    {
+     "ref": "#76845",
+     "url": "https://github.com/anomalyco/opencode/pull/76845"
+    },
+    {
+     "ref": "#76922",
+     "url": "https://github.com/anomalyco/opencode/pull/76922"
+    },
+    {
+     "ref": "#76924",
+     "url": "https://github.com/anomalyco/opencode/pull/76924"
+    },
+    {
+     "ref": "#77529",
+     "url": "https://github.com/anomalyco/opencode/pull/77529"
+    },
+    {
+     "ref": "#77522",
+     "url": "https://github.com/anomalyco/opencode/pull/77522"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка портативного режима рассуждений (reasoning) в SDK",
+   "refs": [
+    {
+     "ref": "#76789",
+     "url": "https://github.com/anomalyco/opencode/pull/76789"
+    },
+    {
+     "ref": "#77573",
+     "url": "https://github.com/anomalyco/opencode/pull/77573"
+    }
+   ]
+  },
+  {
+   "title": "Создание боковых тредов с помощью команд /btw и /side",
+   "refs": [
+    {
+     "ref": "#69799",
+     "url": "https://github.com/anomalyco/opencode/pull/69799"
+    },
+    {
+     "ref": "#76909",
+     "url": "https://github.com/anomalyco/opencode/pull/76909"
+    }
+   ]
+  },
+  {
+   "title": "Потоковая передача обновлений инструментов (tool_updates) в режиме реального времени",
+   "refs": [
+    {
+     "ref": "#76788",
+     "url": "https://github.com/anomalyco/opencode/pull/76788"
+    },
+    {
+     "ref": "#77264",
+     "url": "https://github.com/anomalyco/opencode/pull/77264"
+    }
+   ]
+  }
+ ],
+ "breaking": [
+  {
+   "title": "Удален автономный инструмент webfetch в пользу функции fetch() в Code Mode",
+   "refs": [
+    {
+     "ref": "#77063",
+     "url": "https://github.com/anomalyco/opencode/pull/77063"
+    },
+    {
+     "ref": "v2.7.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+    }
+   ]
+  },
+  {
+   "title": "Введено новое разрешение opencode_api, запрещенное по умолчанию у агента plan",
+   "refs": [
+    {
+     "ref": "#77067",
+     "url": "https://github.com/anomalyco/opencode/pull/77067"
+    },
+    {
+     "ref": "#77072",
+     "url": "https://github.com/anomalyco/opencode/pull/77072"
+    },
+    {
+     "ref": "v2.7.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+    }
+   ]
+  },
+  {
+   "title": "Окончательное включение и удаление экспериментальных флагов (subagent_join, codemode_shell_timeout и др.)",
+   "refs": [
+    {
+     "ref": "v2.7.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+    }
+   ]
+  },
+  {
+   "title": "Нормализация идентификаторов Git-проектов с автоматическим переносом сессий и прав",
+   "refs": [
+    {
+     "ref": "#77079",
+     "url": "https://github.com/anomalyco/opencode/pull/77079"
+    },
+    {
+     "ref": "v2.7.0",
+     "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+    }
+   ]
+  }
+ ],
+ "themes_of_work": [
+  "развитие Code Mode и веб-фечинга",
+  "управление субагентами и фоновыми задачами",
+  "обновление интерфейса Desktop",
+  "улучшение авторизации и CLI/TUI UX",
+  "расширение возможностей AI SDK"
+ ],
+ "metrics": {
+  "stars": 238213,
+  "forks": 33072,
+  "open_issues": 2316,
+  "open_pulls": 1475,
+  "watchers": 894
+ },
+ "stars_delta": 1063,
+ "counts": {
+  "changes": 314,
+  "bots": 7,
+  "service": 21,
+  "kept": 286,
+  "over_budget": 0,
+  "authors": 16,
+  "releases": 1,
+  "by_category": {
+   "feat": 61,
+   "perf": 1,
+   "fix": 180,
+   "other": 1,
+   "refactor": 43
+  }
+ },
+ "analyzed_at": "2027-01-01T14:47:27.665362Z"
+}

@@ -1,0 +1,35 @@
+{
+ "repo": "openai/codex",
+ "period": {
+  "label": "2026-W53-a",
+  "start": "2026-12-28T00:00:00Z",
+  "end": "2026-12-31T12:00:00Z"
+ },
+ "summary": "В репозитории выполнено одно незначительное доработка UI. Изменение обеспечивает сохранение позиции курсора при запоздалом получении подсказок для команды /rename.",
+ "features": [],
+ "breaking": [],
+ "themes_of_work": [
+  "полировка пользовательского интерфейса"
+ ],
+ "metrics": {
+  "stars": 140818,
+  "forks": 22309,
+  "open_issues": 31698,
+  "open_pulls": 158,
+  "watchers": 677
+ },
+ "stars_delta": 410,
+ "counts": {
+  "changes": 1,
+  "bots": 0,
+  "service": 0,
+  "kept": 1,
+  "over_budget": 0,
+  "authors": 1,
+  "releases": 0,
+  "by_category": {
+   "other": 1
+  }
+ },
+ "analyzed_at": "2027-01-01T14:47:27.665362Z"
+}

@@ -1,0 +1,36 @@
+{
+ "repo": "google-gemini/gemini-cli",
+ "period": {
+  "label": "2026-W53-a",
+  "start": "2026-12-28T00:00:00Z",
+  "end": "2026-12-31T12:00:00Z"
+ },
+ "summary": "В течение периода внесены точечные исправления в ядро CLI. Была исправлена обработка ANSI-C кавычек и подстановок в проверках политик оболочки, а также предотвращена эскалация прав при выходе из планового режима в headless-режиме.",
+ "features": [],
+ "breaking": [],
+ "themes_of_work": [
+  "исправление проверок политик оболочки",
+  "стабилизация headless-режима"
+ ],
+ "metrics": {
+  "stars": 110484,
+  "forks": 15281,
+  "open_issues": 599,
+  "open_pulls": 362,
+  "watchers": 582
+ },
+ "stars_delta": 137,
+ "counts": {
+  "changes": 3,
+  "bots": 0,
+  "service": 1,
+  "kept": 2,
+  "over_budget": 0,
+  "authors": 3,
+  "releases": 0,
+  "by_category": {
+   "fix": 2
+  }
+ },
+ "analyzed_at": "2027-01-01T14:47:27.665362Z"
+}

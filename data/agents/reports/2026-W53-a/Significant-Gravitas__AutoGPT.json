@@ -1,0 +1,150 @@
+{
+ "repo": "Significant-Gravitas/AutoGPT",
+ "period": {
+  "label": "2026-W53-a",
+  "start": "2026-12-28T00:00:00Z",
+  "end": "2026-12-31T12:00:00Z"
+ },
+ "summary": "Выпущена серия бета-релизов v0.12.27–v0.12.30, сфокусированная на функционале организаций и команд: единое описание компании, совместные регулярные задачи (routines) и гибкий контроль бюджетов. Также добавлены новые интеграции для коммерческих сервисов и мобильные виджеты.",
+ "features": [
+  {
+   "title": "Запуск регулярных процедур (routines) экспертами команды и доступ к их результатам всем участникам",
+   "refs": [
+    {
+     "ref": "#18776",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18776"
+    }
+   ]
+  },
+  {
+   "title": "Раздел «Needs you» на главной странице для менеджеров с отображением проблем и запросов экспертов",
+   "refs": [
+    {
+     "ref": "#18785",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18785"
+    }
+   ]
+  },
+  {
+   "title": "Новые интеграции и MCP-блоки: ShipStation, Housecall Pro, CallRail, Dial и Depot",
+   "refs": [
+    {
+     "ref": "#18734",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18734"
+    },
+    {
+     "ref": "#18733",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18733"
+    },
+    {
+     "ref": "#18735",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18735"
+    },
+    {
+     "ref": "#18736",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18736"
+    },
+    {
+     "ref": "#18698",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18698"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка интеграции с iOS/Android: виджеты на рабочем столе, Live Activity на экране блокировки и отправка файлов через Share Sheet",
+   "refs": [
+    {
+     "ref": "#18213",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18213"
+    },
+    {
+     "ref": "#18271",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18271"
+    },
+    {
+     "ref": "#18272",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18272"
+    }
+   ]
+  },
+  {
+   "title": "Интеграции с Facebook и Instagram для обработки лидов, комментариев и ответов в Messenger",
+   "refs": [
+    {
+     "ref": "#18822",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18822"
+    },
+    {
+     "ref": "#18847",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18847"
+    }
+   ]
+  },
+  {
+   "title": "Единый интерфейс Billing с детализацией расходов организации по командам и участникам",
+   "refs": [
+    {
+     "ref": "#18863",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18863"
+    },
+    {
+     "ref": "#18864",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18864"
+    },
+    {
+     "ref": "#18874",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18874"
+    }
+   ]
+  },
+  {
+   "title": "Понятные текстовые пояснения выполняемых команд на карточках подтверждения действия",
+   "refs": [
+    {
+     "ref": "#18778",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18778"
+    }
+   ]
+  },
+  {
+   "title": "Поддержка общих файлов ссылок и скриптов для навыков без дублирования в SKILL.md",
+   "refs": [
+    {
+     "ref": "#18349",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/18349"
+    }
+   ]
+  }
+ ],
+ "breaking": [],
+ "themes_of_work": [
+  "организационный доступ и управление командами",
+  "мобильные приложения и интерфейсные виджеты",
+  "расширение экосистемы MCP и внешних блоков",
+  "переход на ACP в AutoGPT Classic"
+ ],
+ "metrics": {
+  "stars": 188849,
+  "forks": 45741,
+  "open_issues": 293,
+  "open_pulls": 502,
+  "watchers": 1518
+ },
+ "stars_delta": 55,
+ "counts": {
+  "changes": 157,
+  "bots": 0,
+  "service": 15,
+  "kept": 142,
+  "over_budget": 0,
+  "authors": 17,
+  "releases": 4,
+  "by_category": {
+   "feat": 91,
+   "fix": 49,
+   "other": 1,
+   "refactor": 1
+  }
+ },
+ "analyzed_at": "2027-01-01T14:47:27.665362Z"
+}
